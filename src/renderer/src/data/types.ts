@@ -19,11 +19,17 @@ export type Opening = {
   eco: string
   side: Side
   fullCoverage?: boolean
-  summary: string
-  ideas: string[]
+  summary: string // <= 160 chars: what the opening is known for
+  ideas: string[] // <= 3 short bullets, <= 70 chars each
+  example: Example // a typical middlegame position, shown as a small board
   refs: Ref[]
   lines: Line[]
   notes: Record<string, Note> // key = SAN path through that move, e.g. "e4 c6 d4 d5 e5"
+}
+export type Example = {
+  fen: string
+  caption: string // <= 140 chars: what to notice in the position
+  arrows?: string[] // e.g. ["c6c5"]: the plan in the position
 }
 // A partial file adds lines/notes to an opening defined in another file (same id).
 export type OpeningPart = Partial<Opening> & { id: string }

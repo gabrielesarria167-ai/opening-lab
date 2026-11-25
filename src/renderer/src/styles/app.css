@@ -16,6 +16,7 @@
   --color-good: var(--good);
   --color-dubious: var(--dubious);
   --color-mistake: var(--mistake);
+  --color-border: var(--border);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }

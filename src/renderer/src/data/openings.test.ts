@@ -38,7 +38,15 @@ describe('opening data', () => {
       it('has metadata and references', () => {
         expect(o.name && o.summary && o.eco).toBeTruthy()
         expect(['white', 'black']).toContain(o.side)
+        // the intro must stay short: no walls of text
+        expect(o.summary.length, 'summary <= 160 chars').toBeLessThanOrEqual(160)
         expect(o.ideas.length).toBeGreaterThan(0)
+        expect(o.ideas.length, '<= 3 ideas').toBeLessThanOrEqual(3)
+        for (const i of o.ideas) expect(i.length, `idea too long: ${i}`).toBeLessThanOrEqual(70)
+        expect(() => new Chess(o.example?.fen), 'example.fen must be a legal FEN').not.toThrow()
+        expect(o.example.caption.length, 'caption 1..140 chars').toBeGreaterThan(0)
+        expect(o.example.caption.length, 'caption <= 140 chars').toBeLessThanOrEqual(140)
+        for (const a of o.example.arrows ?? []) expect(a).toMatch(/^[a-h][1-8][a-h][1-8]$/)
         expect(o.refs.length).toBeGreaterThanOrEqual(2)
         expect(o.refs.every(isHttps)).toBe(true)
         expect(o.lines.length).toBeGreaterThan(0)

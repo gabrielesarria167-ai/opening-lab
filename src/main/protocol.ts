@@ -1,0 +1,35 @@
+import { resolve, sep, extname } from 'path'
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.wasm': 'application/wasm',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.map': 'application/json'
+}
+
+export const mimeFor = (file: string): string =>
+  MIME[extname(file).toLowerCase()] ?? 'application/octet-stream'
+
+/** Maps an app:// URL to a file under root, or null if it escapes root or is malformed. */
+export function resolveAppFile(root: string, url: string): string | null {
+  let pathname: string
+  try {
+    pathname = decodeURIComponent(new URL(url).pathname)
+  } catch {
+    return null
+  }
+  if (pathname.includes('\0')) return null
+  const base = resolve(root)
+  const file = resolve(base, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname))
+  return file.startsWith(base + sep) ? file : null
+}

@@ -1,43 +1,53 @@
-appId: com.electron.app
-productName: opening-lab
+appId: com.openinglab.app
+productName: OpeningLab
 directories:
   buildResources: build
 files:
   - '!**/.vscode/*'
   - '!src/*'
+  - '!reference/**'
+  - '!docs/**'
+  - '!tests/**'
+  - '!**/*.test.ts'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
-  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json,vitest.config.ts}'
+# Stockfish wasm/js (out/renderer/stockfish) stay inside asar: main serves them via the app:// protocol.
 asarUnpack:
   - resources/**
 win:
-  executableName: opening-lab
+  executableName: OpeningLab
+  target:
+    - target: nsis
+      arch: x64
 nsis:
-  artifactName: ${name}-${version}-setup.${ext}
+  artifactName: OpeningLab-win-${arch}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
 mac:
-  entitlementsInherit: build/entitlements.mac.plist
-  extendInfo:
-    - NSCameraUsageDescription: Application requests access to the device's camera.
-    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
-    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
-    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  identity: null
   notarize: false
+  entitlementsInherit: build/entitlements.mac.plist
 dmg:
-  artifactName: ${name}-${version}.${ext}
+  artifactName: OpeningLab-mac-${arch}.${ext}
 linux:
   target:
-    - AppImage
-    - snap
-    - deb
-  maintainer: electronjs.org
-  category: Utility
+    - target: AppImage
+      arch: x64
+  maintainer: OpeningLab contributors
+  category: Education
 appImage:
-  artifactName: ${name}-${version}.${ext}
+  artifactName: OpeningLab-linux-x86_64.${ext}
 npmRebuild: false
 publish:
-  provider: generic
-  url: https://example.com/auto-updates
+  provider: github
+  owner: gabrielesarria167-ai
+  repo: opening-lab
+  releaseType: release

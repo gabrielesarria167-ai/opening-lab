@@ -1,34 +1,66 @@
-# opening-lab
+# OpeningLab
 
-An Electron application with React and TypeScript
+A desktop app that teaches chess openings by explaining why each move is played.
 
-## Recommended IDE Setup
+## Features
 
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+- **Learn**: step through each line with a reason for every move, plans for both sides, and the traps.
+- **Drill**: play the moves from memory. Hints give the idea, never the move.
+- **Play**: play games against an engine. Levels 1-4 use our own alpha-beta engine, levels 5-7 use Stockfish 19 (WASM).
 
-## Project Setup
+## Openings
 
-### Install
+Caro-Kann (complete coverage), Sicilian, French, Scandinavian, Italian, Ruy Lopez, King's Gambit, Queen's Gambit, London System, King's Indian.
 
-```bash
-$ npm install
+## Download
+
+Get it from the [download page](https://gabrielesarria167-ai.github.io/opening-lab/) or the [Releases](https://github.com/gabrielesarria167-ai/opening-lab/releases) page.
+
+| Platform | File |
+|---|---|
+| macOS, Apple silicon | `OpeningLab-mac-arm64.dmg` |
+| macOS, Intel | `OpeningLab-mac-x64.dmg` |
+| Windows | `OpeningLab-win-x64.exe` |
+| Linux | `OpeningLab-linux-x86_64.AppImage` |
+
+Builds are unsigned:
+
+- **macOS**: right-click the app, choose Open. Or run `xattr -cr /Applications/OpeningLab.app`.
+- **Windows**: SmartScreen, More info, Run anyway.
+- **Linux**: `chmod +x OpeningLab-linux-x86_64.AppImage`.
+
+## Development
+
+```sh
+npm install
+npm run dev
+npm test
+npm run build:mac   # or build:win / build:linux
 ```
 
-### Development
+## Project layout
 
-```bash
-$ npm run dev
-```
+- `src/main`: Electron main process, serves the app and the Stockfish files over `app://`.
+- `src/renderer/src/data/openings/*.json`: opening data, checked by `openings.test.ts` against the lichess TSVs in `reference/lichess/`.
+- `src/renderer/src/engine`: our engine (`search.ts`, `evaluate.ts`) and the Stockfish wrapper (`stockfish.ts`).
+- `docs/`: GitHub Pages download page (and the design brief).
 
-### Build
+## Adding or extending an opening
 
-```bash
-# For windows
-$ npm run build:win
+The contract is in `src/renderer/src/data/types.ts`. Add a JSON file in `data/openings/`:
 
-# For macOS
-$ npm run build:mac
+- An `Opening` has `id`, `name`, `eco`, `side`, `summary`, `ideas`, `refs`, `lines` and `notes`.
+- Each `Line` has an `id`, `name`, `group`, `kind` (`main`, `sideline` or `trap`), `eco`, `moves` (SAN, space separated, no move numbers) and `refs`.
+- `notes` maps a SAN path (`"e4 c6 d4 d5"`) to a `Note`: `why`, an optional `hint` (the idea, not the move), `alts` (other moves with a verdict of good, dubious or mistake, and why) and `arrows`.
+- To extend an opening from another file, use a partial file with the same `id` that adds `lines` and `notes`.
 
-# For Linux
-$ npm run build:linux
-```
+Run `npm test`: it checks that the moves are legal and that the ECO codes and names match the lichess data.
+
+## Credits and licenses
+
+Copyright (C) OpeningLab contributors. Licensed under the [GPL-3.0](LICENSE).
+
+- [Stockfish](https://stockfishchess.org/) 19 via the `stockfish` npm package (GPL-3.0).
+- Opening data from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0).
+- Board pieces from [react-chessboard](https://github.com/Clariity/react-chessboard) defaults.
+- [Figtree](https://github.com/erikdkennedy/figtree) font (OFL).
