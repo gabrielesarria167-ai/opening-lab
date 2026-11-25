@@ -5,8 +5,16 @@ import { describe, expect, it } from 'vitest'
 import { openings } from './index'
 
 const EXPECTED = [
-  'caro-kann', 'sicilian', 'french', 'scandinavian', 'italian', 'ruy-lopez',
-  'kings-gambit', 'queens-gambit', 'london', 'kings-indian'
+  'caro-kann',
+  'sicilian',
+  'french',
+  'scandinavian',
+  'italian',
+  'ruy-lopez',
+  'kings-gambit',
+  'queens-gambit',
+  'london',
+  'kings-indian'
 ]
 
 const epd = (fen: string): string => fen.split(' ').slice(0, 4).join(' ')
@@ -19,14 +27,19 @@ for (const f of readdirSync(tsvDir)) {
   for (const row of readFileSync(join(tsvDir, f), 'utf8').trim().split('\n').slice(1)) {
     const [eco, name, pgn] = row.split('\t')
     const c = new Chess()
-    for (const san of pgn.replace(/\d+\.+/g, ' ').trim().split(/\s+/)) c.move(san)
+    for (const san of pgn
+      .replace(/\d+\.+/g, ' ')
+      .trim()
+      .split(/\s+/))
+      c.move(san)
     const key = epd(c.fen())
     named.set(key, [...(named.get(key) ?? []), { eco, name }])
     tsvRows.push({ eco, name, epd: key })
   }
 }
 
-const isHttps = (r: { title: string; url: string }): boolean => !!r.title && /^https:\/\/\S+$/.test(r.url)
+const isHttps = (r: { title: string; url: string }): boolean =>
+  !!r.title && /^https:\/\/\S+$/.test(r.url)
 
 describe('opening data', () => {
   it('has every planned opening', () => {

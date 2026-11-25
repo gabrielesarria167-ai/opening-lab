@@ -9,7 +9,13 @@ import MoveList from '../components/MoveList'
 import Plans from '../components/Plans'
 import Refs from '../components/Refs'
 
-export default function Learn({ route, go }: { route: Extract<Route, { name: 'learn' }>; go: Go }): React.JSX.Element {
+export default function Learn({
+  route,
+  go
+}: {
+  route: Extract<Route, { name: 'learn' }>
+  go: Go
+}): React.JSX.Element {
   const o = getOpening(route.id)
   const [lineId, setLineId] = useState(route.lineId)
   const line = o?.lines.find((l) => l.id === lineId)
@@ -43,16 +49,56 @@ export default function Learn({ route, go }: { route: Extract<Route, { name: 'le
 
   return (
     <div className="max-w-6xl mx-auto">
-      <button className="btn btn-ghost mb-2" onClick={() => go({ name: 'opening', id: o.id, side: route.side })}>← {o.name}</button>
+      <button
+        className="btn btn-ghost mb-2"
+        onClick={() => go({ name: 'opening', id: o.id, side: route.side })}
+      >
+        ← {o.name}
+      </button>
       <div className="grid gap-6 grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex flex-col items-start gap-3">
-          <Board fen={fenAfter(moves, ply)} orientation={route.side} lastMove={last} arrows={arrows} />
+          <Board
+            fen={fenAfter(moves, ply)}
+            orientation={route.side}
+            lastMove={last}
+            arrows={arrows}
+          />
           <div className="flex gap-2 items-center">
-            <button className="btn btn-secondary" onClick={() => setPly(0)} disabled={ply === 0} aria-label="Start">⏮</button>
-            <button className="btn btn-secondary" onClick={() => setPly(ply - 1)} disabled={ply === 0} aria-label="Previous move">←</button>
-            <button className="btn btn-primary" onClick={() => setPly(ply + 1)} disabled={ply === max} aria-label="Next move">→</button>
-            <button className="btn btn-secondary" onClick={() => setPly(max)} disabled={ply === max} aria-label="End">⏭</button>
-            <span className="text-muted text-sm"><span className="kbd">←</span> <span className="kbd">→</span></span>
+            <button
+              className="btn btn-secondary"
+              onClick={() => setPly(0)}
+              disabled={ply === 0}
+              aria-label="Start"
+            >
+              ⏮
+            </button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => setPly(ply - 1)}
+              disabled={ply === 0}
+              aria-label="Previous move"
+            >
+              ←
+            </button>
+            <button
+              className="btn btn-primary"
+              onClick={() => setPly(ply + 1)}
+              disabled={ply === max}
+              aria-label="Next move"
+            >
+              →
+            </button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => setPly(max)}
+              disabled={ply === max}
+              aria-label="End"
+            >
+              ⏭
+            </button>
+            <span className="text-muted text-sm">
+              <span className="kbd">←</span> <span className="kbd">→</span>
+            </span>
           </div>
         </div>
         <div className="space-y-4 overflow-auto max-h-[calc(100vh-5rem)]">
@@ -62,10 +108,15 @@ export default function Learn({ route, go }: { route: Extract<Route, { name: 'le
           </div>
           <div className="card p-4 min-h-28" aria-live="polite">
             {ply === 0 ? (
-              <p className="text-muted">Press → to step through the line. Ask yourself why before each move.</p>
+              <p className="text-muted">
+                Press → to step through the line. Ask yourself why before each move.
+              </p>
             ) : (
               <>
-                <h2 className="font-display text-lg mb-1">{Math.ceil(ply / 2)}{ply % 2 ? '.' : '...'} {moves[ply - 1]}</h2>
+                <h2 className="font-display text-lg mb-1">
+                  {Math.ceil(ply / 2)}
+                  {ply % 2 ? '.' : '...'} {moves[ply - 1]}
+                </h2>
                 <p>{note?.why ?? 'No note for this move.'}</p>
               </>
             )}
@@ -73,16 +124,41 @@ export default function Learn({ route, go }: { route: Extract<Route, { name: 'le
           {(next.length > 0 || instead.length > 0) && (
             <div className="panel p-3 text-sm space-y-2">
               <h3 className="font-display text-base">Other book moves</h3>
-              {instead.length > 0 && <Alts label={`Instead of ${moves[ply - 1]}`} items={instead} onPick={(l) => switchTo(l, ply)} />}
-              {next.length > 0 && <Alts label="Here" items={next} onPick={(l) => switchTo(l, ply)} />}
+              {instead.length > 0 && (
+                <Alts
+                  label={`Instead of ${moves[ply - 1]}`}
+                  items={instead}
+                  onPick={(l) => switchTo(l, ply)}
+                />
+              )}
+              {next.length > 0 && (
+                <Alts label="Here" items={next} onPick={(l) => switchTo(l, ply)} />
+              )}
             </div>
           )}
           <MoveList moves={moves} current={ply} onSelect={setPly} />
           <Plans line={line} side={route.side} />
           <Refs refs={line.refs} />
           <div className="flex gap-2 flex-wrap">
-            <button className="btn btn-secondary" onClick={() => go({ name: 'drill', id: o.id, scope: { kind: 'line', lineId: line.id }, side: route.side })}>Drill this line</button>
-            <button className="btn btn-ghost" onClick={() => go({ name: 'play', id: o.id, lineId: line.id, side: route.side })}>Play from here</button>
+            <button
+              className="btn btn-secondary"
+              onClick={() =>
+                go({
+                  name: 'drill',
+                  id: o.id,
+                  scope: { kind: 'line', lineId: line.id },
+                  side: route.side
+                })
+              }
+            >
+              Drill this line
+            </button>
+            <button
+              className="btn btn-ghost"
+              onClick={() => go({ name: 'play', id: o.id, lineId: line.id, side: route.side })}
+            >
+              Play from here
+            </button>
           </div>
         </div>
       </div>
@@ -90,7 +166,15 @@ export default function Learn({ route, go }: { route: Extract<Route, { name: 'le
   )
 }
 
-function Alts({ label, items, onPick }: { label: string; items: { san: string; line: Line }[]; onPick: (l: Line) => void }): React.JSX.Element {
+function Alts({
+  label,
+  items,
+  onPick
+}: {
+  label: string
+  items: { san: string; line: Line }[]
+  onPick: (l: Line) => void
+}): React.JSX.Element {
   return (
     <div>
       <div className="text-muted">{label}</div>

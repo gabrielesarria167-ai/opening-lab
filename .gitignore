@@ -10,3 +10,5 @@ release/
 *.exe
 *.blockmap
 latest*.yml
+test-results
+playwright-report

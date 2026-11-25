@@ -14,7 +14,8 @@ export const noteAt = (o: Opening, moves: string[], ply: number): Note | undefin
   o.notes[pathKey(moves, ply + 1)]
 
 /** Is the move at index `ply` (0-based) played by `side`? */
-export const isSideMove = (ply: number, side: Side): boolean => (ply % 2 === 0) === (side === 'white')
+export const isSideMove = (ply: number, side: Side): boolean =>
+  (ply % 2 === 0) === (side === 'white')
 
 export function fenAfter(moves: string[], n: number): string {
   const c = new Chess()
@@ -23,7 +24,11 @@ export function fenAfter(moves: string[], n: number): string {
 }
 
 /** from/to squares of `san` played after the first `ply` moves. */
-export function squaresOf(moves: string[], ply: number, san: string): { from: string; to: string } | null {
+export function squaresOf(
+  moves: string[],
+  ply: number,
+  san: string
+): { from: string; to: string } | null {
   try {
     const c = new Chess(fenAfter(moves, ply))
     const m = c.move(san)
@@ -44,7 +49,13 @@ export type Classified =
  * Order: the book move, then another line of `pool` that plays it here (a stronger signal than an
  * alt note), then a listed alt, else unknown.
  */
-export function classify(o: Opening, line: Line, ply: number, san: string, pool: Line[] = [line]): Classified {
+export function classify(
+  o: Opening,
+  line: Line,
+  ply: number,
+  san: string,
+  pool: Line[] = [line]
+): Classified {
   const moves = lineMoves(line)
   if (moves[ply] === san) return { kind: 'book' }
   const prefix = pathKey(moves, ply)
@@ -66,10 +77,17 @@ export function nextHint(level: HintLevel, note?: Note): HintLevel {
   return (level + 1) as HintLevel
 }
 
-export const isMastered = (p: Progress, key: string): boolean => (p[key]?.clean ?? 0) >= MASTERY_RUNS
+export const isMastered = (p: Progress, key: string): boolean =>
+  (p[key]?.clean ?? 0) >= MASTERY_RUNS
 
 /** Weighted pick favouring lines that are not mastered yet. rng returns [0,1). */
-export function pickLine(o: Opening, lines: Line[], p: Progress, rng: () => number, excludeId?: string): Line {
+export function pickLine(
+  o: Opening,
+  lines: Line[],
+  p: Progress,
+  rng: () => number,
+  excludeId?: string
+): Line {
   const pool = lines.length > 1 && excludeId ? lines.filter((l) => l.id !== excludeId) : lines
   const w = pool.map((l) => {
     const k = progressKey(o.id, l.id)

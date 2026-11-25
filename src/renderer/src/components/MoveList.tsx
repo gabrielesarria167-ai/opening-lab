@@ -1,4 +1,12 @@
-export default function MoveList({ moves, current, onSelect }: { moves: string[]; current: number; onSelect?: (ply: number) => void }): React.JSX.Element {
+export default function MoveList({
+  moves,
+  current,
+  onSelect
+}: {
+  moves: string[]
+  current: number
+  onSelect?: (ply: number) => void
+}): React.JSX.Element {
   return (
     <div className="move-list flex flex-wrap gap-x-1 gap-y-1 text-sm">
       {moves.map((m, i) => (

@@ -13,7 +13,8 @@ for (const part of Object.values(files)) {
   const { lines = [], notes = {}, ...meta } = part
   Object.assign(cur, meta)
   cur.lines = [...cur.lines, ...lines]
-  for (const k of Object.keys(notes)) if (k in cur.notes) throw new Error(`duplicate note "${k}" in ${part.id}`)
+  for (const k of Object.keys(notes))
+    if (k in cur.notes) throw new Error(`duplicate note "${k}" in ${part.id}`)
   cur.notes = { ...cur.notes, ...notes }
 }
 

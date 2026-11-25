@@ -3,8 +3,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getOpening } from '../data'
 import type { Line } from '../data/types'
 import {
-  BLUNDER_PAWNS, classify, fenAfter, isSideMove, lineMoves, loadProgress, nextHint, noteAt, pawnsLost,
-  pickLine, progressKey, saveProgress, squaresOf, updateProgress, type HintLevel, type Progress
+  BLUNDER_PAWNS,
+  classify,
+  fenAfter,
+  isSideMove,
+  lineMoves,
+  loadProgress,
+  nextHint,
+  noteAt,
+  pawnsLost,
+  pickLine,
+  progressKey,
+  saveProgress,
+  squaresOf,
+  updateProgress,
+  type HintLevel,
+  type Progress
 } from '../drill/drill'
 import { evalCp, stopEngines } from '../engine'
 import { parseArrows } from '../lib/tree'
@@ -14,20 +28,39 @@ import MoveList from '../components/MoveList'
 import Plans from '../components/Plans'
 
 type Feedback = { tone: 'good' | 'dubious' | 'mistake' | 'info'; text: string }
-const toneClass = { good: 'feedback-good', dubious: 'feedback-dubious', mistake: 'feedback-mistake', info: 'panel' }
+const toneClass = {
+  good: 'feedback-good',
+  dubious: 'feedback-dubious',
+  mistake: 'feedback-mistake',
+  info: 'panel'
+}
+// Feedback starts with a word so the verdict never depends on color alone (DESIGN.md, Live text).
+const verdictWord = { good: 'Good move', dubious: 'Dubious', mistake: 'Mistake' }
 const OPPONENT_DELAY = 650
 
-export default function Drill({ route, go }: { route: Extract<Route, { name: 'drill' }>; go: Go }): React.JSX.Element {
+export default function Drill({
+  route,
+  go
+}: {
+  route: Extract<Route, { name: 'drill' }>
+  go: Go
+}): React.JSX.Element {
   const o = getOpening(route.id)
   const side = route.side
   const pool = useMemo<Line[]>(() => {
     if (!o) return []
     const s = route.scope
-    return s.kind === 'line' ? o.lines.filter((l) => l.id === s.lineId) : s.kind === 'group' ? o.lines.filter((l) => l.group === s.group) : o.lines
+    return s.kind === 'line'
+      ? o.lines.filter((l) => l.id === s.lineId)
+      : s.kind === 'group'
+        ? o.lines.filter((l) => l.group === s.group)
+        : o.lines
   }, [o, route.scope])
 
-  const progress = useRef<Progress>(loadProgress())
-  const [line, setLine] = useState<Line | undefined>(() => (o && pool.length ? pickLine(o, pool, progress.current, Math.random) : undefined))
+  const [progress, setProgress] = useState<Progress>(loadProgress) // state, so the x/3 count re-renders after saving
+  const [line, setLine] = useState<Line | undefined>(() =>
+    o && pool.length ? pickLine(o, pool, progress, Math.random) : undefined
+  )
   const [ply, setPly] = useState(0)
   const [hint, setHint] = useState<HintLevel>(0)
   const [hinted, setHinted] = useState(false)
@@ -48,8 +81,15 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
 
   const start = useCallback((l: Line) => {
     tok.current++
-    setLine(l); setPly(0); setHint(0); setHinted(false); setMistakes([])
-    setFeedback(null); setAttempt(null); setThinking(false); setRunId((r) => r + 1)
+    setLine(l)
+    setPly(0)
+    setHint(0)
+    setHinted(false)
+    setMistakes([])
+    setFeedback(null)
+    setAttempt(null)
+    setThinking(false)
+    setRunId((r) => r + 1)
   }, [])
 
   useEffect(() => () => stopEngines(), [])
@@ -57,7 +97,10 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
   // opponent's book reply
   useEffect(() => {
     if (!line || done || myTurn) return
-    const t = setTimeout(() => { setPly((p) => p + 1); setHint(0) }, OPPONENT_DELAY)
+    const t = setTimeout(() => {
+      setPly((p) => p + 1)
+      setHint(0)
+    }, OPPONENT_DELAY)
     return () => clearTimeout(t)
   }, [line, done, myTurn, ply])
 
@@ -65,9 +108,10 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
   useEffect(() => {
     if (!o || !line || !done || saved.current === runId) return
     saved.current = runId
-    progress.current = updateProgress(progress.current, progressKey(o.id, line.id), clean)
-    saveProgress(progress.current)
-  }, [o, line, done, runId, clean])
+    const p = updateProgress(progress, progressKey(o.id, line.id), clean)
+    saveProgress(p)
+    setProgress(p)
+  }, [o, line, done, runId, clean, progress])
 
   if (!o || !line) return <p>Nothing to drill here.</p>
 
@@ -80,10 +124,17 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
     const fenNow = fenAfter(moves, ply)
     const c = new Chess(fenNow)
     let san: string
-    try { san = c.move(m).san } catch { return }
+    try {
+      san = c.move(m).san
+    } catch {
+      return
+    }
     const cls = classify(o, line, ply, san, pool)
     if (cls.kind === 'book') {
-      setFeedback(null); setHint(0); setPly(ply + 1)
+      // Keep the why of the learner's own move on screen after the opponent replies.
+      setFeedback({ tone: 'good', text: `Book move: ${san}. ${note?.why ?? ''}`.trim() })
+      setHint(0)
+      setPly(ply + 1)
       return
     }
     const t = ++tok.current
@@ -91,10 +142,16 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
     if (cls.kind === 'alt') {
       const good = cls.alt.verdict === 'good'
       if (!good) setMistakes((x) => [...x, { ply, san }])
-      setFeedback({ tone: cls.alt.verdict, text: `${san}: ${cls.alt.why}${good ? ' Playable — but this drill is about the book move.' : ''}` })
+      setFeedback({
+        tone: cls.alt.verdict,
+        text: `${verdictWord[cls.alt.verdict]}: ${san}. ${cls.alt.why}${good ? ' Playable — but this drill is about the book move.' : ''}`
+      })
       retryLater(1600)
     } else if (cls.kind === 'other-line') {
-      setFeedback({ tone: 'info', text: `That's also book (${cls.line.name}) — this drill follows ${line.name}.` })
+      setFeedback({
+        tone: 'info',
+        text: `That's also book (${cls.line.name}) — but this drill follows another line. Try again.`
+      })
       retryLater(1600)
     } else {
       setMistakes((x) => [...x, { ply, san }])
@@ -104,25 +161,42 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
       try {
         const [book, user] = await Promise.all([evalCp(fenAfter(moves, ply + 1)), evalCp(c.fen())])
         const lost = pawnsLost(book, user, side)
-        fb = lost >= BLUNDER_PAWNS
-          ? { tone: 'mistake', text: `${san} is not the book move. This loses about ${lost.toFixed(1)} pawns compared with the book move.` }
-          : { tone: 'dubious', text: `${san}: the engine thinks it's OK, but it's not this line's move.` }
+        fb =
+          lost >= BLUNDER_PAWNS
+            ? {
+                tone: 'mistake',
+                text: `Mistake: ${san} is not the book move. This loses about ${lost.toFixed(1)} pawns compared with the book move.`
+              }
+            : {
+                tone: 'dubious',
+                text: `Not book: the engine thinks ${san} is OK, but it's not this line's move.`
+              }
       } catch {
-        fb = { tone: 'dubious', text: `${san} is not the book move for this line. Think about what the position needs.` }
+        fb = {
+          tone: 'dubious',
+          text: `Not book: ${san} is not the book move for this line. Think about what the position needs.`
+        }
       }
       if (tok.current !== t) return
-      setThinking(false); setFeedback(fb); setAttempt(null)
+      setThinking(false)
+      setFeedback(fb)
+      setAttempt(null)
     }
   }
 
   const book = myTurn ? squaresOf(moves, ply, moves[ply]) : null
   const lastSq = attempt ?? (ply > 0 ? squaresOf(moves, ply - 1, moves[ply - 1]) : null)
   const locked = !myTurn || !!attempt || thinking
-  const next = (): void => start(pickLine(o, pool, progress.current, Math.random, line.id))
+  const next = (): void => start(pickLine(o, pool, progress, Math.random, line.id))
 
   return (
     <div className="max-w-6xl mx-auto">
-      <button className="btn btn-ghost mb-2" onClick={() => go({ name: 'opening', id: o.id, side })}>← {o.name}</button>
+      <button
+        className="btn btn-ghost mb-2"
+        onClick={() => go({ name: 'opening', id: o.id, side })}
+      >
+        ← {o.name}
+      </button>
       <div className="grid gap-6 grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex flex-col items-start">
           <Board
@@ -131,15 +205,24 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
             movable={locked ? null : side === 'white' ? 'w' : 'b'}
             lastMove={lastSq}
             marks={book && hint >= 2 ? { [book.from]: 'var(--sq-hint)' } : {}}
-            arrows={book && hint >= 3 ? [{ ...book, color: '#81b64c' }] : done ? parseArrows(lastNote?.arrows) : []}
+            arrows={
+              book && hint >= 3
+                ? [{ ...book, color: '#81b64c' }]
+                : done
+                  ? parseArrows(lastNote?.arrows)
+                  : []
+            }
             onMove={(m) => void onMove(m)}
           />
         </div>
         <div className="space-y-4 overflow-auto max-h-[calc(100vh-5rem)]">
           <div>
-            <h1 className="font-display text-3xl">Drill: {route.scope.kind === 'line' ? line.name : route.scope.kind === 'group' ? route.scope.group : o.name}</h1>
+            <h1 className="font-display text-3xl">
+              {route.scope.kind === 'opening' ? o.name : line.group}
+            </h1>
             <p className="text-muted text-sm">
-              {route.scope.kind !== 'line' && <>Line: {line.name} · </>}
+              {/* line names often spell out the moves, so reveal them only once the line is done */}
+              {done && <>Line: {line.name} · </>}
               You play <span className="capitalize">{side}</span>.
             </p>
           </div>
@@ -151,8 +234,19 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
                   <p className="font-bold">Your move. What does the position ask for?</p>
                   {hint >= 1 && note?.hint && <p className="mt-2 text-muted">Idea: {note.hint}</p>}
                   {hint >= 2 && <p className="mt-2 text-muted">The highlighted piece moves.</p>}
-                  {hint >= 3 && <p className="mt-2">Book move: <b>{moves[ply]}</b></p>}
-                  <button className="btn btn-secondary mt-3" disabled={locked || hint >= 3} onClick={() => { setHint(nextHint(hint, note)); setHinted(true) }}>
+                  {hint >= 3 && (
+                    <p className="mt-2">
+                      Book move: <b>{moves[ply]}</b>
+                    </p>
+                  )}
+                  <button
+                    className="btn btn-secondary mt-3"
+                    disabled={locked || hint >= 3}
+                    onClick={() => {
+                      setHint(nextHint(hint, note))
+                      setHinted(true)
+                    }}
+                  >
                     Hint {hint === 0 ? '' : `(${hint}/3)`}
                   </button>
                 </>
@@ -162,10 +256,18 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
             </div>
           )}
 
-          {thinking && <div className="panel p-3 text-muted" role="status">Checking your move with the engine…</div>}
-          {feedback && <div className={`${toneClass[feedback.tone]} p-3`} role="status">{feedback.text}</div>}
+          {thinking && (
+            <div className="panel p-3 text-muted" role="status">
+              Checking your move with the engine…
+            </div>
+          )}
+          {feedback && (
+            <div className={`${toneClass[feedback.tone]} p-3`} role="status">
+              {feedback.text}
+            </div>
+          )}
 
-          {lastNote && ply > 0 && !attempt && (
+          {lastNote && ply > 0 && !attempt && !isSideMove(ply - 1, side) && (
             <div className="panel p-3">
               <h2 className="font-display text-base mb-1">Why {moves[ply - 1]}?</h2>
               <p>{lastNote.why}</p>
@@ -174,21 +276,44 @@ export default function Drill({ route, go }: { route: Extract<Route, { name: 'dr
 
           {done && (
             <div className="card p-4 space-y-3">
-              <h2 className={`font-display text-xl ${clean ? 'text-good' : 'text-dubious'}`}>{clean ? 'Clean run!' : 'Line complete'}</h2>
+              <h2 className={`font-display text-xl ${clean ? 'text-good' : 'text-dubious'}`}>
+                {clean ? 'Clean run!' : 'Line complete'}
+              </h2>
               <p className="text-sm text-muted">
-                {clean ? 'No hints, no mistakes.' : 'Not clean this time. A clean run needs no hints and no mistakes.'}
-                {' '}Mastered after 3 clean runs ({Math.min(3, progress.current[progressKey(o.id, line.id)]?.clean ?? 0)}/3).
+                {clean
+                  ? 'No hints, no mistakes.'
+                  : 'Not clean this time. A clean run needs no hints and no mistakes.'}{' '}
+                Mastered after 3 clean runs (
+                {Math.min(3, progress[progressKey(o.id, line.id)]?.clean ?? 0)}/3).
               </p>
               {mistakes.length > 0 && (
                 <ul className="text-sm list-disc pl-5">
-                  {mistakes.map((m, i) => <li key={i}>Move {Math.floor(m.ply / 2) + 1}: you played {m.san}, book is {moves[m.ply]}</li>)}
+                  {mistakes.map((m, i) => (
+                    <li key={i}>
+                      Move {Math.floor(m.ply / 2) + 1}: you played {m.san}, book is {moves[m.ply]}
+                    </li>
+                  ))}
                 </ul>
               )}
               <Plans line={line} side={side} />
               <div className="flex gap-2 flex-wrap">
-                {route.scope.kind !== 'line' && <button className="btn btn-primary" onClick={next}>Next line</button>}
-                <button className={`btn ${route.scope.kind === 'line' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => start(line)}>Retry</button>
-                <button className="btn btn-ghost" onClick={() => go({ name: 'play', id: o.id, lineId: line.id, side })}>Play from here</button>
+                {route.scope.kind !== 'line' && (
+                  <button className="btn btn-primary" onClick={next}>
+                    Next line
+                  </button>
+                )}
+                <button
+                  className={`btn ${route.scope.kind === 'line' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => start(line)}
+                >
+                  Retry
+                </button>
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => go({ name: 'play', id: o.id, lineId: line.id, side })}
+                >
+                  Play from here
+                </button>
               </div>
             </div>
           )}

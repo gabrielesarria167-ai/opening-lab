@@ -1,12 +1,38 @@
 import { describe, expect, it } from 'vitest'
 import type { Opening } from '../data/types'
-import { classify, fenAfter, isMastered, lineMoves, nextHint, pawnsLost, pickLine, progressKey, squaresOf, updateProgress } from './drill'
+import {
+  classify,
+  fenAfter,
+  isMastered,
+  lineMoves,
+  nextHint,
+  pawnsLost,
+  pickLine,
+  progressKey,
+  squaresOf,
+  updateProgress
+} from './drill'
 
 const o: Opening = {
-  id: 't', name: 'T', eco: 'B10', side: 'black', summary: '', ideas: [], example: { fen: '', caption: '' }, refs: [],
+  id: 't',
+  name: 'T',
+  eco: 'B10',
+  side: 'black',
+  summary: '',
+  ideas: [],
+  example: { fen: '', caption: '' },
+  refs: [],
   lines: [
     { id: 'a', name: 'A', group: 'g', kind: 'main', eco: 'B10', moves: 'e4 c6 d4 d5', refs: [] },
-    { id: 'b', name: 'B', group: 'g', kind: 'sideline', eco: 'B10', moves: 'e4 c6 Nc3 d5', refs: [] },
+    {
+      id: 'b',
+      name: 'B',
+      group: 'g',
+      kind: 'sideline',
+      eco: 'B10',
+      moves: 'e4 c6 Nc3 d5',
+      refs: []
+    },
     { id: 'c', name: 'C', group: 'h', kind: 'trap', eco: 'B10', moves: 'e4 e5 Nf3', refs: [] }
   ],
   notes: {
