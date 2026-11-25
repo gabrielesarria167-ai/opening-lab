@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './components.css';
+
+/* Tailwind classes backed by design tokens: bg-bg, bg-panel, text-muted, bg-accent, font-display ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-board-light: var(--board-light);
+  --color-board-dark: var(--board-dark);
+  --color-accent: var(--accent);
+  --color-accent-shadow: var(--accent-shadow);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-good: var(--good);
+  --color-dubious: var(--dubious);
+  --color-mistake: var(--mistake);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); }

@@ -1,0 +1,17 @@
+/* Placeholder values; the design pass replaces them. Keep these variable names. */
+:root {
+  --bg: #312e2b;
+  --panel: #262421;
+  --panel-2: #3c3a37;
+  --board-light: #ebecd0;
+  --board-dark: #739552;
+  --accent: #81b64c;
+  --accent-shadow: #45753c;
+  --text: #ffffff;
+  --muted: #bababa;
+  --good: #81b64c;
+  --dubious: #f7c631;
+  --mistake: #fa412d;
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}
