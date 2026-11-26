@@ -26,14 +26,10 @@ import type { Go, Route } from '../lib/route'
 import Board, { type Move } from '../components/Board'
 import MoveList from '../components/MoveList'
 import Plans from '../components/Plans'
+import Comment, { type CommentKind } from '../components/Comment'
+import { ArrowRight, BookOpen, Crosshair, Lightbulb, RotateCcw, Swords, Target, Trophy } from 'lucide-react'
 
-type Feedback = { tone: 'good' | 'dubious' | 'mistake' | 'info'; text: string }
-const toneClass = {
-  good: 'feedback-good',
-  dubious: 'feedback-dubious',
-  mistake: 'feedback-mistake',
-  info: 'panel'
-}
+type Feedback = { kind: CommentKind; title: string; body: string }
 // Feedback starts with a word so the verdict never depends on color alone (DESIGN.md, Live text).
 const verdictWord = { good: 'Good move', dubious: 'Dubious', mistake: 'Mistake' }
 const OPPONENT_DELAY = 650
@@ -132,7 +128,7 @@ export default function Drill({
     const cls = classify(o, line, ply, san, pool)
     if (cls.kind === 'book') {
       // Keep the why of the learner's own move on screen after the opponent replies.
-      setFeedback({ tone: 'good', text: `Book move: ${san}. ${note?.why ?? ''}`.trim() })
+      setFeedback({ kind: 'book', title: `Book move · ${san}`, body: note?.why ?? '' })
       setHint(0)
       setPly(ply + 1)
       return
@@ -143,14 +139,16 @@ export default function Drill({
       const good = cls.alt.verdict === 'good'
       if (!good) setMistakes((x) => [...x, { ply, san }])
       setFeedback({
-        tone: cls.alt.verdict,
-        text: `${verdictWord[cls.alt.verdict]}: ${san}. ${cls.alt.why}${good ? ' Playable — but this drill is about the book move.' : ''}`
+        kind: cls.alt.verdict,
+        title: `${verdictWord[cls.alt.verdict]} · ${san}`,
+        body: `${cls.alt.why}${good ? ' Playable — but this drill is about the book move.' : ''}`
       })
       retryLater(1600)
     } else if (cls.kind === 'other-line') {
       setFeedback({
-        tone: 'info',
-        text: `That's also book (${cls.line.name}) — but this drill follows another line. Try again.`
+        kind: 'info',
+        title: 'Also book',
+        body: `That's also book (${cls.line.name}) — but this drill follows another line. Try again.`
       })
       retryLater(1600)
     } else {
@@ -164,17 +162,20 @@ export default function Drill({
         fb =
           lost >= BLUNDER_PAWNS
             ? {
-                tone: 'mistake',
-                text: `Mistake: ${san} is not the book move. This loses about ${lost.toFixed(1)} pawns compared with the book move.`
+                kind: 'engine',
+                title: `Mistake · ${san}`,
+                body: `This is not the book move. This loses about ${lost.toFixed(1)} pawns compared with the book move.`
               }
             : {
-                tone: 'dubious',
-                text: `Not book: the engine thinks ${san} is OK, but it's not this line's move.`
+                kind: 'engine',
+                title: `Not book · ${san}`,
+                body: `The engine thinks ${san} is OK, but it's not this line's move.`
               }
       } catch {
         fb = {
-          tone: 'dubious',
-          text: `Not book: ${san} is not the book move for this line. Think about what the position needs.`
+          kind: 'engine',
+          title: `Not book · ${san}`,
+          body: `${san} is not the book move for this line. Think about what the position needs.`
         }
       }
       if (tok.current !== t) return
@@ -231,12 +232,23 @@ export default function Drill({
             <div className="card p-4 min-h-24" aria-live="polite">
               {myTurn ? (
                 <>
-                  <p className="font-bold">Your move. What does the position ask for?</p>
-                  {hint >= 1 && note?.hint && <p className="mt-2 text-muted">Idea: {note.hint}</p>}
-                  {hint >= 2 && <p className="mt-2 text-muted">The highlighted piece moves.</p>}
+                  <p className="font-bold flex items-center gap-2">
+                    <Target size={18} aria-hidden="true" className="text-accent" />
+                    Your move. What does the position ask for?
+                  </p>
+                  {hint >= 1 && note?.hint && (
+                    <Comment className="mt-3" kind="hint" title="Hint" body={note.hint} />
+                  )}
+                  {hint >= 2 && (
+                    <p className="mt-3 flex items-center gap-2 text-sm">
+                      <Crosshair size={16} aria-hidden="true" className="text-info shrink-0" />
+                      The highlighted piece moves.
+                    </p>
+                  )}
                   {hint >= 3 && (
-                    <p className="mt-2">
-                      Book move: <b>{moves[ply]}</b>
+                    <p className="mt-2 flex items-center gap-2">
+                      <BookOpen size={16} aria-hidden="true" className="text-book shrink-0" />
+                      Book move: <b className="rt-san">{moves[ply]}</b>
                     </p>
                   )}
                   <button
@@ -247,6 +259,7 @@ export default function Drill({
                       setHinted(true)
                     }}
                   >
+                    <Lightbulb size={18} aria-hidden="true" />
                     Hint {hint === 0 ? '' : `(${hint}/3)`}
                   </button>
                 </>
@@ -257,61 +270,57 @@ export default function Drill({
           )}
 
           {thinking && (
-            <div className="panel p-3 text-muted" role="status">
-              Checking your move with the engine…
-            </div>
+            <Comment role="status" kind="engine" title="Checking with the engine…" />
           )}
           {feedback && (
-            <div className={`${toneClass[feedback.tone]} p-3`} role="status">
-              {feedback.text}
-            </div>
+            <Comment role="status" kind={feedback.kind} title={feedback.title} body={feedback.body} />
           )}
 
-          {lastNote && ply > 0 && !attempt && !isSideMove(ply - 1, side) && (
-            <div className="panel p-3">
-              <h2 className="font-display text-base mb-1">Why {moves[ply - 1]}?</h2>
-              <p>{lastNote.why}</p>
-            </div>
+          {lastNote && ply > 0 && !done && !attempt && !isSideMove(ply - 1, side) && (
+            <Comment
+              kind="opponent"
+              title={`Opponent played ${moves[ply - 1]}`}
+              body={lastNote.why}
+            />
           )}
 
           {done && (
             <div className="card p-4 space-y-3">
-              <h2 className={`font-display text-xl ${clean ? 'text-good' : 'text-dubious'}`}>
-                {clean ? 'Clean run!' : 'Line complete'}
-              </h2>
-              <p className="text-sm text-muted">
-                {clean
-                  ? 'No hints, no mistakes.'
-                  : 'Not clean this time. A clean run needs no hints and no mistakes.'}{' '}
-                Mastered after 3 clean runs (
-                {Math.min(3, progress[progressKey(o.id, line.id)]?.clean ?? 0)}/3).
-              </p>
+              <Comment
+                kind={clean ? 'good' : 'dubious'}
+                icon={clean ? Trophy : RotateCcw}
+                title={clean ? 'Clean run!' : 'Line complete'}
+                body={`${clean ? 'No hints, no mistakes.' : 'Not clean this time. A clean run needs no hints and no mistakes.'} Mastered after 3 clean runs (${Math.min(3, progress[progressKey(o.id, line.id)]?.clean ?? 0)}/3).`}
+              />
               {mistakes.length > 0 && (
-                <ul className="text-sm list-disc pl-5">
-                  {mistakes.map((m, i) => (
-                    <li key={i}>
-                      Move {Math.floor(m.ply / 2) + 1}: you played {m.san}, book is {moves[m.ply]}
-                    </li>
-                  ))}
-                </ul>
+                <Comment
+                  kind="mistake"
+                  title="Mistakes"
+                  bullets={mistakes.map(
+                    (m) => `Move ${Math.floor(m.ply / 2) + 1}: you played ${m.san}, book is ${moves[m.ply]}`
+                  )}
+                />
               )}
               <Plans line={line} side={side} />
               <div className="flex gap-2 flex-wrap">
                 {route.scope.kind !== 'line' && (
                   <button className="btn btn-primary" onClick={next}>
                     Next line
+                    <ArrowRight size={20} aria-hidden="true" />
                   </button>
                 )}
                 <button
                   className={`btn ${route.scope.kind === 'line' ? 'btn-primary' : 'btn-secondary'}`}
                   onClick={() => start(line)}
                 >
+                  <RotateCcw size={route.scope.kind === 'line' ? 20 : 18} aria-hidden="true" />
                   Retry
                 </button>
                 <button
                   className="btn btn-ghost"
                   onClick={() => go({ name: 'play', id: o.id, lineId: line.id, side })}
                 >
+                  <Swords size={18} aria-hidden="true" />
                   Play from here
                 </button>
               </div>

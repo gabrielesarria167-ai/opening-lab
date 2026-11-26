@@ -5,6 +5,8 @@ import { getMove, LEVELS, stopEngines, type Level } from '../engine'
 import { lineMoves, pathKey } from '../drill/drill'
 import type { Go, Route } from '../lib/route'
 import type { Side } from '../data/types'
+import Comment from '../components/Comment'
+import { ArrowUpDown, Flag, Plus, Play as PlayIcon, Undo2 } from 'lucide-react'
 import Board, { type Move } from '../components/Board'
 import MoveList from '../components/MoveList'
 
@@ -206,6 +208,7 @@ export default function Play({
             </div>
           )}
           <button className="btn btn-primary w-full" onClick={start}>
+            <PlayIcon size={20} aria-hidden="true" />
             Start game
           </button>
         </div>
@@ -259,16 +262,13 @@ export default function Play({
             <p className="font-bold">Your move.</p>
           )}
           {opening && started && !leftBook && matching.length > 0 && hist.length > 0 && (
-            <p className="text-sm text-muted">
-              In book:{' '}
-              {matching
-                .slice(0, 3)
-                .map((l) => l.name)
-                .join(', ')}
-              {matching.length > 3 ? '…' : ''}
-            </p>
+            <Comment
+              kind="book"
+              title="In book"
+              body={`${matching.slice(0, 3).map((l) => l.name).join(', ')}${matching.length > 3 ? '…' : ''}`}
+            />
           )}
-          {leftBook && <p className="text-dubious text-sm font-bold">You left the book</p>}
+          {leftBook && <Comment kind="dubious" title="You left the book" />}
         </div>
         <MoveList moves={hist} current={hist.length} />
         <div className="flex gap-2 flex-wrap">
@@ -277,17 +277,21 @@ export default function Play({
             disabled={hist.length <= startLen}
             onClick={takeback}
           >
+            <Undo2 size={18} aria-hidden="true" />
             Take back
           </button>
           <button className="btn btn-secondary" onClick={() => setFlipped(!flipped)}>
+            <ArrowUpDown size={18} aria-hidden="true" />
             Flip board
           </button>
           {!over && (
             <button className="btn btn-secondary" onClick={() => setResigned(true)}>
+              <Flag size={18} aria-hidden="true" />
               Resign
             </button>
           )}
           <button className="btn btn-secondary" onClick={reset}>
+            <Plus size={18} aria-hidden="true" />
             New game
           </button>
         </div>

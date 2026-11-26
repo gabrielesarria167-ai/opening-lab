@@ -94,6 +94,8 @@ describe('opening data', () => {
 
             const note = o.notes[key]
             expect(note?.why, `missing note "${key}"`).toBeTruthy()
+            for (const t of [note.why, note.hint ?? ''])
+              for (const mk of ['**', '__']) expect(t.split(mk).length % 2, `unbalanced ${mk} in "${key}"`).toBe(1)
             if (mover === o.side) {
               expect(note.hint, `missing hint "${key}"`).toBeTruthy()
               const bare = san.replace(/[+#]/g, '')

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { getOpening } from '../data'
 import type { Line } from '../data/types'
-import { alternativesAt, fenAfter, lineMoves, noteAt, squaresOf } from '../drill/drill'
+import { alternativesAt, fenAfter, isSideMove, lineMoves, noteAt, squaresOf } from '../drill/drill'
 import { parseArrows } from '../lib/tree'
 import type { Go, Route } from '../lib/route'
 import Board from '../components/Board'
+import { Dumbbell, Swords } from 'lucide-react'
 import MoveList from '../components/MoveList'
+import Comment from '../components/Comment'
 import Plans from '../components/Plans'
 import Refs from '../components/Refs'
 
@@ -103,22 +105,22 @@ export default function Learn({
         </div>
         <div className="space-y-4 overflow-auto max-h-[calc(100vh-5rem)]">
           <div>
-            <h1 className="font-display text-3xl">{line.name}</h1>
+            <h1 className="font-display text-2xl">{line.name}</h1>
             <span className={`badge-${line.kind}`}>{line.kind}</span>
           </div>
-          <div className="card p-4 min-h-28" aria-live="polite">
+          <div aria-live="polite">
             {ply === 0 ? (
-              <p className="text-muted">
-                Press → to step through the line. Ask yourself why before each move.
-              </p>
+              <Comment
+                kind="info"
+                title="Think first"
+                body="Press → to step through the line. Ask yourself why before each move."
+              />
             ) : (
-              <>
-                <h2 className="font-display text-lg mb-1">
-                  {Math.ceil(ply / 2)}
-                  {ply % 2 ? '.' : '...'} {moves[ply - 1]}
-                </h2>
-                <p>{note?.why ?? 'No note for this move.'}</p>
-              </>
+              <Comment
+                kind={isSideMove(ply - 1, route.side) ? 'book' : 'opponent'}
+                title={`${ply % 2 ? 'White' : 'Black'} played ${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'}${moves[ply - 1]}`}
+                body={note?.why ?? 'No note for this move.'}
+              />
             )}
           </div>
           {(next.length > 0 || instead.length > 0) && (
@@ -151,12 +153,14 @@ export default function Learn({
                 })
               }
             >
+              <Dumbbell size={18} aria-hidden="true" />
               Drill this line
             </button>
             <button
               className="btn btn-ghost"
               onClick={() => go({ name: 'play', id: o.id, lineId: line.id, side: route.side })}
             >
+              <Swords size={18} aria-hidden="true" />
               Play from here
             </button>
           </div>

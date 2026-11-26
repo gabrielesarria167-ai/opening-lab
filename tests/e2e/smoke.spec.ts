@@ -38,6 +38,8 @@ async function play(ply: number, san: string, path = moves): Promise<void> {
 }
 const moveList = (): ReturnType<Page['locator']> => page.locator('.move-list button')
 const status = (text: string | RegExp): ReturnType<Page['locator']> => page.getByRole('status').filter({ hasText: text })
+// Comment cards split sentences into blocks, so match on the card instead of one text node
+const comment = (text: string): ReturnType<Page['locator']> => page.locator('.comment', { hasText: text })
 const yourMove = (): ReturnType<Page['locator']> => page.getByText('Your move. What does the position ask for?')
 
 test.describe.serial('OpeningLab smoke', () => {
@@ -69,9 +71,9 @@ test.describe.serial('OpeningLab smoke', () => {
     await page.getByRole('button', { name: 'Learn', exact: true }).click()
     await expect(page.getByRole('heading', { level: 1, name: line.name })).toBeVisible()
     await page.keyboard.press('ArrowRight')
-    await expect(page.getByText(notes[moves[0]].why)).toBeVisible()
+    await expect(comment(notes[moves[0]].why)).toBeVisible()
     await page.keyboard.press('ArrowRight')
-    await expect(page.getByText(notes[moves.slice(0, 2).join(' ')].why)).toBeVisible()
+    await expect(comment(notes[moves.slice(0, 2).join(' ')].why)).toBeVisible()
   })
 
   test('drill: book move, alt verdict, engine-checked mistake, hints', async () => {
@@ -104,7 +106,7 @@ test.describe.serial('OpeningLab smoke', () => {
     const bookMove = page.getByText(`Book move: ${moves[3]}`)
     const from = squares(3, moves[3]).from
     await hint.click()
-    await expect(page.getByText(`Idea: ${notes[moves.slice(0, 4).join(' ')].hint}`)).toBeVisible()
+    await expect(comment(notes[moves.slice(0, 4).join(' ')].hint!)).toBeVisible()
     await expect(bookMove).toHaveCount(0)
     await hint.click()
     await expect(page.getByText('The highlighted piece moves.')).toBeVisible()

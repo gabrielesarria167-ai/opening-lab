@@ -1,6 +1,8 @@
 export type Side = 'white' | 'black'
 export type Ref = { title: string; url: string }
 export type Alt = { san: string; verdict: 'good' | 'dubious' | 'mistake'; why: string }
+// Text fields (why, hint, caption, plans) may use light markup:
+// **key idea** renders bold, __key square or target__ renders underlined. Moves/squares are emphasized automatically.
 // hint = the idea behind the move, never the move itself
 export type Note = { why: string; hint?: string; alts?: Alt[]; arrows?: string[] }
 export type Line = {

@@ -30,6 +30,7 @@
   --dubious: #f7c631;
   --mistake: #ff6352;
   --info: #4dc3ea;
+  --book: #d9a066; /* book-move tone (tan) */
 
   /* Board (react-chessboard) */
   --board-light: #ebecd0;

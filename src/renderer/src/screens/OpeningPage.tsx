@@ -5,6 +5,8 @@ import { buildTree, groupLines, moveLabel, parseArrows, type TreeNode } from '..
 import type { Go, Scope } from '../lib/route'
 import Refs from '../components/Refs'
 import Board from '../components/Board'
+import RichText from '../components/RichText'
+import { BookOpen, Dumbbell, Lightbulb, Swords, Target } from 'lucide-react'
 import Plans from '../components/Plans'
 import { useState } from 'react'
 
@@ -38,18 +40,21 @@ export default function OpeningPage({
             className="btn btn-secondary"
             onClick={() => go({ name: 'learn', id, lineId: l.id, side })}
           >
+            <BookOpen size={18} aria-hidden="true" />
             Learn
           </button>
           <button
             className="btn btn-secondary"
             onClick={() => drill({ kind: 'line', lineId: l.id })}
           >
+            <Dumbbell size={18} aria-hidden="true" />
             Drill this line
           </button>
           <button
             className="btn btn-ghost"
             onClick={() => go({ name: 'play', id, lineId: l.id, side })}
           >
+            <Swords size={18} aria-hidden="true" />
             Play from here
           </button>
         </div>
@@ -101,8 +106,11 @@ export default function OpeningPage({
           {o.ideas.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {o.ideas.slice(0, 3).map((i) => (
-                <li key={i} className="panel px-3 py-1.5 text-sm">
-                  {i}
+                <li key={i} className="panel px-3 py-1.5 text-sm flex items-center gap-2">
+                  <Lightbulb size={16} aria-hidden="true" className="text-dubious shrink-0" />
+                  <span>
+                    <RichText text={i} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -120,7 +128,9 @@ export default function OpeningPage({
               size={280}
               arrows={parseArrows(o.example.arrows)}
             />
-            <p className="text-sm text-muted mt-2">{o.example.caption}</p>
+            <p className="text-sm text-muted mt-2">
+              <RichText text={o.example.caption} />
+            </p>
           </figure>
         )}
       </section>
@@ -142,9 +152,11 @@ export default function OpeningPage({
           disabled={!o.lines.length}
           onClick={() => drill({ kind: 'opening' })}
         >
+          <Target size={20} aria-hidden="true" />
           Drill whole opening
         </button>
         <button className="btn btn-ghost" onClick={() => go({ name: 'play', id, side })}>
+          <Swords size={18} aria-hidden="true" />
           Play vs engine
         </button>
       </section>
@@ -162,6 +174,7 @@ export default function OpeningPage({
                 className="btn btn-secondary mb-2"
                 onClick={() => drill({ kind: 'group', group: g })}
               >
+                <Dumbbell size={18} aria-hidden="true" />
                 Drill this group
               </button>
               <ul className="space-y-1">{buildTree(ls).children.map(branch)}</ul>

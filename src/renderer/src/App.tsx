@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Crown, House, Shield, Swords, type LucideIcon } from 'lucide-react'
 import Home from './screens/Home'
 import OpeningPage from './screens/OpeningPage'
 import Learn from './screens/Learn'
@@ -6,19 +7,21 @@ import Drill from './screens/Drill'
 import Play from './screens/Play'
 import type { Route } from './lib/route'
 
-const NAV: { label: string; route: Route; active: (r: Route) => boolean }[] = [
-  { label: 'Home', route: { name: 'home' }, active: (r) => r.name === 'home' && !r.filter },
+const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) => boolean }[] = [
+  { label: 'Home', icon: House, route: { name: 'home' }, active: (r) => r.name === 'home' && !r.filter },
   {
     label: 'White openings',
+    icon: Crown,
     route: { name: 'home', filter: 'white' },
     active: (r) => r.name === 'home' && r.filter === 'white'
   },
   {
     label: 'Black openings',
+    icon: Shield,
     route: { name: 'home', filter: 'black' },
     active: (r) => r.name === 'home' && r.filter === 'black'
   },
-  { label: 'Play', route: { name: 'play' }, active: (r) => r.name === 'play' }
+  { label: 'Play', icon: Swords, route: { name: 'play' }, active: (r) => r.name === 'play' }
 ]
 
 export default function App(): React.JSX.Element {
@@ -34,6 +37,7 @@ export default function App(): React.JSX.Element {
             aria-current={n.active(route) ? 'page' : undefined}
             onClick={() => go(n.route)}
           >
+            <n.icon size={18} aria-hidden="true" />
             {n.label}
           </button>
         ))}
