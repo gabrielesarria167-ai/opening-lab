@@ -1,0 +1,1254 @@
+{
+  "id": "ruy-lopez",
+  "name": "Ruy Lopez",
+  "eco": "C60-C99",
+  "side": "white",
+  "summary": "The Spanish: Bb5 pressures the knight that guards e5. White builds a d4-e4 centre and squeezes Black in long, rich middlegames.",
+  "ideas": [
+    "Bb5 hits e5's defender; the pressure builds slowly",
+    "Prepare d4 with Re1, c3 and h3; reroute Nbd2-f1-g3",
+    "Know the traps: Noah's Ark, Tarrasch trap, Fishing Pole"
+  ],
+  "example": {
+    "fen": "r2qrbk1/1bpn1p1p/p2p1np1/1p2p3/P2PP3/2P2NNP/1PB2PP1/R1BQR1K1 b - - 0 15",
+    "caption": "Breyer: the knight came to g3 via d2-f1, the centre holds, and a4 opens a second front against b5.",
+    "arrows": [
+      "a4b5",
+      "g3f5"
+    ]
+  },
+  "refs": [
+    {
+      "title": "Wikipedia: Ruy Lopez",
+      "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+    },
+    {
+      "title": "Wikipedia: Marshall Attack",
+      "url": "https://en.wikipedia.org/wiki/Marshall_Attack"
+    },
+    {
+      "title": "Lichess masters explorer: 3.Bb5",
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5"
+    }
+  ],
+  "lines": [
+    {
+      "id": "breyer",
+      "name": "Closed Ruy Lopez: Breyer 9...Nb8",
+      "group": "Closed Morphy",
+      "kind": "main",
+      "eco": "C95",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4",
+      "plans": {
+        "white": "Hold the d4-e4 centre, open the a-file with a4 and play on both wings. The g3-knight can jump to f5 or h5 when the moment comes.",
+        "black": "Finish with ...Bg7, then hit the centre with ...c5 or ...exd4; the Nd7 and Bb7 set-up keeps e5 solid."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f8e7,f1e1,b7b5,a4b3,d7d6,c2c3,e8g8,h2h3,c6b8,d2d4,b8d7,b1d2,c8b7,b3c2,f8e8,d2f1,e7f8,f1g3,g7g6,a2a4"
+        }
+      ]
+    },
+    {
+      "id": "chigorin",
+      "name": "Closed Ruy Lopez: Chigorin 9...Na5",
+      "group": "Closed Morphy",
+      "kind": "main",
+      "eco": "C99",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3",
+      "plans": {
+        "white": "Keep the centre, play Be3 and Rc1, and choose the right moment for d5 to gain space. The kingside attack with Nf1-g3 comes later.",
+        "black": "Pressure d4 with ...a5-a4, ...Bd7 and the c-file; if White plays d5, reroute the knight via b4 or d8."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f8e7,f1e1,b7b5,a4b3,d7d6,c2c3,e8g8,h2h3,c6a5,b3c2,c7c5,d2d4,d8c7,b1d2,c5d4,c3d4,a5c6,d2b3"
+        }
+      ]
+    },
+    {
+      "id": "zaitsev",
+      "name": "Closed Ruy Lopez: Zaitsev 9...Bb7",
+      "group": "Closed Morphy",
+      "kind": "main",
+      "eco": "C92",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7 Ra3",
+      "plans": {
+        "white": "Swing the a3-rook to the kingside, bring the knight via f1 to g3 and use the extra central space; the closed centre favours a kingside attack.",
+        "black": "Counter with ...c4, ...Nd3 or ...f5, and use the b4-knight and the queenside pawn majority."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f8e7,f1e1,b7b5,a4b3,d7d6,c2c3,e8g8,h2h3,c8b7,d2d4,f8e8,b1d2,e7f8,a2a4,h7h6,b3c2,e5d4,c3d4,c6b4,c2b1,c7c5,d4d5,f6d7,a1a3"
+        }
+      ]
+    },
+    {
+      "id": "marshall",
+      "name": "Marshall Attack: 8.c3 d5 main line",
+      "group": "Marshall Attack",
+      "kind": "main",
+      "eco": "C89",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3 Bg4 Qd3 Rae8 Nd2",
+      "plans": {
+        "white": "Survive the attack first: Qf1 to trade queens, f3 to block the g4-bishop, Nf3 or Ne4 to defend. If the attack dies, the extra pawn wins the endgame.",
+        "black": "Keep the initiative with ...Re6 or ...f5-f4, swing the rooks to the kingside and aim at the light squares around White's king. Practice shows enough compensation."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Marshall Attack",
+          "url": "https://en.wikipedia.org/wiki/Marshall_Attack"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f8e7,f1e1,b7b5,a4b3,e8g8,c2c3,d7d5,e4d5,f6d5,f3e5,c6e5,e1e5,c7c6,d2d4,e7d6,e5e1,d8h4,g2g3,h4h3,c1e3,c8g4,d1d3,a8e8,b1d2"
+        }
+      ]
+    },
+    {
+      "id": "anti-marshall-a4",
+      "name": "Anti-Marshall: 8.a4",
+      "group": "Marshall Attack",
+      "kind": "sideline",
+      "eco": "C88",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6 Nbd2",
+      "plans": {
+        "white": "Use the a5-pawn and the outpost on c4: Nc4 and Bc4 hit Black's queenside. The d3 set-up keeps everything safe.",
+        "black": "Trade the b3-bishop with ...Bxb3, play ...Rb8 and ...Qc8, and use the b4-pawn to cramp White."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Marshall Attack",
+          "url": "https://en.wikipedia.org/wiki/Marshall_Attack"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f8e7,f1e1,b7b5,a4b3,e8g8,a2a4,b5b4,d2d3,d7d6,a4a5,c8e6,b1d2"
+        }
+      ]
+    },
+    {
+      "id": "anti-marshall-h3",
+      "name": "Anti-Marshall: 8.h3",
+      "group": "Marshall Attack",
+      "kind": "sideline",
+      "eco": "C88",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3 Na5 Ba2 c5 Nbd2",
+      "plans": {
+        "white": "A slow Italian-style plan: Nf1-g3, c3 and the b4 break, with the a2-bishop pointing at f7.",
+        "black": "Gain queenside space with ...c5 and ...Nc6, and hit the centre with ...d5 when ready."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Marshall Attack",
+          "url": "https://en.wikipedia.org/wiki/Marshall_Attack"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f8e7,f1e1,b7b5,a4b3,e8g8,h2h3,c8b7,d2d3,d7d6,a2a3,c6a5,b3a2,c7c5,b1d2"
+        }
+      ]
+    },
+    {
+      "id": "berlin-endgame",
+      "name": "Berlin Endgame: 4.O-O Nxe4 5.d4",
+      "group": "Berlin Defense",
+      "kind": "main",
+      "eco": "C67",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7 Rad1 Be6 Ng5",
+      "plans": {
+        "white": "Use the healthy kingside majority: f4-f5 or g4 to create a passed pawn, keep the knights active, and avoid opening lines for Black's bishops.",
+        "black": "Hold the light squares with the bishop pair, play ...Rh6, ...Rd8 and ...c5, and stay patient; with good defence the endgame is a draw."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Berlin Defence",
+          "url": "https://en.wikipedia.org/wiki/Berlin_Defence"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,g8f6,e1g1,f6e4,d2d4,e4d6,b5c6,d7c6,d4e5,d6f5,d1d8,e8d8,b1c3,d8e8,h2h3,h7h5,c1f4,f8e7,a1d1,c8e6,f3g5"
+        }
+      ]
+    },
+    {
+      "id": "anti-berlin",
+      "name": "Anti-Berlin: 4.d3",
+      "group": "Berlin Defense",
+      "kind": "sideline",
+      "eco": "C65",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4",
+      "plans": {
+        "white": "A slow manoeuvring game: Re1, Nbd2-f1-g3, Bc2 and a well-timed d4.",
+        "black": "Mirror with ...Ba7, ...Re8 and ...Ne7-g6, and break with ...d5 if White is slow."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Berlin Defence",
+          "url": "https://en.wikipedia.org/wiki/Berlin_Defence"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,g8f6,d2d3,f8c5,c2c3,e8g8,e1g1,d7d6,h2h3,a7a6,b5a4"
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "name": "Exchange Variation: 4.Bxc6 dxc6 5.O-O f6",
+      "group": "Exchange Variation",
+      "kind": "main",
+      "eco": "C69",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4 f3 Be6 Nc3",
+      "plans": {
+        "white": "Play Be3, Kf2 and use the kingside majority (f4, e5, g4): Black's doubled c-pawns can't make a passed pawn, but White's majority can.",
+        "black": "Use the bishop pair with ...Bd6, ...b6 and ...Kf7, keep the position open and avoid a pure pawn endgame."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez, Exchange Variation",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez,_Exchange_Variation"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5c6,d7c6,e1g1,f7f6,d2d4,e5d4,f3d4,c6c5,d4b3,d8d1,f1d1,c8g4,f2f3,g4e6,b1c3"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "name": "Open Ruy Lopez: 9.c3 Bc5 10.Nbd2",
+      "group": "Open Ruy Lopez",
+      "kind": "main",
+      "eco": "C82",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3 Bg6 Nfd4 Bxd4 cxd4",
+      "plans": {
+        "white": "Kick the e4-knight with f3, play Be3 and Rc1, and use the c-file and the pressure on d5.",
+        "black": "Hold e4 and d5, gain queenside space with ...a5-a4 and keep the pieces active."
+      },
+      "refs": [
+        {
+          "title": "Wikibooks: Ruy Lopez, Open Defence 5...Nxe4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bb5/3...a6/4._Ba4/4...Nf6/5._O-O/5...Nxe4"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f6e4,d2d4,b7b5,a4b3,d7d5,d4e5,c8e6,c2c3,f8c5,b1d2,e8g8,b3c2,e6f5,d2b3,f5g6,f3d4,c5d4,c3d4"
+        }
+      ]
+    },
+    {
+      "id": "tarrasch-trap",
+      "name": "Tarrasch trap: 9...Be7 10.Re1 O-O 11.Nd4 Qd7??",
+      "group": "Open Ruy Lopez",
+      "kind": "trap",
+      "eco": "C83",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7 Nxe6 fxe6 Rxe4",
+      "plans": {
+        "white": "A piece up: consolidate with Be3 and Nd2, then trade pieces.",
+        "black": "Lost. After 11.Nd4 the right move was 11...Nxe5."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez, Tarrasch Trap",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez,_Tarrasch_Trap"
+        },
+        {
+          "title": "Wikibooks: Ruy Lopez, Open Defence 5...Nxe4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bb5/3...a6/4._Ba4/4...Nf6/5._O-O/5...Nxe4"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f6e4,d2d4,b7b5,a4b3,d7d5,d4e5,c8e6,c2c3,f8e7,f1e1,e8g8,f3d4"
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "e4": {
+      "why": "Claims the centre and opens lines for the queen and the f1-bishop. Against 1...e5 it leads to the classical open games.",
+      "hint": "Put a pawn in the centre and free your king's bishop and queen in one move.",
+      "alts": [
+        {
+          "san": "d4",
+          "verdict": "good",
+          "why": "A fine opening too, but it leads to closed queen's pawn positions, not this repertoire."
+        }
+      ],
+      "arrows": [
+        "e2e4"
+      ]
+    },
+    "e4 e5": {
+      "why": "Black claims an equal share of the centre and stops a free d4."
+    },
+    "e4 e5 Nf3": {
+      "why": "Develops with a threat to e5, so Black must spend the next move defending it.",
+      "hint": "Develop a kingside piece while attacking Black's centre pawn.",
+      "alts": [
+        {
+          "san": "Nc3",
+          "verdict": "good",
+          "why": "The Vienna; solid but less testing."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6": {
+      "why": "The natural defence: the knight develops and protects e5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5": {
+      "why": "The Ruy Lopez: the bishop attacks the c6-knight, the main defender of e5. Bxc6 and Nxe5 doesn't win a pawn yet (...Qd4 forks), but the pressure lasts the whole game.",
+      "hint": "Put pressure on the piece that defends Black's e-pawn.",
+      "alts": [
+        {
+          "san": "Bc4",
+          "verdict": "good",
+          "why": "The Italian Game: aims at f7 instead."
+        },
+        {
+          "san": "d4",
+          "verdict": "good",
+          "why": "The Scotch: opens the centre at once."
+        }
+      ],
+      "arrows": [
+        "f1b5",
+        "b5c6"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6": {
+      "why": "The Morphy Defence: Black asks the bishop at once. Since Bxc6 doesn't win e5 yet, Black loses nothing, and ...b5 can later gain space with tempo."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4": {
+      "why": "Keeps the pressure on c6 and keeps the bishop; later it can drop to b3, where it aims at f7.",
+      "hint": "Keep your bishop on the diagonal toward Black's king, out of the pawn's reach.",
+      "alts": [
+        {
+          "san": "Bxc6",
+          "verdict": "good",
+          "why": "The Exchange Variation (see its own line)."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6": {
+      "why": "Develops and hits e4 while White's bishop is far away."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O": {
+      "why": "Castles instead of defending e4: if ...Nxe4, Re1 and d4 open the centre while Black's king is still in the middle. It is the main move by far.",
+      "hint": "Get your king safe and leave your e-pawn as a poisoned offer.",
+      "alts": [
+        {
+          "san": "d3",
+          "verdict": "good",
+          "why": "Solid; it avoids the Open Defence."
+        },
+        {
+          "san": "Qe2",
+          "verdict": "good",
+          "why": "The Worrall Attack, protecting e4 with the queen."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7": {
+      "why": "The Closed Defence: Black prepares to castle and leaves e4 alone for now. ...Nxe4 is the Open Defence."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1": {
+      "why": "Protects e4 with the rook, so the threat of Bxc6 and Nxe5 becomes real; Black has to deal with it.",
+      "hint": "Defend your e-pawn with a rook so that your threat against Black's e-pawn becomes real.",
+      "alts": [
+        {
+          "san": "Bxc6",
+          "verdict": "good",
+          "why": "The Exchange Deferred: harmless but playable."
+        }
+      ],
+      "arrows": [
+        "f1e1"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5": {
+      "why": "Removes the threat: the bishop is pushed away from c6, gaining queenside space."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3": {
+      "why": "The bishop retreats to its ideal diagonal, aiming at f7 and backing up a future d4.",
+      "hint": "Retreat your bishop to a square from where it aims at f7.",
+      "arrows": [
+        "b3f7"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6": {
+      "why": "Supports e5 and opens the c8-bishop: the classical closed set-up."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3": {
+      "why": "Prepares d4 and gives the b3-bishop a retreat on c2 if ...Na5 comes. White's whole plan is to build a d4-e4 centre.",
+      "hint": "Prepare your d-pawn's advance and give your bishop a future retreat square.",
+      "alts": [
+        {
+          "san": "h3",
+          "verdict": "good",
+          "why": "Also played; it rules out ...Bg4 first."
+        }
+      ],
+      "arrows": [
+        "c2c3",
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O": {
+      "why": "Black castles and finishes basic development."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3": {
+      "why": "A key prophylactic move: it stops ...Bg4, which would pin the f3-knight and add pressure on d4. With h3 in, White can push d4 and keep it.",
+      "hint": "Stop Black's light bishop from pinning your knight before you push in the centre.",
+      "alts": [
+        {
+          "san": "d4",
+          "verdict": "good",
+          "why": "Playable, but after ...Bg4 the pressure on d4 is annoying."
+        },
+        {
+          "san": "d3",
+          "verdict": "good",
+          "why": "A slower, solid set-up."
+        }
+      ],
+      "arrows": [
+        "h2h3"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8": {
+      "why": "The Breyer: the knight retreats to reroute via d7. It frees the c-pawn for ...c5 and supports e5 from d7; on c6 it was blocking the c-pawn and could be hit by d5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4": {
+      "why": "Now White builds the full centre; with h3 in, there is no ...Bg4 pin.",
+      "hint": "Build your two-pawn centre now that the pin is ruled out.",
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7": {
+      "why": "The knight arrives on d7, where it supports e5 and can go to b6 or f8 later."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2": {
+      "why": "Starts the standard Nbd2-f1-g3 manoeuvre; with c3 played, the knight has no other good route.",
+      "hint": "Start rerouting your queen's knight toward the kingside.",
+      "arrows": [
+        "b1d2",
+        "d2f1"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7": {
+      "why": "Develops on the long diagonal, adding pressure on e4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2": {
+      "why": "The bishop drops to c2 to protect e4, so the d2-knight can leave without e4 becoming weak. On c2 it is also safe from ...c5-c4.",
+      "hint": "Add a defender to your e-pawn so your knight can leave d2."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8": {
+      "why": "The rook adds pressure on e4 and prepares ...Bf8."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1": {
+      "why": "The knight heads for g3, where it guards e4 and eyes f5.",
+      "hint": "Continue the knight's trip toward the kingside."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8": {
+      "why": "The bishop retreats to f8 to protect the king and prepare ...g6 and ...Bg7, aiming at d4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3": {
+      "why": "The knight arrives on g3, eyeing f5 and h5 and guarding e4.",
+      "hint": "Finish the knight's trip on a square that guards your e-pawn and eyes f5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6": {
+      "why": "Prepares ...Bg7 and takes f5 away from the g3-knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4": {
+      "why": "Opens a second front: the a-file can open and b5 becomes a target. It is the most popular plan.",
+      "hint": "Open a second front by challenging Black's queenside pawns.",
+      "alts": [
+        {
+          "san": "b3",
+          "verdict": "good",
+          "why": "Prepares c4 to gain queenside space."
+        },
+        {
+          "san": "Bg5",
+          "verdict": "good",
+          "why": "Develops with a pin-like idea on the f6-knight."
+        }
+      ],
+      "arrows": [
+        "a2a4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5": {
+      "why": "The Chigorin: the knight hits the b3-bishop, so it must drop to c2; then ...c5 gains queenside space."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2": {
+      "why": "The bishop retreats to c2, where it stays on the b1-h7 diagonal and guards e4. This is why White played c3 earlier.",
+      "hint": "Retreat your bishop to the square your c-pawn prepared for it."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5": {
+      "why": "Gains space and prepares ...Qc7 to support e5 and pressure d4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4": {
+      "why": "The central push: White now has the classic Ruy Lopez centre.",
+      "hint": "Push your d-pawn to claim the centre.",
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7": {
+      "why": "Supports e5 and lines the queen up on the c-file: the classical Chigorin set-up."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2": {
+      "why": "Develops the knight toward f1 or b3.",
+      "hint": "Develop your queen's knight to a square with routes to both wings."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4": {
+      "why": "Black opens the c-file for the queen and rooks."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4": {
+      "why": "Recaptures and keeps the d4-e4 centre; now the c-file is open for both sides.",
+      "hint": "Recapture toward the centre to keep your two pawns."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6": {
+      "why": "The knight comes back from a5 to pressure d4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3": {
+      "why": "The knight goes to b3, protecting d4, covering c5 and freeing d2 for the bishop. It is the most popular move.",
+      "hint": "Bring your knight to the queenside where it protects your d-pawn and eyes c5.",
+      "alts": [
+        {
+          "san": "d5",
+          "verdict": "good",
+          "why": "Gains space and kicks the knight, but gives Black the e5 and c5 squares."
+        },
+        {
+          "san": "a3",
+          "verdict": "good",
+          "why": "Keeps the knight out of b4."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7": {
+      "why": "The Zaitsev: Black puts the bishop on the long diagonal to **pressure e4**, planning ...Re8 and ...Bf8. It was Karpov's favourite."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4": {
+      "why": "White builds the centre; with h3 in, there is no pin on the f3-knight.",
+      "hint": "Build your two-pawn centre now that the pin is ruled out.",
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8": {
+      "why": "The rook **adds a third attacker to e4** and prepares ...Bf8."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2": {
+      "why": "Defends e4 a second time and starts the knight's trip. Ng5 Rf8 Nf3 is a known way to repeat moves.",
+      "hint": "Develop your queen's knight so it also defends your e-pawn.",
+      "alts": [
+        {
+          "san": "Ng5",
+          "verdict": "good",
+          "why": "After ...Rf8 Nf3 Re8 Ng5 the game is drawn by repetition, if you want that."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8": {
+      "why": "The bishop retreats to f8, **guarding the king** and freeing e7 for the rook's pressure."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4": {
+      "why": "Hits b5 before the knight goes to f1. Playing the knight to f1 at once would **drop e4**.",
+      "hint": "Attack Black's queenside pawns before rerouting your knight.",
+      "alts": [
+        {
+          "san": "Nf1",
+          "verdict": "mistake",
+          "why": "Loses a pawn: ...exd4 cxd4 Na5 Bc2 Nxe4, and White lacks compensation."
+        },
+        {
+          "san": "a3",
+          "verdict": "good",
+          "why": "Also common; it keeps ...Nb4 out."
+        },
+        {
+          "san": "d5",
+          "verdict": "good",
+          "why": "Closes the centre at once."
+        }
+      ],
+      "arrows": [
+        "a2a4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6": {
+      "why": "Prevents Ng5 jumps and Bg5 pins, **making ...Nb4 possible later**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2": {
+      "why": "The bishop drops to c2, **shielding e4** and dodging ...Na5.",
+      "hint": "Retreat your bishop so that it supports your e-pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4": {
+      "why": "Black **gives up the centre to activate the pieces**: ...Nb4 next hits the c2-bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4": {
+      "why": "Recaptures, **keeping two pawns in the centre**.",
+      "hint": "Recapture toward the centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4": {
+      "why": "Hits the c2-bishop and **eyes d3**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1": {
+      "why": "The bishop retreats to b1, **staying on the b1-h7 diagonal** and out of the knight's reach.",
+      "hint": "Keep your bishop on its diagonal by retreating it into the corner."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5": {
+      "why": "Strikes at d4 to **open lines for the b7-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5": {
+      "why": "Closes the centre and **shuts in the b7-bishop**; White gains space.",
+      "hint": "Advance your d-pawn to close the centre and shut in Black's light bishop.",
+      "arrows": [
+        "d4d5"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7": {
+      "why": "The knight heads for e5 or c5 and **frees the f-pawn** for ...f5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7 Ra3": {
+      "why": "The rook lift: the a1-rook **swings along the third rank** toward the kingside, a typical Zaitsev idea.",
+      "hint": "Lift a rook along the third rank toward the kingside.",
+      "arrows": [
+        "a3g3"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O": {
+      "why": "Black castles first, keeping **...d5 in reserve as a gambit**. It also sidesteps lines where Black has committed to ...d6."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3": {
+      "why": "Prepares d4 and **keeps a retreat on c2** for the bishop. It also allows the Marshall Attack.",
+      "hint": "Prepare your d-pawn's advance and keep a retreat for your bishop.",
+      "alts": [
+        {
+          "san": "a4",
+          "verdict": "good",
+          "why": "The main Anti-Marshall (see its own line)."
+        },
+        {
+          "san": "h3",
+          "verdict": "good",
+          "why": "The other Anti-Marshall (see its own line)."
+        }
+      ],
+      "arrows": [
+        "c2c3"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5": {
+      "why": "The Marshall Attack: Black **sacrifices a pawn for a fierce kingside attack**, using the time White spends taking it."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5": {
+      "why": "Accepts the gambit. Declining is possible, but **taking is the only test**.",
+      "hint": "Accept the offered central pawn.",
+      "alts": [
+        {
+          "san": "d4",
+          "verdict": "good",
+          "why": "Declines; ...exd4 e5 Ne4 cxd4 Bf5 is fine for Black."
+        },
+        {
+          "san": "d3",
+          "verdict": "dubious",
+          "why": "Harmless: ...dxe4 dxe4 Qxd1 and Black equalises at once."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5": {
+      "why": "Recaptures, **opening the e-file** and keeping the knight centralised."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5": {
+      "why": "Takes the e5-pawn: White is now **two pawns up for a moment**.",
+      "hint": "Grab Black's central pawn with your knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5": {
+      "why": "Black removes the knight to **open lines** toward White's king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5": {
+      "why": "Recaptures with the rook. **White is a pawn up**, but the rook stands exposed on e5.",
+      "hint": "Recapture with your rook."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6": {
+      "why": "The modern main line: ...c6 **supports the d5-knight** and opens d6 for the bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4": {
+      "why": "Opens the c1-bishop and **takes e5 and c5 under control**.",
+      "hint": "Strike in the centre to open your dark-squared bishop and control key squares.",
+      "alts": [
+        {
+          "san": "d3",
+          "verdict": "good",
+          "why": "A quieter way to develop."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6": {
+      "why": "Attacks the rook with tempo and **aims the bishop at h2**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1": {
+      "why": "The rook drops back to safety, **controlling the e-file**.",
+      "hint": "Bring your attacked rook back to safety on the open file."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4": {
+      "why": "The queen joins the attack, **hitting h2** with the bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3": {
+      "why": "Blocks the attack on h2. The light squares around the king **weaken**, but there is no better way.",
+      "hint": "Block the queen-and-bishop battery aimed at your king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3": {
+      "why": "The queen goes to h3, **pressing on g2 and the light squares**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3": {
+      "why": "Develops the bishop and **guards key dark squares** around the king. It is the most popular move.",
+      "hint": "Develop your queenside bishop to a square near your king.",
+      "alts": [
+        {
+          "san": "Re4",
+          "verdict": "good",
+          "why": "The sharper alternative; ...g5 follows."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3 Bg4": {
+      "why": "Hits the d1-queen with tempo and **takes the f3 square away**, so White can't defend with a queen or knight there."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3 Bg4 Qd3": {
+      "why": "The queen **guards f1, f3 and the light squares** in front of the king.",
+      "hint": "Bring your queen out to guard the light squares in front of your king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3 Bg4 Qd3 Rae8": {
+      "why": "Brings the last rook into the attack and **eyes the e-file**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3 Be3 Bg4 Qd3 Rae8 Nd2": {
+      "why": "Develops the last minor piece. The knight **aims for f1 or e4** to help defend.",
+      "hint": "Develop your last minor piece toward your king's defence."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4": {
+      "why": "Attacks b5 at once, **so ...d5 never gets time**. Kasparov used it to beat Short in 1993.",
+      "hint": "Attack Black's queenside pawns instead of preparing the centre.",
+      "arrows": [
+        "a2a4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4": {
+      "why": "The modern reply: Black **pushes past the a-pawn** and gains queenside space."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3": {
+      "why": "A quiet move that **protects e4** and keeps the position closed.",
+      "hint": "Protect your e-pawn with a pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6": {
+      "why": "Black solidifies e5 and **opens the c8-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5": {
+      "why": "Fixes the b-pawns and **gains space**; a6 becomes weak.",
+      "hint": "Advance your rook's pawn to fix Black's queenside."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6": {
+      "why": "Offers to trade White's **strong b3-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6 Nbd2": {
+      "why": "Develops while **covering c4 and b3**, so the bishop has support.",
+      "hint": "Develop your knight to support your light-squared bishop.",
+      "alts": [
+        {
+          "san": "Bxe6",
+          "verdict": "good",
+          "why": "Also common; ...fxe6 gives Black an open f-file."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3": {
+      "why": "Rules out ...Bg4 and **keeps d3 as an option**; after ...d5, exd5 Nxd5 the f3-knight is not pinned.",
+      "hint": "Take the g4-square away from Black's bishop before choosing a central plan.",
+      "arrows": [
+        "h2h3"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7": {
+      "why": "The bishop takes **the long diagonal**, pressing e4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3": {
+      "why": "Protects e4 with a pawn and **avoids the Marshall gambit** for good.",
+      "hint": "Protect your e-pawn with a pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6": {
+      "why": "Black supports e5 and **mirrors White's calm set-up**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3": {
+      "why": "Gives the bishop a **retreat on a2** after ...Na5.",
+      "hint": "Give your bishop a safe square on the queenside."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3 Na5": {
+      "why": "Hits the bishop to **trade it or push it back**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3 Na5 Ba2": {
+      "why": "The bishop keeps its **diagonal toward f7**.",
+      "hint": "Retreat your bishop while keeping its long diagonal."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3 Na5 Ba2 c5": {
+      "why": "Gains space and **covers d4 and b4**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3 Na5 Ba2 c5 Nbd2": {
+      "why": "Starts the **Nbd2-f1-g3 manoeuvre**, the standard plan in d3 set-ups.",
+      "hint": "Start rerouting your queen's knight.",
+      "alts": [
+        {
+          "san": "Nc3",
+          "verdict": "good",
+          "why": "Also popular: the knight eyes d5."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6": {
+      "why": "The Berlin Defence: Black **counter-attacks e4 at once** instead of ...a6. Kramnik made it famous as a drawing weapon."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O": {
+      "why": "Castles and **lets e4 go**, because d4 and Re1 win it back with interest.",
+      "hint": "Get your king safe and leave your e-pawn as a poisoned offer.",
+      "alts": [
+        {
+          "san": "d3",
+          "verdict": "good",
+          "why": "The Anti-Berlin (see its own line), keeping queens on."
+        },
+        {
+          "san": "Nc3",
+          "verdict": "good",
+          "why": "Transposes to the Four Knights Game."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4": {
+      "why": "Black **takes the pawn**; White will regain it, but the trades lead to a solid endgame."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4": {
+      "why": "Opens the centre and **hits e5** while Black's king is still uncastled.",
+      "hint": "Open the centre while Black's king is still at home.",
+      "alts": [
+        {
+          "san": "Re1",
+          "verdict": "good",
+          "why": "Safe but drawish: ...Nd6 Nxe5 Be7 and the position is symmetrical."
+        }
+      ],
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6": {
+      "why": "Hits the b5-bishop and **heads for f5**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6": {
+      "why": "Trades on c6 to **double Black's pawns** and open the d-file.",
+      "hint": "Exchange your bishop to damage Black's pawn structure."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6": {
+      "why": "Recaptures toward the centre, **opening lines for the queen and c8-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5": {
+      "why": "Regains the pawn and **kicks the d6-knight**; White now has a kingside pawn majority.",
+      "hint": "Win back your pawn while kicking Black's knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": {
+      "why": "The best square: the knight **covers d4 and e7** and invites the queen trade."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+": {
+      "why": "Trades queens with check: **Black loses the right to castle**, and White keeps the healthy kingside majority.",
+      "hint": "Trade queens with check to keep Black's king in the centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8": {
+      "why": "The Berlin Endgame: Black has **the bishop pair and a solid fortress**, in return for doubled pawns and a king on d8."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3": {
+      "why": "The most popular move: the knight **heads for e4 and covers d5**.",
+      "hint": "Develop your queen's knight toward the centre.",
+      "alts": [
+        {
+          "san": "h3",
+          "verdict": "good",
+          "why": "Prophylaxis first; often transposes."
+        },
+        {
+          "san": "Rd1+",
+          "verdict": "good",
+          "why": "A check that gains a tempo on the king."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8": {
+      "why": "The king **steps off the d-file**, away from rook checks."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3": {
+      "why": "Takes g4 from Black's knight and bishop and **prepares g4** to kick the f5-knight.",
+      "hint": "Take a square from Black's minor pieces and prepare a kingside pawn advance."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5": {
+      "why": "Stops g4 for good and **gives the h8-rook a route** via h6."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4": {
+      "why": "Develops to f4, **supporting the e5-pawn** and taking the h2-b8 diagonal.",
+      "hint": "Develop your bishop to protect your advanced e-pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7": {
+      "why": "Develops and **guards g5 and h4**; the king is now safe on e8."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7 Rad1": {
+      "why": "Takes the only open file with the rook; **d7 is the entry square**.",
+      "hint": "Put a rook on the only open file.",
+      "arrows": [
+        "a1d1"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7 Rad1 Be6": {
+      "why": "Develops the last piece and **covers d7 and c4**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7 Rad1 Be6 Ng5": {
+      "why": "Attacks the e6-bishop and **forces Black to decide** about it; ...Rh6 is the usual answer.",
+      "hint": "Jump at Black's bishop with your knight.",
+      "arrows": [
+        "g5e6"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3": {
+      "why": "The Anti-Berlin: **protects e4 and avoids the drawish endgame**, keeping queens on.",
+      "hint": "Protect your e-pawn with a pawn and keep queens on the board.",
+      "alts": [
+        {
+          "san": "O-O",
+          "verdict": "good",
+          "why": "The main line, allowing the Berlin Endgame."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5": {
+      "why": "Develops actively, **aiming at f2**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3": {
+      "why": "Prepares d4 and **gives the bishop a retreat** via a4 to c2.",
+      "hint": "Prepare a central pawn advance and a retreat path for your bishop.",
+      "alts": [
+        {
+          "san": "Bxc6",
+          "verdict": "good",
+          "why": "Also popular: ...dxc6, but then don't grab e5, because Nxe5? Qd4! hits the knight and f2."
+        },
+        {
+          "san": "O-O",
+          "verdict": "good",
+          "why": "Flexible; usually transposes."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O": {
+      "why": "Black **castles quickly**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O": {
+      "why": "White castles too.",
+      "hint": "Make your king safe."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6": {
+      "why": "Supports e5 and **opens the c8-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3": {
+      "why": "Stops ...Bg4 and ...Ng4: **standard prophylaxis** in d3 set-ups.",
+      "hint": "Take the g4-square away from Black's pieces.",
+      "alts": [
+        {
+          "san": "Nbd2",
+          "verdict": "good",
+          "why": "The most popular move, heading for f1."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6": {
+      "why": "Asks the bishop to **declare its intentions**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 a6 Ba4": {
+      "why": "Keeps the bishop, **staying on the diagonal** toward e8 and later c2.",
+      "hint": "Keep your bishop by retreating it along its diagonal.",
+      "alts": [
+        {
+          "san": "Bxc6",
+          "verdict": "good",
+          "why": "Also played; the structure becomes like the Exchange Variation."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6": {
+      "why": "The Exchange Variation: White **gives up the bishop pair to double Black's pawns**. The goal is an endgame where White's kingside majority makes a passed pawn.",
+      "hint": "Exchange your bishop for the knight to damage Black's pawns.",
+      "alts": [
+        {
+          "san": "Ba4",
+          "verdict": "good",
+          "why": "The main line, keeping the bishop."
+        }
+      ],
+      "arrows": [
+        "b5c6"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6": {
+      "why": "Recaptures toward the centre so **the queen and c8-bishop open up**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O": {
+      "why": "Castles and **prepares d4**. Grabbing e5 at once fails to ...Qd4, which forks the knight and e4.",
+      "hint": "Get your king safe before striking in the centre.",
+      "alts": [
+        {
+          "san": "Nxe5",
+          "verdict": "mistake",
+          "why": "...Qd4! hits the knight and e4, and Black wins the pawn back with the bishop pair."
+        },
+        {
+          "san": "d4",
+          "verdict": "good",
+          "why": "Also fine; trades lead to the same kind of endgame."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6": {
+      "why": "Protects e5 with a pawn and **keeps the bishop pair**; ...Bg4 is the other main move."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4": {
+      "why": "Opens the centre **to trade pawns**; every exchange brings White closer to a good endgame.",
+      "hint": "Break in the centre to trade pawns.",
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4": {
+      "why": "Black takes, **accepting the pawn trade**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4": {
+      "why": "Recaptures with the knight and **centralises it**.",
+      "hint": "Recapture with your knight.",
+      "alts": [
+        {
+          "san": "Qxd4",
+          "verdict": "good",
+          "why": "The theory move: ...Qxd4 Nxd4 reaches the same type of endgame."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5": {
+      "why": "Kicks the knight and **gains queenside space**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3": {
+      "why": "The knight drops to b3, **watching c5 and d4**.",
+      "hint": "Retreat your knight to a square that watches Black's queenside pawns."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1": {
+      "why": "Black **trades queens**, killing White's attacking chances."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1": {
+      "why": "Recaptures and **takes the open d-file**.",
+      "hint": "Recapture and take the open file."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4": {
+      "why": "Develops **with tempo on the d1-rook**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4 f3": {
+      "why": "Blocks the bishop and **supports e4**, White's key central pawn.",
+      "hint": "Block the bishop with a pawn that also supports your centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4 f3 Be6": {
+      "why": "Retreats, **eyeing the b3-knight and c4**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4 f3 Be6 Nc3": {
+      "why": "Develops the last minor piece and **covers d5 and e4**.",
+      "hint": "Develop your last minor piece.",
+      "alts": [
+        {
+          "san": "Be3",
+          "verdict": "good",
+          "why": "Also natural; the order of development hardly matters."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4": {
+      "why": "The Open Defence: Black **grabs e4 and gets free piece play**. White will win the pawn back, but Black's pieces become active."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4": {
+      "why": "Opens the centre while Black's king is uncastled and **hits e5**.",
+      "hint": "Strike in the centre while Black's king is still at home.",
+      "alts": [
+        {
+          "san": "Re1",
+          "verdict": "dubious",
+          "why": "...Nc5! hits the bishop, and Black is doing well."
+        },
+        {
+          "san": "Bxc6",
+          "verdict": "dubious",
+          "why": "...dxc6 Re1 Nd6 and Black is equal or slightly better."
+        }
+      ],
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5": {
+      "why": "Gains time on the bishop **so ...d5 can follow**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3": {
+      "why": "The bishop **targets d5**, the pawn that holds Black's centre together.",
+      "hint": "Retreat your bishop to a square from where it hits Black's centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5": {
+      "why": "Supports the e4-knight and **claims the centre**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5": {
+      "why": "Regains the pawn and **gains space** with a pawn on e5.",
+      "hint": "Win back your pawn and gain space."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6": {
+      "why": "Defends d5 and develops: **practically forced**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3": {
+      "why": "Gives the bishop **a retreat on c2** and secures d4 for a knight. It is the classical main line.",
+      "hint": "Make a retreat square for your bishop and cover d4.",
+      "alts": [
+        {
+          "san": "Nbd2",
+          "verdict": "good",
+          "why": "The most popular move; ...Nc5 c3 leads to the Bernstein lines."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5": {
+      "why": "The active set-up: the bishop **eyes f2**, a key target in many tactics."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2": {
+      "why": "**Challenges the e4-knight**: it must be traded or supported.",
+      "hint": "Develop with a challenge to Black's centralised knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O": {
+      "why": "Black castles; **sacrifices on f2** are in the air."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2": {
+      "why": "Adds a second attacker to the e4-knight and **aims at h7**.",
+      "hint": "Retreat your bishop to a diagonal that hits the knight and points at Black's king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5": {
+      "why": "**Reinforces e4** so the knight can stay."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3": {
+      "why": "Attacks the c5-bishop and **heads for d4**.",
+      "hint": "Chase the bishop with your knight and head for the d4-square."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3 Bg6": {
+      "why": "Gets the bishop **out of the c2-bishop's line** while still watching e4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3 Bg6 Nfd4": {
+      "why": "Plants the knight on **the d4 outpost**, the heart of White's position.",
+      "hint": "Put a knight on the central outpost in front of Black's pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3 Bg6 Nfd4 Bxd4": {
+      "why": "Black **trades off the strong knight**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3 Bg6 Nfd4 Bxd4 cxd4": {
+      "why": "Recaptures with the pawn, **fixing Black's d5-pawn** and opening the c-file.",
+      "hint": "Recapture with a pawn to strengthen your centre and open a file."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7": {
+      "why": "The traditional set-up: solid, **preparing to castle**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1": {
+      "why": "Protects e5 and **prepares Nd4**, which sets the Tarrasch trap.",
+      "hint": "Put a rook behind your e-pawn and prepare a knight jump to the centre.",
+      "alts": [
+        {
+          "san": "Nbd2",
+          "verdict": "good",
+          "why": "The usual move today."
+        }
+      ],
+      "arrows": [
+        "f1e1"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O": {
+      "why": "Black castles; now ...Qd7 would be a **fatal slip**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4": {
+      "why": "The knight hits the c6-knight and the e6-bishop and **sets the trap**.",
+      "hint": "Centralise your knight to attack Black's bishop and knight at once.",
+      "arrows": [
+        "f3d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7": {
+      "why": "A natural defence that **loses a piece**: the queen ends up behind the d5-pawn, which will be pinned. ...Nxe5! was best."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7 Nxe6": {
+      "why": "Removes the e6-bishop; however Black recaptures, **the d5-pawn ends up pinned**.",
+      "hint": "Remove the piece that guards Black's central pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7 Nxe6 fxe6": {
+      "why": "Recaptures, but now the d5-pawn is **all that shields the d7-queen** from White's queen."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7 Nxe6 fxe6 Rxe4": {
+      "why": "Wins a piece: ...dxe4 would open the d-file and **lose the queen to Qxd7**.",
+      "hint": "Capture the knight that is defended only by a pinned pawn.",
+      "arrows": [
+        "e1e4",
+        "d1d7"
+      ]
+    }
+  }
+}
