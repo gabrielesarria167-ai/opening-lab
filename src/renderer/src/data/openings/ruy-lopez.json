@@ -305,6 +305,172 @@
           "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,g8f6,e1g1,f6e4,d2d4,b7b5,a4b3,d7d5,d4e5,c8e6,c2c3,f8e7,f1e1,e8g8,f3d4"
         }
       ]
+    },
+    {
+      "id": "schliemann",
+      "name": "Schliemann Defense: 3...f5 4.d3",
+      "group": "Black sidelines",
+      "kind": "sideline",
+      "eco": "C63",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Qd3 d6 Qc4 Qe7 Nc3",
+      "plans": {
+        "white": "Keep Black's king in the centre: Qc4 covers g8, Nc3-d5 hits the queen, and Bg5 or Bxc6 can follow. White scores very well here.",
+        "black": "Castle long or untangle with ...Bd7 and ...O-O-O, and use the half-open f-file."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,f7f5,d2d3,f5e4,d3e4,g8f6,e1g1,f8c5,d1d3,d7d6,d3c4,d8e7,b1c3"
+        }
+      ]
+    },
+    {
+      "id": "classical",
+      "name": "Classical (Cordel) Defense: 3...Bc5 4.c3",
+      "group": "Black sidelines",
+      "kind": "sideline",
+      "eco": "C64",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5 h6 Bh4 d6 a4",
+      "plans": {
+        "white": "Gain space with a4-a5 to harass the b6-bishop, keep the pin on f6 and build up behind the d4-e4 centre.",
+        "black": "Break the pin with ...g5 only when safe, answer a4 with ...a5, and keep pressure on d4."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,f8c5,c2c3,g8f6,e1g1,e8g8,d2d4,c5b6,c1g5,h7h6,g5h4,d7d6,a2a4"
+        }
+      ]
+    },
+    {
+      "id": "steinitz-trap",
+      "name": "Steinitz Defense: 3...d6 and Tarrasch's Dresden trap",
+      "group": "Black sidelines",
+      "kind": "trap",
+      "eco": "C66",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5 Qxd8 Raxd8 Nxe5",
+      "plans": {
+        "white": "A clean extra pawn: consolidate with Nd3, Bf4 or Bg5 and f3, and beware ...Bxe4 tricks against the back rank.",
+        "black": "The correct move was 7...exd4, giving up the centre to keep material."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez, Tarrasch Trap",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez,_Tarrasch_Trap"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,d7d6,d2d4,c8d7,b1c3,g8f6,e1g1,f8e7,f1e1"
+        }
+      ]
+    },
+    {
+      "id": "bird",
+      "name": "Bird Defense: 3...Nd4 4.Nxd4",
+      "group": "Black sidelines",
+      "kind": "sideline",
+      "eco": "C61",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Ba4 Ne7 f4",
+      "plans": {
+        "white": "Use the f-file and the kingside space: f4-f5, Qh5 or Nd2-f3 and Kh1, with the d4-pawn as a long-term target.",
+        "black": "Hold the d4-wedge with ...Bc5, castle and play ...d5 to free the position."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,c6d4,f3d4,e5d4,e1g1,f8c5,d2d3,c7c6,b5a4,g8e7,f2f4"
+        }
+      ]
+    },
+    {
+      "id": "cozio",
+      "name": "Cozio Defense: 3...Nge7 4.O-O",
+      "group": "Black sidelines",
+      "kind": "sideline",
+      "eco": "C60",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+ Be6 Bg5 Qd6 Nbd2",
+      "plans": {
+        "white": "Use the lead in development: Nb3 or Ne4, Rc1 and pressure on e6 while Black's king is still uncastled.",
+        "black": "Castle as soon as possible, blockade d5 and pressure the isolated d4-pawn."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,g8e7,e1g1,g7g6,c2c3,f8g7,d2d4,e5d4,c3d4,d7d5,e4d5,e7d5,f1e1,c8e6,c1g5,d8d6,b1d2"
+        }
+      ]
+    },
+    {
+      "id": "noahs-ark",
+      "name": "Steinitz Deferred: 4...d6 5.c3, dodging Noah's Ark",
+      "group": "Traps",
+      "kind": "sideline",
+      "eco": "C76",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6 O-O Bg7 Re1",
+      "plans": {
+        "white": "Hold the centre with Re1, h3 and Nbd2; play d5 or dxe5 when it suits you, and keep the bishop safe on c2 after Bc2.",
+        "black": "Fianchetto, then pressure d4 with ...Nf6, ...O-O and ...exd4, or break with ...f5."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Noah's Ark Trap",
+          "url": "https://en.wikipedia.org/wiki/Noah%27s_Ark_Trap"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5a4,d7d6,c2c3,c8d7,d2d4,g7g6,e1g1,f8g7,f1e1"
+        }
+      ]
+    },
+    {
+      "id": "fishing-pole",
+      "name": "Fishing Pole: 4...Ng4?! 5.h3 h5, don't bite",
+      "group": "Traps",
+      "kind": "trap",
+      "eco": "C65",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 d3 Bc5 Nc3 d6 Na4",
+      "plans": {
+        "white": "Trade the knight for the c5-bishop to kill the pressure on f2, then play c3 and d4; take on g4 only when ...Qh4 no longer works. The engine gives White about +2.",
+        "black": "Black has wasted time; the g4-knight must retreat sooner or later."
+      },
+      "refs": [
+        {
+          "title": "Wikipedia: Fishing Pole (chess)",
+          "url": "https://en.wikipedia.org/wiki/Fishing_Pole_(chess)"
+        },
+        {
+          "title": "Wikipedia: Ruy Lopez",
+          "url": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+        },
+        {
+          "title": "Lichess masters explorer",
+          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e5,g1f3,b8c6,f1b5,g8f6,e1g1,f6g4,h2h3,h7h5"
+        }
+      ]
     }
   ],
   "notes": {
@@ -606,8 +772,8 @@
       "alts": [
         {
           "san": "Nf1",
-          "verdict": "mistake",
-          "why": "Loses a pawn: ...exd4 cxd4 Na5 Bc2 Nxe4, and White lacks compensation."
+          "verdict": "dubious",
+          "why": "Premature: ...exd4 cxd4 Na5 Bc2 Nxe4 wins a pawn, which is why a4 or a3 comes first."
         },
         {
           "san": "a3",
@@ -1248,6 +1414,422 @@
       "arrows": [
         "e1e4",
         "d1d7"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5": {
+      "why": "The Schliemann (Jaenisch) Gambit: Black **hits e4 with the f-pawn** to grab the initiative, at the cost of loosening the king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3": {
+      "why": "The safe answer: **protects e4 with a pawn** and avoids the sharp theory.",
+      "hint": "Protect your e-pawn with a pawn instead of entering wild complications.",
+      "alts": [
+        {
+          "san": "Nc3",
+          "verdict": "good",
+          "why": "The main theoretical move, sharper."
+        },
+        {
+          "san": "exf5",
+          "verdict": "dubious",
+          "why": "Grabs a pawn but lets Black play ...e4 with a strong centre."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4": {
+      "why": "Black takes, **opening the f-file**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4": {
+      "why": "Recaptures and keeps **a solid centre pawn on e4**.",
+      "hint": "Recapture toward the centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6": {
+      "why": "Develops and **attacks e4** again."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O": {
+      "why": "Castles; e4 is safe because ...Nxe4 runs into Qd5 or Re1 tricks against the uncastled king.",
+      "hint": "Get your king safe before Black's pieces get going."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5": {
+      "why": "Develops actively, **aiming at f2**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Qd3": {
+      "why": "The queen heads for c4, where it **hits the c5-bishop and stops ...O-O**.",
+      "hint": "Bring your queen to a square from which it will control g8 and hit the c5-bishop.",
+      "alts": [
+        {
+          "san": "Bxc6",
+          "verdict": "good",
+          "why": "The most popular move, ruining Black's pawns before ...O-O."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Qd3 d6": {
+      "why": "Protects the c5-bishop and **opens the c8-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Qd3 d6 Qc4": {
+      "why": "The queen **covers g8, so Black can't castle short**, and hits c5.",
+      "hint": "Put your queen on the diagonal that stops Black from castling short.",
+      "arrows": [
+        "c4g8"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Qd3 d6 Qc4 Qe7": {
+      "why": "Protects the bishop again and **prepares ...Bd7 and ...O-O-O**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Qd3 d6 Qc4 Qe7 Nc3": {
+      "why": "Develops toward d5, where the knight will **hit the e7-queen and c7**.",
+      "hint": "Develop your knight toward the central square in front of Black's position.",
+      "arrows": [
+        "c3d5"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5": {
+      "why": "The Classical Defence: the bishop goes to c5, **aiming at f2 and d4**, as in the Italian."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3": {
+      "why": "Prepares d4 **with tempo on the c5-bishop**.",
+      "hint": "Prepare to hit the bishop with your d-pawn.",
+      "alts": [
+        {
+          "san": "O-O",
+          "verdict": "good",
+          "why": "Also good: ...Nd4 Nxd4 Bxd4 c3 Bb6 d4 is a known main line."
+        }
+      ],
+      "arrows": [
+        "c2c3",
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6": {
+      "why": "Develops and **hits e4**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O": {
+      "why": "Castles; e4 is indirectly protected, because ...Nxe4 runs into Qe2 or d4 hitting the c5-bishop.",
+      "hint": "Get your king safe, trusting tactics to protect your e-pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O": {
+      "why": "Black castles too."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4": {
+      "why": "The central push **gains time on the c5-bishop**.",
+      "hint": "Push your d-pawn to attack the bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6": {
+      "why": "The bishop **keeps its diagonal toward f2**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5": {
+      "why": "Pins the f6-knight, **adding pressure on e5**.",
+      "hint": "Pin Black's kingside knight to its queen."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5 h6": {
+      "why": "Asks the bishop to **decide right away**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5 h6 Bh4": {
+      "why": "Keeps the pin; **taking on f6 would give up the bishop for nothing**.",
+      "hint": "Keep the pin on Black's knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5 h6 Bh4 d6": {
+      "why": "Supports e5 and **opens the c8-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 O-O O-O d4 Bb6 Bg5 h6 Bh4 d6 a4": {
+      "why": "Gains space and **threatens a5**, trapping or chasing the b6-bishop.",
+      "hint": "Use your rook's pawn to harass Black's bishop.",
+      "alts": [
+        {
+          "san": "Qd3",
+          "verdict": "good",
+          "why": "The most popular move, connecting rooks and eyeing the kingside."
+        }
+      ],
+      "arrows": [
+        "a4a5"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6": {
+      "why": "The Steinitz Defence: Black **holds e5 with a pawn** at once, solid but passive."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4": {
+      "why": "Strikes at the centre immediately; **e5 is under pressure** and the pin on c6 adds to it.",
+      "hint": "Strike in the centre at once against Black's passive set-up.",
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7": {
+      "why": "Unpins the c6-knight, so **e5 is defended again**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3": {
+      "why": "Develops and **adds pressure on e5 through d5**.",
+      "hint": "Develop a knight that supports your centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6": {
+      "why": "Develops and hits e4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O": {
+      "why": "Castles; **e4 is safe**, because ...Nxe4 Nxe4 loses material to the pin on c6.",
+      "hint": "Get your king safe."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7": {
+      "why": "Prepares castling."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1": {
+      "why": "Protects e4 and **sets up the trap**: if Black castles now, the e5-pawn falls.",
+      "hint": "Defend your e-pawn with a rook and wait for Black to castle.",
+      "arrows": [
+        "f1e1"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O": {
+      "why": "A mistake: castling **lets White win the e5-pawn**. 7...exd4 was correct."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6": {
+      "why": "Removes the c6-knight, **the main defender of e5**.",
+      "hint": "Exchange your bishop for the knight that guards e5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6": {
+      "why": "Recaptures with the bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5": {
+      "why": "Opens the d-file and **leaves e5 weak**.",
+      "hint": "Capture in the centre to open the file toward Black's queen."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5": {
+      "why": "Black recaptures with the pawn; **...Nxe4 instead drops a piece** after Nxe4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5 Qxd8": {
+      "why": "Trades queens, **removing the defender of e5** from the d-file.",
+      "hint": "Trade queens to remove a defender."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5 Qxd8 Raxd8": {
+      "why": "Forced recapture."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5 Qxd8 Raxd8 Nxe5": {
+      "why": "Wins the e5-pawn. After ...Bxe4? Nxe4 Nxe4 Nd3!, White wins material on the e-file, so **Black stays a pawn down**.",
+      "hint": "Collect the undefended central pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4": {
+      "why": "The Bird Defence: Black **trades off White's good knight**, accepting a doubled d-pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4": {
+      "why": "Takes at once; the pawn that lands on d4 **cramps White but can become a target**.",
+      "hint": "Trade the knights on the central square."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4": {
+      "why": "Recaptures; the d4-pawn **takes c3 and e3** from White's pieces."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O": {
+      "why": "Castles and **prepares f4** to use the kingside majority.",
+      "hint": "Get your king safe and get ready to use your kingside pawns.",
+      "alts": [
+        {
+          "san": "Bc4",
+          "verdict": "good",
+          "why": "Also strong: it eyes f7."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5": {
+      "why": "Supports the d4-pawn and **aims at f2**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3": {
+      "why": "Fixes d4 and **opens the c1-bishop**.",
+      "hint": "Solidify your centre and open your dark-squared bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6": {
+      "why": "Hits the bishop, **gaining time**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Ba4": {
+      "why": "The bishop retreats but **keeps an eye on e8**, so ...d5 is harder.",
+      "hint": "Retreat your bishop while staying on the diagonal toward Black's king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Ba4 Ne7": {
+      "why": "Develops toward f5 or g6, **avoiding the f-pawn's push**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Ba4 Ne7 f4": {
+      "why": "Gains kingside space and **opens the f-file** for the rook.",
+      "hint": "Advance your f-pawn to open a file for your rook.",
+      "arrows": [
+        "f2f4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7": {
+      "why": "The Cozio Defence: the knight goes to e7, **so ...Nxc6 recaptures if needed**, planning ...g6. It is solid but slow."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O": {
+      "why": "Castles, the most popular answer; **d4 comes next with c3**.",
+      "hint": "Get your king safe before opening the centre.",
+      "alts": [
+        {
+          "san": "c3",
+          "verdict": "good",
+          "why": "Prepares d4 at once."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6": {
+      "why": "Prepares to **fianchetto the bishop** toward d4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3": {
+      "why": "Prepares d4 to **blunt the g7-bishop**.",
+      "hint": "Prepare a central pawn advance against the fianchettoed bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7": {
+      "why": "The bishop **takes the long diagonal**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4": {
+      "why": "The central break, **opening lines while Black's king is uncastled**.",
+      "hint": "Strike in the centre now."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4": {
+      "why": "Black exchanges to **open the long diagonal**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4": {
+      "why": "Recaptures with a pawn and **keeps two pawns in the centre**.",
+      "hint": "Recapture toward the centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5": {
+      "why": "Black strikes back in the centre to **free the position**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5": {
+      "why": "Takes, leaving White with **an isolated d4-pawn but open lines**.",
+      "hint": "Capture to open lines."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5": {
+      "why": "Recaptures centrally."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+": {
+      "why": "A check **forces Black to block**, delaying castling.",
+      "hint": "Check the uncastled king along the open file."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+ Be6": {
+      "why": "Blocks with the bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+ Be6 Bg5": {
+      "why": "Develops with tempo, **hitting the d8-queen**.",
+      "hint": "Develop with a threat against Black's queen."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+ Be6 Bg5 Qd6": {
+      "why": "The queen steps up, **protecting e6 and d5**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+ Be6 Bg5 Qd6 Nbd2": {
+      "why": "Develops the last minor piece toward **b3 or e4**.",
+      "hint": "Develop your last minor piece."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6": {
+      "why": "The Steinitz Deferred: Black **holds e5 with a pawn** and keeps ...b5 tricks in hand. This is where the Noah's Ark trap lives."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3": {
+      "why": "Prepares d4 and **gives the bishop c2**, so it can never be trapped by ...b5 and ...c4.",
+      "hint": "Prepare your central push and secure a retreat for your bishop first.",
+      "alts": [
+        {
+          "san": "d4",
+          "verdict": "dubious",
+          "why": "Allows ...b5 Bb3 Nxd4 Nxd4 exd4, and now Qxd4?? c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4 traps the bishop: the Noah's Ark trap. Only c3 or Bd5 keeps it equal."
+        },
+        {
+          "san": "O-O",
+          "verdict": "good",
+          "why": "The most popular move; Black can't play ...b5 and ...Nxd4 tricks yet."
+        },
+        {
+          "san": "Bxc6+",
+          "verdict": "good",
+          "why": "Doubles Black's pawns at once."
+        }
+      ],
+      "arrows": [
+        "c2c3"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7": {
+      "why": "Unpins the c6-knight and **gets ready for ...g6 or ...Nf6**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4": {
+      "why": "Now the centre push is safe: the bishop can drop back to c2, and **no trap works**.",
+      "hint": "Push your d-pawn now that your bishop has a retreat.",
+      "arrows": [
+        "d2d4"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6": {
+      "why": "Prepares to fianchetto, **adding pressure to d4**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6 O-O": {
+      "why": "Castles before the centre opens.",
+      "hint": "Get your king safe."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6 O-O Bg7": {
+      "why": "The bishop takes the long diagonal **toward d4**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6 O-O Bg7 Re1": {
+      "why": "Protects e4 and **keeps the centre tension**.",
+      "hint": "Defend your e-pawn with a rook.",
+      "alts": [
+        {
+          "san": "dxe5",
+          "verdict": "good",
+          "why": "Releases the tension for a slightly better endgame structure."
+        },
+        {
+          "san": "d5",
+          "verdict": "good",
+          "why": "Gains space and closes the long diagonal."
+        }
+      ],
+      "arrows": [
+        "f1e1"
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4": {
+      "why": "The Fishing Pole: the knight jumps to g4 as **bait**. It hopes White takes it after ...h5, opening the h-file."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3": {
+      "why": "Asks the knight straight away. It is fine as long as **you don't take it next move**.",
+      "hint": "Question the knight on g4 with a pawn.",
+      "alts": [
+        {
+          "san": "d4",
+          "verdict": "good",
+          "why": "Also strong, ignoring the knight."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5": {
+      "why": "The hook: ...h5 **offers the knight**. If hxg4 hxg4, the h-file opens for ...Qh4 and mate on h1 or h2."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 d3": {
+      "why": "Ignore the bait: **solidify the centre** and open the c1-bishop, so it can cover h2 squares later.",
+      "hint": "Don't take the bait; strengthen your centre instead.",
+      "alts": [
+        {
+          "san": "hxg4",
+          "verdict": "mistake",
+          "why": "The trap: ...hxg4 hits the f3-knight, and after it moves, ...Qh4 threatens mate on h1 or h2 (Nh2?? or Ne1?? lose by force). The engine gives Black over three pawns."
+        },
+        {
+          "san": "c3",
+          "verdict": "good",
+          "why": "Also very strong, preparing d4."
+        }
+      ]
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 d3 Bc5": {
+      "why": "Develops with **pressure on f2**, together with the g4-knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 d3 Bc5 Nc3": {
+      "why": "Develops and **gets ready for Na4** to trade off the c5-bishop.",
+      "hint": "Develop your queen's knight toward the queenside."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 d3 Bc5 Nc3 d6": {
+      "why": "Supports e5 and **opens the c8-bishop**."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 d3 Bc5 Nc3 d6 Na4": {
+      "why": "Attacks the c5-bishop: once it is gone, **f2 is safe** and the g4-knight is just misplaced.",
+      "hint": "Hit the bishop that pressures your f-pawn.",
+      "arrows": [
+        "a4c5"
       ]
     }
   }
