@@ -5,7 +5,7 @@ export type Scope =
 export type Route =
   | { name: 'home'; filter?: Side }
   | { name: 'opening'; id: string; side?: Side }
-  | { name: 'learn'; id: string; lineId: string; side: Side; ply?: number }
+  | { name: 'learn'; id: string; lineId: string; side: Side }
   | { name: 'drill'; id: string; scope: Scope; side: Side }
   | { name: 'play'; id?: string; lineId?: string; side?: Side }
 export type Go = (r: Route) => void

@@ -113,6 +113,19 @@ export const masteredCount = (o: Opening, p: Progress): number =>
 export const pawnsLost = (bookCp: number, userCp: number, side: Side): number =>
   ((bookCp - userCp) * (side === 'white' ? 1 : -1)) / 100
 
+const MATE = 90000 // evalCp scores mate as ±(100000 - plies)
+/** Why a non-book move is worse than the book move, or null if the engine finds it about as good. */
+export function engineVerdict(bookCp: number, userCp: number, side: Side): string | null {
+  const s = side === 'white' ? 1 : -1
+  if (userCp * s < -MATE) return 'This allows a forced mate.'
+  if (bookCp * s > MATE && userCp * s < MATE)
+    return 'This misses a forced mate that the book move has.'
+  const lost = pawnsLost(bookCp, userCp, side)
+  return lost >= BLUNDER_PAWNS
+    ? `This loses about ${lost.toFixed(1)} pawns compared with the book move.`
+    : null
+}
+
 const STORE = 'openinglab.progress.v1'
 export function loadProgress(): Progress {
   try {

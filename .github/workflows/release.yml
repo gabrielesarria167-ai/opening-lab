@@ -2,11 +2,21 @@ name: Release
 on:
   push:
     tags: ['v*']
-  workflow_dispatch:
 permissions:
   contents: write
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 jobs:
-  release:
+  # One draft up front, so the three build jobs upload into it instead of racing to create it.
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag must match package.json (electron-builder publishes to v<version>)
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: gh release create "$GITHUB_REF_NAME" --draft --title "OpeningLab $GITHUB_REF_NAME" --generate-notes
+  build:
+    needs: draft
     strategy:
       fail-fast: false
       matrix:
@@ -29,5 +39,9 @@ jobs:
       - run: npm run typecheck
       - run: npx electron-vite build
       - run: npx electron-builder ${{ matrix.flags }} --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  # Publish only when every platform uploaded, so the download page never links to a missing file.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest -R "$GITHUB_REPOSITORY"

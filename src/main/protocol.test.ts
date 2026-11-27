@@ -1,8 +1,14 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'fs'
 import { resolve } from 'path'
-import { mimeFor, resolveAppFile } from './protocol'
+import { CSP, mimeFor, resolveAppFile } from './protocol'
 
 describe('app protocol', () => {
+  it('sends the same CSP as the index.html meta tag', () => {
+    expect(readFileSync(resolve(__dirname, '../renderer/index.html'), 'utf8')).toContain(
+      `content="${CSP}"`
+    )
+  })
   const root = resolve('/tmp/renderer')
   it('serves files inside root', () => {
     expect(resolveAppFile(root, 'app://bundle/index.html')).toBe(resolve(root, 'index.html'))

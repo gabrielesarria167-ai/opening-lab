@@ -12,12 +12,17 @@ export class StockfishClient {
   private ready: Promise<void>
   private chain: Promise<unknown> = Promise.resolve()
   private listener: ((line: string) => void) | null = null
-  private dead = false
+  dead = false
   private abort: ((e: Error) => void) | null = null
 
   constructor(url: string) {
     this.worker = new Worker(url) // the .wasm is fetched from the same path with a .wasm extension
     this.worker.onmessage = (e: MessageEvent<string>): void => this.listener?.(String(e.data))
+    // A wasm load failure or abort would otherwise leave every pending command hanging.
+    this.worker.onerror = (e): void => {
+      e.preventDefault()
+      this.terminate()
+    }
     this.ready = this.command('uci', 'uciok')
       .then(() => this.command('isready', 'readyok'))
       .then(() => undefined)

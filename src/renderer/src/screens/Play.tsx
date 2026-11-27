@@ -53,16 +53,26 @@ export default function Play({
     [bookLines, hist]
   )
   const leftBook = started && !!opening && hist.length > 0 && matching.length === 0
+  // Some line went on past the last book position, so the first off-book move deviated (the engine
+  // follows book while it can, so that was the user); otherwise the book simply ended.
+  const deviated = useMemo(() => {
+    const ms = bookLines.map(lineMoves)
+    let k = hist.length
+    while (k > 0 && !ms.some((m) => m.length >= k && pathKey(m, k) === pathKey(hist, k))) k--
+    return ms.some((m) => m.length > k && pathKey(m, k) === pathKey(hist, k))
+  }, [bookLines, hist])
 
   // engine turn: book move while in book, else search. Cleanup marks replies stale (takeback / new game).
   useEffect(() => {
     if (!started || over || turn === color) return
     let stale = false
+    let pending = false // an engine search is running (book replies need no engine)
     // eslint-disable-next-line react-hooks/set-state-in-effect -- flags the async engine request that starts here
     setThinking(true)
     setEngineError(false)
     const nexts = matching.map((l) => lineMoves(l)[hist.length]).filter(Boolean)
     const apply = (san: string): void => {
+      pending = false
       if (stale) return
       setThinking(false)
       setHist((h) => [...h, san])
@@ -71,9 +81,11 @@ export default function Play({
     if (nexts.length) {
       timer = setTimeout(() => apply(nexts[Math.floor(Math.random() * nexts.length)]), 500)
     } else {
+      pending = true
       getMove(game.fen(), level)
         .then(apply)
         .catch(() => {
+          pending = false
           if (!stale) {
             setThinking(false)
             setEngineError(true)
@@ -83,7 +95,7 @@ export default function Play({
     return () => {
       stale = true
       clearTimeout(timer)
-      stopEngines()
+      if (pending) stopEngines() // keep the worker (and Stockfish's compiled wasm) between moves
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, over, turn, color, hist, level])
@@ -98,6 +110,7 @@ export default function Play({
     setStartLen(h.length)
     setResigned(false)
     setThinking(false)
+    setEngineError(false)
     setFlipped(false)
     setStarted(true)
   }
@@ -109,6 +122,7 @@ export default function Play({
   const takeback = (): void => {
     const n = Math.max(startLen, hist.length - (turn === color ? 2 : 1))
     setThinking(false)
+    setEngineError(false)
     setResigned(false)
     setHist(hist.slice(0, n))
   }
@@ -265,10 +279,18 @@ export default function Play({
             <Comment
               kind="book"
               title="In book"
-              body={`${matching.slice(0, 3).map((l) => l.name).join(', ')}${matching.length > 3 ? '…' : ''}`}
+              body={`${matching
+                .slice(0, 3)
+                .map((l) => l.name)
+                .join(', ')}${matching.length > 3 ? '…' : ''}`}
             />
           )}
-          {leftBook && <Comment kind="dubious" title="You left the book" />}
+          {leftBook &&
+            (deviated ? (
+              <Comment kind="dubious" title="You left the book" />
+            ) : (
+              <Comment kind="info" title="End of book" body="The engine plays on from here." />
+            ))}
         </div>
         <MoveList moves={hist} current={hist.length} />
         <div className="flex gap-2 flex-wrap">

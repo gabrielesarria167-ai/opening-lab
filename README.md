@@ -25,9 +25,9 @@ Get it from the [download page](https://gabrielesarria167-ai.github.io/opening-l
 
 Builds are unsigned:
 
-- **macOS**: right-click the app, choose Open. Or run `xattr -cr /Applications/OpeningLab.app`.
+- **macOS**: open the app once; when macOS blocks it, go to System Settings → Privacy & Security → Open Anyway. Or run `xattr -cr /Applications/OpeningLab.app`.
 - **Windows**: SmartScreen, More info, Run anyway.
-- **Linux**: `chmod +x OpeningLab-linux-x86_64.AppImage`.
+- **Linux**: `chmod +x OpeningLab-linux-x86_64.AppImage`. Ubuntu 22.04+ needs `libfuse2` (`libfuse2t64` on 24.04). If it exits with a sandbox error on Ubuntu 24.04+, run it with `--no-sandbox`.
 
 ## Development
 

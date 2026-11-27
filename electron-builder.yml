@@ -34,7 +34,9 @@ mac:
   target:
     - target: dmg
       arch: [arm64, x64]
-  identity: null
+  # Ad-hoc signature: without one the bundle signature is broken and macOS calls the download "damaged".
+  identity: '-'
+  hardenedRuntime: false # ad-hoc + hardened runtime rejects the pre-signed Electron frameworks
   notarize: false
   entitlementsInherit: build/entitlements.mac.plist
 dmg:
@@ -48,8 +50,13 @@ linux:
 appImage:
   artifactName: OpeningLab-linux-x86_64.${ext}
 npmRebuild: false
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  # enableNodeCliInspectArguments stays on: Playwright drives the packaged app through --inspect.
 publish:
   provider: github
   owner: gabrielesarria167-ai
   repo: opening-lab
-  releaseType: release
+  releaseType: draft # release.yml publishes it once every platform has uploaded

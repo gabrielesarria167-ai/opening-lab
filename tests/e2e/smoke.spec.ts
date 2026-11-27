@@ -37,17 +37,23 @@ async function play(ply: number, san: string, path = moves): Promise<void> {
   await sq(to).click()
 }
 const moveList = (): ReturnType<Page['locator']> => page.locator('.move-list button')
-const status = (text: string | RegExp): ReturnType<Page['locator']> => page.getByRole('status').filter({ hasText: text })
+const status = (text: string | RegExp): ReturnType<Page['locator']> =>
+  page.getByRole('status').filter({ hasText: text })
 // Comment cards split sentences into blocks, so match on the card instead of one text node
-const comment = (text: string): ReturnType<Page['locator']> => page.locator('.comment', { hasText: text })
-const yourMove = (): ReturnType<Page['locator']> => page.getByText('Your move. What does the position ask for?')
+// Match the first sentence without **bold** / __underline__ markers, as rendered.
+const comment = (text: string): ReturnType<Page['locator']> =>
+  page.locator('.comment', { hasText: text.replace(/\*\*|__/g, '').split(/(?<=[.!?])\s+/)[0] })
+const yourMove = (): ReturnType<Page['locator']> =>
+  page.getByText('Your move. What does the position ask for?')
 
 test.describe.serial('OpeningLab smoke', () => {
   test.beforeAll(async () => {
     // OPENINGLAB_EXE = packaged binary; otherwise the built out/main via `electron .`. Throwaway profile.
     const exe = process.env.OPENINGLAB_EXE
     const profile = `--user-data-dir=${mkdtempSync(join(tmpdir(), 'openinglab-e2e-'))}`
-    app = await _electron.launch(exe ? { executablePath: exe, args: [profile] } : { args: ['.', profile] })
+    app = await _electron.launch(
+      exe ? { executablePath: exe, args: [profile] } : { args: ['.', profile] }
+    )
     page = await app.firstWindow()
     page.on('console', (m) => m.type() === 'error' && errors.push(`console: ${m.text()}`))
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
@@ -111,7 +117,10 @@ test.describe.serial('OpeningLab smoke', () => {
     await hint.click()
     await expect(page.getByText('The highlighted piece moves.')).toBeVisible()
     // react-chessboard puts squareStyles on the square's last inner div
-    await expect(sq(from).locator(':scope > div').last()).toHaveCSS('box-shadow', /rgb\(77, 195, 234\)/)
+    await expect(sq(from).locator(':scope > div').last()).toHaveCSS(
+      'box-shadow',
+      /rgb\(77, 195, 234\)/
+    )
     await expect(bookMove).toHaveCount(0)
     await hint.click()
     await expect(bookMove).toBeVisible()
@@ -124,8 +133,12 @@ test.describe.serial('OpeningLab smoke', () => {
   })
 
   async function engineAnswers(level: string, timeout: number): Promise<void> {
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Play' }).click()
-    if (await page.getByRole('button', { name: 'New game' }).isVisible()) await page.getByRole('button', { name: 'New game' }).click()
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Play' })
+      .click()
+    if (await page.getByRole('button', { name: 'New game' }).isVisible())
+      await page.getByRole('button', { name: 'New game' }).click()
     await page.getByLabel('Engine level').selectOption(level)
     await page.getByLabel('Your color').selectOption('white')
     await page.getByRole('button', { name: 'Start game' }).click()

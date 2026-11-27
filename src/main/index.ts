@@ -1,9 +1,9 @@
-import { app, shell, BrowserWindow, protocol, net } from 'electron'
+import { app, shell, BrowserWindow, protocol, net, session } from 'electron'
 import { join } from 'path'
 import { pathToFileURL } from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import { mimeFor, resolveAppFile } from './protocol'
+import { CSP, mimeFor, resolveAppFile } from './protocol'
 
 // Custom scheme instead of file://, which breaks Workers and the WASM fetch.
 protocol.registerSchemesAsPrivileged([
@@ -11,6 +11,14 @@ protocol.registerSchemesAsPrivileged([
 ])
 
 const devUrl = is.dev ? process.env['ELECTRON_RENDERER_URL'] : undefined
+
+// One instance only: a second one on the same profile could overwrite saved progress.
+if (!app.requestSingleInstanceLock()) app.exit(0) // exit at once, before any window opens
+app.on('second-instance', () => {
+  const w = BrowserWindow.getAllWindows()[0]
+  if (w?.isMinimized()) w.restore()
+  w?.focus()
+})
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -44,6 +52,10 @@ function createWindow(): void {
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.openinglab.app')
 
+  // The app needs no camera, mic, location, notifications, etc.: deny everything.
+  session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false))
+  session.defaultSession.setPermissionCheckHandler(() => false)
+
   const root = join(__dirname, '../renderer')
   protocol.handle('app', async (request) => {
     const file = resolveAppFile(root, request.url)
@@ -51,7 +63,9 @@ app.whenReady().then(() => {
     try {
       const res = await net.fetch(pathToFileURL(file).toString())
       if (!res.ok) return new Response('Not found', { status: 404 })
-      return new Response(res.body, { headers: { 'content-type': mimeFor(file) } })
+      return new Response(res.body, {
+        headers: { 'content-type': mimeFor(file), 'content-security-policy': CSP }
+      })
     } catch {
       return new Response('Not found', { status: 404 })
     }

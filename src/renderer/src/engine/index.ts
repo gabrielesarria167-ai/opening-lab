@@ -3,14 +3,15 @@ import { StockfishClient } from './stockfish'
 
 export type Level = 1 | 2 | 3 | 4 | 5 | 6 | 7
 
-export const LEVELS: { level: Level; label: string; engine: 'own' | 'stockfish' }[] = [
-  { level: 1, label: 'Beginner', engine: 'own' },
-  { level: 2, label: 'Casual', engine: 'own' },
-  { level: 3, label: 'Intermediate', engine: 'own' },
-  { level: 4, label: 'Club', engine: 'own' },
-  { level: 5, label: 'Strong', engine: 'stockfish' },
-  { level: 6, label: 'Expert', engine: 'stockfish' },
-  { level: 7, label: 'Master', engine: 'stockfish' }
+// Levels 1-4 run our engine, 5-7 Stockfish.
+export const LEVELS: { level: Level; label: string }[] = [
+  { level: 1, label: 'Beginner' },
+  { level: 2, label: 'Casual' },
+  { level: 3, label: 'Intermediate' },
+  { level: 4, label: 'Club' },
+  { level: 5, label: 'Strong' },
+  { level: 6, label: 'Expert' },
+  { level: 7, label: 'Master' }
 ]
 
 const OWN = {
@@ -61,8 +62,9 @@ function askOwn(fen: string, cfg: (typeof OWN)[1 | 2 | 3 | 4]): Promise<string> 
 }
 
 let sf: StockfishClient | null = null
+// A client that died (worker error) is replaced on the next call.
 const stockfish = (): StockfishClient =>
-  (sf ??= new StockfishClient('./stockfish/stockfish-19-lite-single.js'))
+  sf && !sf.dead ? sf : (sf = new StockfishClient('./stockfish/stockfish-19-lite-single.js'))
 
 export function getMove(fen: string, level: Level): Promise<string> {
   if (level <= 4) return askOwn(fen, OWN[level as 1 | 2 | 3 | 4])

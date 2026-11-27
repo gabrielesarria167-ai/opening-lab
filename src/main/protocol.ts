@@ -17,6 +17,10 @@ const MIME: Record<string, string> = {
   '.map': 'application/json'
 }
 
+// Same policy as the meta tag in src/renderer/index.html; sent as a header so workers get it too.
+export const CSP =
+  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'"
+
 export const mimeFor = (file: string): string =>
   MIME[extname(file).toLowerCase()] ?? 'application/octet-stream'
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Opening } from '../data/types'
 import {
   classify,
+  engineVerdict,
   fenAfter,
   isMastered,
   lineMoves,
@@ -83,5 +84,12 @@ describe('drill', () => {
   it('computes pawns lost from learner POV', () => {
     expect(pawnsLost(50, -50, 'white')).toBe(1)
     expect(pawnsLost(-50, 50, 'black')).toBe(1)
+  })
+  it('names mates instead of absurd pawn counts', () => {
+    expect(engineVerdict(99995, 30, 'white')).toMatch(/misses a forced mate/)
+    expect(engineVerdict(20, -99996, 'white')).toMatch(/allows a forced mate/)
+    expect(engineVerdict(-99995, -99993, 'black')).toBeNull() // both mate, slower is fine
+    expect(engineVerdict(40, -80, 'white')).toMatch(/1\.2 pawns/)
+    expect(engineVerdict(40, 20, 'white')).toBeNull()
   })
 })

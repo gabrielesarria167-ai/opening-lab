@@ -22,7 +22,7 @@ export default function Learn({
   const [lineId, setLineId] = useState(route.lineId)
   const line = o?.lines.find((l) => l.id === lineId)
   const moves = line ? lineMoves(line) : []
-  const [ply, setPly] = useState(route.ply ?? 0)
+  const [ply, setPly] = useState(0)
   const max = moves.length
 
   useEffect(() => {

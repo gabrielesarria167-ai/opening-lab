@@ -81,9 +81,9 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--border);co
     <div class="card">
       <p>OpeningLab is not code-signed, so your OS will warn you the first time. The app is open source and safe to inspect.</p>
       <ul>
-        <li><strong>macOS:</strong> right-click the app and choose Open, or run <code>xattr -cr /Applications/OpeningLab.app</code>.</li>
+        <li><strong>macOS:</strong> open the app once. When macOS blocks it, go to System Settings &rarr; Privacy &amp; Security and click <em>Open Anyway</em>. Or run <code>xattr -cr /Applications/OpeningLab.app</code>.</li>
         <li><strong>Windows:</strong> in SmartScreen click More info, then Run anyway.</li>
-        <li><strong>Linux:</strong> run <code>chmod +x OpeningLab-linux-x86_64.AppImage</code>, then start it.</li>
+        <li><strong>Linux:</strong> run <code>chmod +x OpeningLab-linux-x86_64.AppImage</code>, then start it. On Ubuntu 22.04+ install <code>libfuse2</code> first (<code>libfuse2t64</code> on 24.04). If it closes at once with a sandbox error (Ubuntu 24.04+), start it with <code>--no-sandbox</code>.</li>
       </ul>
     </div>
   </section>

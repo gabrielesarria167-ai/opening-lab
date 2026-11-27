@@ -3,15 +3,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getOpening } from '../data'
 import type { Line } from '../data/types'
 import {
-  BLUNDER_PAWNS,
   classify,
+  engineVerdict,
   fenAfter,
   isSideMove,
   lineMoves,
   loadProgress,
   nextHint,
+  MASTERY_RUNS,
   noteAt,
-  pawnsLost,
   pickLine,
   progressKey,
   saveProgress,
@@ -27,7 +27,16 @@ import Board, { type Move } from '../components/Board'
 import MoveList from '../components/MoveList'
 import Plans from '../components/Plans'
 import Comment, { type CommentKind } from '../components/Comment'
-import { ArrowRight, BookOpen, Crosshair, Lightbulb, RotateCcw, Swords, Target, Trophy } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  Crosshair,
+  Lightbulb,
+  RotateCcw,
+  Swords,
+  Target,
+  Trophy
+} from 'lucide-react'
 
 type Feedback = { kind: CommentKind; title: string; body: string }
 // Feedback starts with a word so the verdict never depends on color alone (DESIGN.md, Live text).
@@ -125,7 +134,8 @@ export default function Drill({
     } catch {
       return
     }
-    const cls = classify(o, line, ply, san, pool)
+    // every line of the opening, so another line's book move reads as "also book", not a mistake
+    const cls = classify(o, line, ply, san, o.lines)
     if (cls.kind === 'book') {
       // Keep the why of the learner's own move on screen after the opponent replies.
       setFeedback({ kind: 'book', title: `Book move · ${san}`, body: note?.why ?? '' })
@@ -158,19 +168,18 @@ export default function Drill({
       let fb: Feedback
       try {
         const [book, user] = await Promise.all([evalCp(fenAfter(moves, ply + 1)), evalCp(c.fen())])
-        const lost = pawnsLost(book, user, side)
-        fb =
-          lost >= BLUNDER_PAWNS
-            ? {
-                kind: 'engine',
-                title: `Mistake · ${san}`,
-                body: `This is not the book move. This loses about ${lost.toFixed(1)} pawns compared with the book move.`
-              }
-            : {
-                kind: 'engine',
-                title: `Not book · ${san}`,
-                body: `The engine thinks ${san} is OK, but it's not this line's move.`
-              }
+        const bad = engineVerdict(book, user, side)
+        fb = bad
+          ? {
+              kind: 'engine',
+              title: `Mistake · ${san}`,
+              body: `This is not the book move. ${bad}`
+            }
+          : {
+              kind: 'engine',
+              title: `Not book · ${san}`,
+              body: `The engine thinks ${san} is OK, but it's not this line's move.`
+            }
       } catch {
         fb = {
           kind: 'engine',
@@ -269,11 +278,14 @@ export default function Drill({
             </div>
           )}
 
-          {thinking && (
-            <Comment role="status" kind="engine" title="Checking with the engine…" />
-          )}
+          {thinking && <Comment role="status" kind="engine" title="Checking with the engine…" />}
           {feedback && (
-            <Comment role="status" kind={feedback.kind} title={feedback.title} body={feedback.body} />
+            <Comment
+              role="status"
+              kind={feedback.kind}
+              title={feedback.title}
+              body={feedback.body}
+            />
           )}
 
           {lastNote && ply > 0 && !done && !attempt && !isSideMove(ply - 1, side) && (
@@ -290,14 +302,15 @@ export default function Drill({
                 kind={clean ? 'good' : 'dubious'}
                 icon={clean ? Trophy : RotateCcw}
                 title={clean ? 'Clean run!' : 'Line complete'}
-                body={`${clean ? 'No hints, no mistakes.' : 'Not clean this time. A clean run needs no hints and no mistakes.'} Mastered after 3 clean runs (${Math.min(3, progress[progressKey(o.id, line.id)]?.clean ?? 0)}/3).`}
+                body={`${clean ? 'No hints, no mistakes.' : 'Not clean this time. A clean run needs no hints and no mistakes.'} Mastered after ${MASTERY_RUNS} clean runs (${Math.min(MASTERY_RUNS, progress[progressKey(o.id, line.id)]?.clean ?? 0)}/${MASTERY_RUNS}).`}
               />
               {mistakes.length > 0 && (
                 <Comment
                   kind="mistake"
                   title="Mistakes"
                   bullets={mistakes.map(
-                    (m) => `Move ${Math.floor(m.ply / 2) + 1}: you played ${m.san}, book is ${moves[m.ply]}`
+                    (m) =>
+                      `Move ${Math.floor(m.ply / 2) + 1}: you played ${m.san}, book is ${moves[m.ply]}`
                   )}
                 />
               )}

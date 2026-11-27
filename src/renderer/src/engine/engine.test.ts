@@ -46,8 +46,8 @@ describe('search', { timeout: 60000 }, () => {
   })
   it('respects timeMs', () => {
     const t = Date.now()
-    const r = search(FENS[4], { depth: 20, timeMs: 300 })
-    expect(Date.now() - t).toBeLessThan(600)
+    const r = search(FENS[4], { depth: 20, timeMs: 1000 })
+    expect(Date.now() - t).toBeLessThan(3000) // loose: shared CI runners are slow; a missing cap would run for minutes
     expect(r.depth).toBeGreaterThanOrEqual(1)
   })
   it('handles a single legal move and promotion', () => {

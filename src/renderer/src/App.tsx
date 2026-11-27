@@ -8,7 +8,12 @@ import Play from './screens/Play'
 import type { Route } from './lib/route'
 
 const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) => boolean }[] = [
-  { label: 'Home', icon: House, route: { name: 'home' }, active: (r) => r.name === 'home' && !r.filter },
+  {
+    label: 'Home',
+    icon: House,
+    route: { name: 'home' },
+    active: (r) => r.name === 'home' && !r.filter
+  },
   {
     label: 'White openings',
     icon: Crown,
