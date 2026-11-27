@@ -41,7 +41,7 @@ npm run build:mac   # or build:win / build:linux
 ## Project layout
 
 - `src/main`: Electron main process, serves the app and the Stockfish files over `app://`.
-- `src/renderer/src/data/openings/*.json`: opening data, checked by `openings.test.ts` against the lichess TSVs in `reference/lichess/`.
+- `src/renderer/src/data/openings/*.json`: opening data, checked by `openings.test.ts` against the lichess TSVs in `reference/lichess/`. How every line was verified: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 - `src/renderer/src/engine`: our engine (`search.ts`, `evaluate.ts`) and the Stockfish wrapper (`stockfish.ts`).
 - `docs/`: GitHub Pages download page (and the design brief).
 
@@ -49,7 +49,8 @@ npm run build:mac   # or build:win / build:linux
 
 The contract is in `src/renderer/src/data/types.ts`. Add a JSON file in `data/openings/`:
 
-- An `Opening` has `id`, `name`, `eco`, `side`, `summary`, `ideas`, `refs`, `lines` and `notes`.
+- An `Opening` has `id`, `name`, `eco`, `side`, a short intro (`summary` of at most 160 characters, up to 3 `ideas`, and an `example` middlegame position with a caption), `refs`, `lines` and `notes`.
+- Text fields may use `**bold**` for the key idea and `__underline__` for a key square; moves and squares are highlighted automatically.
 - Each `Line` has an `id`, `name`, `group`, `kind` (`main`, `sideline` or `trap`), `eco`, `moves` (SAN, space separated, no move numbers) and `refs`.
 - `notes` maps a SAN path (`"e4 c6 d4 d5"`) to a `Note`: `why`, an optional `hint` (the idea, not the move), `alts` (other moves with a verdict of good, dubious or mistake, and why) and `arrows`.
 - To extend an opening from another file, use a partial file with the same `id` that adds `lines` and `notes`.
