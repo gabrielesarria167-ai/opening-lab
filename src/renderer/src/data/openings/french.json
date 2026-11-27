@@ -23,8 +23,8 @@
       "url": "https://en.wikipedia.org/wiki/French_Defence"
     },
     {
-      "title": "Lichess masters explorer: French Defense 1.e4 e6",
-      "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6"
+      "title": "Lichess analysis board: French Defense 1.e4 e6",
+      "url": "https://lichess.org/analysis/standard/rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR_w_KQkq_-_0_2"
     },
     {
       "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -45,8 +45,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Advance: 5...Qb6 6.a3 c4",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,e4e5,c7c5,c2c3,b8c6,g1f3,d8b6,a2a3,c5c4,b1d2,c6a5,a1b1,c8d7"
+          "title": "Lichess analysis board: Advance: 5...Qb6 6.a3 c4",
+          "url": "https://lichess.org/analysis/standard/r3kbnr/pp1b1ppp/1q2p3/n2pP3/2pP4/P1P2N2/1P1N1PPP/1RBQKB1R_w_Kkq_-_4_9"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.a3 c4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._e5/3...c5/4._c3/4...Nc6/5._Nf3/5...Qb6/6._a3/6...c4"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -71,8 +75,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Advance: 5...Qb6 6.Be2 cxd4 7.cxd4 Nh6",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,e4e5,c7c5,c2c3,b8c6,g1f3,d8b6,f1e2,c5d4,c3d4,g8h6,b1c3,h6f5,c3a4,b6a5,c1d2,f8b4,d2c3,b7b5"
+          "title": "Lichess analysis board: Advance: 5...Qb6 6.Be2 cxd4 7.cxd4 Nh6",
+          "url": "https://lichess.org/analysis/standard/r1b1k2r/p4ppp/2n1p3/qp1pPn2/Nb1P4/2B2N2/PP2BPPP/R2QK2R_w_KQkq_-_0_12"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._e5/3...c5/4._c3/4...Nc6/5._Nf3/5...Qb6"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -97,8 +105,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Advance: Milner-Barry Gambit 6.Bd3",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,e4e5,c7c5,c2c3,b8c6,g1f3,d8b6,f1d3,c5d4,c3d4,c8d7,e1h1,c6d4,f3d4,b6d4,b1c3,a7a6,d1e2,g8e7"
+          "title": "Lichess analysis board: Advance: Milner-Barry Gambit 6.Bd3",
+          "url": "https://lichess.org/analysis/standard/r3kb1r/1p1bnppp/p3p3/3pP3/3q4/2NB4/PP2QPPP/R1B2RK1_w_kq_-_2_12"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 cxd4 7.cxd4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._e5/3...c5/4._c3/4...Nc6/5._Nf3/5...Qb6/6._Bd3/6...cxd4/7._cxd4"
         },
         {
           "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -123,8 +135,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Winawer: Poisoned Pawn 7.Qg4 Qc7",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,f8b4,e4e5,c7c5,a2a3,b4c3,b2c3,g8e7,d1g4,d8c7,g4g7,h8g8,g7h7,c5d4,g1e2,b8c6,f2f4,d4c3,h7d3,d5d4,e2d4,c6d4,d3d4,c8d7"
+          "title": "Lichess analysis board: Winawer: Poisoned Pawn 7.Qg4 Qc7",
+          "url": "https://lichess.org/analysis/standard/r3k1r1/ppqbnp2/4p3/4P3/3Q1P2/P1p5/2P3PP/R1B1KB1R_w_KQq_-_1_15"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 7.Qg4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Bb4/4._e5/4...c5/5._a3/5...Bxc3+/6._bxc3/6...Ne7/7._Qg4"
         },
         {
           "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -149,8 +165,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Winawer: positional 7.Nf3",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,f8b4,e4e5,c7c5,a2a3,b4c3,b2c3,g8e7,g1f3,d8a5,c1d2,b8c6,f1e2,c8d7,e1h1,c5c4"
+          "title": "Lichess analysis board: Winawer: positional 7.Nf3",
+          "url": "https://lichess.org/analysis/standard/r3k2r/pp1bnppp/2n1p3/q2pP3/2pP4/P1P2N2/2PBBPPP/R2Q1RK1_w_kq_-_0_11"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Bb4/4._e5/4...c5/5._a3/5...Bxc3+/6._bxc3/6...Ne7"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -175,8 +195,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Winawer Poisoned Pawn: 10.Nf3?? Qxc3+ wins the rook",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,f8b4,e4e5,c7c5,a2a3,b4c3,b2c3,g8e7,d1g4,d8c7,g4g7,h8g8,g7h7,c5d4,g1f3,c7c3,e1d1,c3a1"
+          "title": "Lichess analysis board: Winawer Poisoned Pawn: 10.Nf3?? Qxc3+ wins the rook",
+          "url": "https://lichess.org/analysis/standard/rnb1k1r1/pp2np1Q/4p3/3pP3/3p4/P4N2/2P2PPP/q1BK1B1R_w_q_-_0_12"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 7.Qg4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Bb4/4._e5/4...c5/5._a3/5...Bxc3+/6._bxc3/6...Ne7/7._Qg4"
         },
         {
           "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -201,8 +225,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Classical: 4.Bg5 Be7 5.e5 Nfd7 6.Bxe7",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,g8f6,c1g5,f8e7,e4e5,f6d7,g5e7,d8e7,f2f4,a7a6,g1f3,c7c5,d1d2,b8c6,d4c5,e7c5"
+          "title": "Lichess analysis board: Classical: 4.Bg5 Be7 5.e5 Nfd7 6.Bxe7",
+          "url": "https://lichess.org/analysis/standard/r1b1k2r/1p1n1ppp/p1n1p3/2qpP3/5P2/2N2N2/PPPQ2PP/R3KB1R_w_KQkq_-_0_11"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.Bg5 Be7 5.e5 Nfd7 6.Bxe7 Qxe7",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Nf6/4._Bg5/4...Be7/5._e5/5...Nfd7/6._Bxe7/6...Qxe7"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -227,8 +255,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Classical: Alekhine-Chatard Attack 6.h4 h6",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,g8f6,c1g5,f8e7,e4e5,f6d7,h2h4,h7h6,g5e7,d8e7,f2f4,a7a6,g1f3,c7c5"
+          "title": "Lichess analysis board: Classical: Alekhine-Chatard Attack 6.h4 h6",
+          "url": "https://lichess.org/analysis/standard/rnb1k2r/1p1nqpp1/p3p2p/2ppP3/3P1P1P/2N2N2/PPP3P1/R2QKB1R_w_KQkq_-_0_10"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.Bg5 Be7 5.e5 Nfd7",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Nf6/4._Bg5/4...Be7/5._e5/5...Nfd7"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -253,12 +285,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Classical: Steinitz 4.e5 Nfd7 5.f4",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,g8f6,e4e5,f6d7,f2f4,c7c5,g1f3,b8c6,c1e3,c5d4,f3d4,f8c5,d1d2,e8h8,e1a1,a7a6"
+          "title": "Lichess analysis board: Classical: Steinitz 4.e5 Nfd7 5.f4",
+          "url": "https://lichess.org/analysis/standard/r1bq1rk1/1p1n1ppp/p1n1p3/2bpP3/3N1P2/2N1B3/PPPQ2PP/2KR1B1R_w_-_-_0_11"
         },
         {
-          "title": "Wikibooks: French Steinitz 4.e5",
-          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Nf6/4._e5"
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...Nf6/4._e5/4...Nfd7"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -279,8 +311,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Rubinstein: 3...dxe4 4.Nxe4 Nd7",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1c3,d5e4,c3e4,b8d7,g1f3,g8f6,e4f6,d7f6,f1d3,c7c5,d4c5,f8c5,e1h1,e8h8,d1e2,b7b6"
+          "title": "Lichess analysis board: Rubinstein: 3...dxe4 4.Nxe4 Nd7",
+          "url": "https://lichess.org/analysis/standard/r1bq1rk1/p4ppp/1p2pn2/2b5/8/3B1N2/PPP1QPPP/R1B2RK1_w_-_-_0_11"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nc3 dxe4 4.Nxe4",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nc3/3...dxe4/4._Nxe4"
         },
         {
           "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -305,12 +341,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Tarrasch: 3...c5 4.exd5 Qxd5",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1d2,c7c5,e4d5,d8d5,g1f3,c5d4,f1c4,d5d6,e1h1,g8f6,d2b3,b8c6,b3d4,c6d4,f3d4,a7a6"
+          "title": "Lichess analysis board: Tarrasch: 3...c5 4.exd5 Qxd5",
+          "url": "https://lichess.org/analysis/standard/r1b1kb1r/1p3ppp/p2qpn2/8/2BN4/8/PPP2PPP/R1BQ1RK1_w_kq_-_0_11"
         },
         {
-          "title": "Wikibooks: French Tarrasch 3...c5",
-          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nd2/3...c5"
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nd2 c5 4.exd5",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nd2/3...c5/4._exd5"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -331,8 +367,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Tarrasch: 3...Nf6 4.e5 Nfd7",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,b1d2,g8f6,e4e5,f6d7,f1d3,c7c5,c2c3,b8c6,g1e2,c5d4,c3d4,f7f6,e5f6,d7f6,d2f3,f8d6,e1h1,e8h8"
+          "title": "Lichess analysis board: Tarrasch: 3...Nf6 4.e5 Nfd7",
+          "url": "https://lichess.org/analysis/standard/r1bq1rk1/pp4pp/2nbpn2/3p4/3P4/3B1N2/PP2NPPP/R1BQ1RK1_w_-_-_4_12"
+        },
+        {
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.Nd2 Nf6 4.e5 Nfd7 5.Bd3 c5 6.c3 Nc6 7.Ne2",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._Nd2/3...Nf6/4._e5/4...Nfd7/5._Bd3/5...c5/6._c3/6...Nc6/7._Ne2"
         },
         {
           "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -357,12 +397,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Exchange: 3.exd5 exd5 4.Bd3",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d4,d7d5,e4d5,e6d5,f1d3,f8d6,g1f3,g8e7,e1h1,e8h8,f1e1,c8f5"
+          "title": "Lichess analysis board: Exchange: 3.exd5 exd5 4.Bd3",
+          "url": "https://lichess.org/analysis/standard/rn1q1rk1/ppp1nppp/3b4/3p1b2/3P4/3B1N2/PPP2PPP/RNBQR1K1_w_-_-_8_8"
         },
         {
-          "title": "Wikibooks: French Exchange 3...exd5",
-          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._exd5/3...exd5"
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d4 d5 3.exd5 exd5 4.Bd3",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d4/2...d5/3._exd5/3...exd5/4._Bd3"
         },
         {
           "title": "Exeter Chess Club: The French Defence for Beginners II, Key Variations",
@@ -383,12 +423,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: King's Indian Attack 2.d3",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d2d3,d7d5,b1d2,g8f6,g1f3,c7c5,g2g3,b8c6,f1g2,f8e7,e1h1,e8h8,f1e1,b7b5,e4e5,f6d7"
+          "title": "Lichess analysis board: King's Indian Attack 2.d3",
+          "url": "https://lichess.org/analysis/standard/r1bq1rk1/p2nbppp/2n1p3/1pppP3/8/3P1NP1/PPPN1PBP/R1BQR1K1_w_-_-_1_10"
         },
         {
-          "title": "Wikibooks: French 2.d3 (King's Indian Attack)",
-          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d3"
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.d3 d5 3.Nd2",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._d3/2...d5/3._Nd2"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -409,12 +449,12 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Chigorin 2.Qe2",
-          "url": "https://explorer.lichess.ovh/masters?play=e2e4,e7e6,d1e2,c7c5,g1f3,b8c6,g2g3,g7g6,f1g2,f8g7,e1h1,g8e7"
+          "title": "Lichess analysis board: Chigorin 2.Qe2",
+          "url": "https://lichess.org/analysis/standard/r1bqk2r/pp1pnpbp/2n1p1p1/2p5/4P3/5NP1/PPPPQPBP/RNB2RK1_w_kq_-_4_7"
         },
         {
-          "title": "Wikibooks: French Chigorin 2.Qe2",
-          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._Qe2"
+          "title": "Wikibooks: French Defence, 1.e4 e6 2.Qe2 c5 3.Nf3 Nc6",
+          "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6/2._Qe2/2...c5/3._Nf3/3...Nc6"
         },
         {
           "title": "Wikipedia: French Defence",
@@ -470,14 +510,14 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3": {
-      "why": "White supports d4 with a pawn, **so ...cxd4 can be met by cxd4**."
+      "why": "White props up d4 with a pawn, so that after ...cxd4 it can **recapture with a pawn** and keep the chain."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6": {
-      "why": "Develops and **adds a second attacker on d4**.",
+      "why": "The knight joins the c5 pawn in **the attack on d4** and also eyes e5.",
       "hint": "Bring another piece to attack d4."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3": {
-      "why": "White defends d4 a third time."
+      "why": "The knight becomes **the third defender of d4** and also guards e5. Black needs one more attacker to win the pawn."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6": {
       "why": "The queen joins the attack on d4 and **hits b2**, which ties White's c1 bishop to its defense.",
@@ -491,11 +531,11 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3": {
-      "why": "White prepares b4 to gain queenside space, and keeps ...Bb4+ and ...Nb4 out."
+      "why": "White prepares **a queenside space grab** with b4, and keeps ...Bb4+ and ...Nb4 out."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4": {
-      "why": "Locks the queenside and creates **a hole on b3** for Black's knight. The plan is ...Na5, ...Bd7 and ...Ne7.",
-      "hint": "Gain queenside space with your c-pawn, fixing the light squares on White's queenside.",
+      "why": "Black locks the queenside and **fixes a hole** on __b3__ for a knight. The plan is ...Na5, ...Bd7 and ...Ne7.",
+      "hint": "Close the queenside so that White's b4 break loses its punch and a hole appears for your knight.",
       "alts": [
         {
           "san": "Nh6",
@@ -505,28 +545,28 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2": {
-      "why": "The knight covers b3 and prepares b3 or Rb1 and b4 to break Black's grip."
+      "why": "The knight **guards the b3 hole** and makes room for b3, or Rb1 and b4, to break Black's grip."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5": {
       "why": "The knight eyes the b3 hole and **keeps White's b-pawn under watch**: if b4, ...cxb3 en passant opens lines for Black.",
       "hint": "Bring your knight toward the hole on b3."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Rb1": {
-      "why": "White prepares b3 or b4 to open the queenside."
+      "why": "The rook backs up **the b4 pawn break**, White's way to pry open the queenside."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Rb1 Bd7": {
       "why": "Develops modestly and **covers b5 and a4**, preparing ...Ne7 and either ...O-O-O or ...Rc8.",
       "hint": "Develop your light-squared bishop to a modest square that covers the queenside."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2": {
-      "why": "**White prepares to castle** and keeps d4 defended."
+      "why": "**A quiet developing move**: White prepares to castle and keeps the c1 bishop home to guard b2."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4": {
       "why": "Black releases the tension so that **d4 becomes a fixed target** that can only be defended by pieces.",
-      "hint": "Trade on d4 to fix the pawn you are attacking."
+      "hint": "Release the central tension so that White's d-pawn can only be defended by pieces."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4": {
-      "why": "**White recaptures with the pawn and opens the c-file**."
+      "why": "White recaptures with the pawn, so **the c-file opens** and d4 now relies on pieces for support."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6": {
       "why": "The knight heads for f5 to add **another attacker on d4**. If Bxh6, ...gxh6 gives Black the bishop pair and the g-file.",
@@ -540,39 +580,39 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3": {
-      "why": "**White develops**."
+      "why": "White develops and **eyes a4 and b5**, from where the knight can harass Black's queen."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5": {
-      "why": "The knight lands on f5: queen and both knights now **hit __the d4 pawn__**.",
+      "why": "The knight lands on f5: queen and both knights hit d4, **three attackers against two defenders**.",
       "hint": "Hop to the square that hits d4."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4": {
-      "why": "The knight hits the b6 queen and eyes c5."
+      "why": "**The knight hits the queen** before Black can take on d4, and eyes c5."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4 Qa5+": {
       "why": "The queen moves **with check**, so Black does not lose time, and keeps an eye on the a4 knight.",
       "hint": "Move your attacked queen with check."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4 Qa5+ Bd2": {
-      "why": "**White blocks the check**."
+      "why": "White blocks the check with **a developing move**, and the bishop now eyes the a5 queen."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4": {
       "why": "Develops with a pin on the d2 bishop. **Trading the dark-squared bishops** leaves White's dark squares weak.",
       "hint": "Develop your dark-squared bishop with a pin."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4 Bc3": {
-      "why": "**White breaks the pin**."
+      "why": "White **breaks the pin with tempo**: the c3 bishop hits the b4 bishop."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4 Bc3 b5": {
       "why": "**Hits the a4 knight**, which has few squares. Black gains queenside space and keeps ...b4 in reserve.",
       "hint": "Attack the knight on the rim with a pawn."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3": {
-      "why": "The bishop develops actively but stops defending d4. White is ready to gamble a pawn: the Milner-Barry Gambit."
+      "why": "The bishop develops actively but **blocks the queen's guard** of d4. White is ready to gamble a pawn: the Milner-Barry Gambit."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4": {
-      "why": "Trade first, so **White must recapture with the c-pawn** and d4 loses its pawn support.",
-      "hint": "Trade on d4 before doing anything else.",
+      "why": "Trade first: after cxd4 **d4 loses its pawn support** and is defended only by the f3 knight.",
+      "hint": "Swap off the pawn that supports White's d-pawn before you try to win it.",
       "alts": [
         {
           "san": "Qxb2",
@@ -582,10 +622,10 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4": {
-      "why": "**White recaptures**. Now d4 is defended only by the f3 knight and the queen."
+      "why": "White recaptures, and now **d4 has a single defender**, the f3 knight, since the bishop blocks the queen."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7": {
-      "why": "The key move: it covers b5, so **Bb5+ tricks disappear**, and now ...Nxd4 really wins a pawn.",
+      "why": "The key move: it covers b5, so **the check trick disappears**, and now ...Nxd4 really wins a pawn.",
       "hint": "Cover the check square on b5 before you grab anything.",
       "alts": [
         {
@@ -596,21 +636,21 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O": {
-      "why": "The Milner-Barry Gambit: White gives up d4 for **rapid development** and the e5 cramp."
+      "why": "The Milner-Barry Gambit: White gives up d4 for **rapid development** and the cramping e5 pawn."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4": {
       "why": "**Accept the gambit**: the d4 pawn is a real gain, and the check trick is no longer there.",
       "hint": "Grab the central pawn now that the check trick is gone."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4": {
-      "why": "**White trades knights**."
+      "why": "White trades knights, hoping to **gain time on the queen** after it recaptures."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4": {
       "why": "The queen recaptures and **Black is a pawn up**. The next job is not to grab a second pawn.",
-      "hint": "Recapture the knight with your queen."
+      "hint": "Restore the material balance so that you end up a clean pawn ahead."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3": {
-      "why": "**White develops** and threatens Nb5, hitting the queen and the d6 and c7 squares."
+      "why": "White develops with **a threat against the queen**: Nb5 would hit d4, d6 and c7."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3 a6": {
       "why": "**Takes b5 from the knight**, so the queen is safe. This is the engine's choice and the main line.",
@@ -624,17 +664,17 @@
       ]
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3 a6 Qe2": {
-      "why": "The queen supports e5 and prepares Kh1, f4 and Rd1."
+      "why": "The queen **supports the e5 pawn** and prepares Kh1, f4 and Rd1 to use the lead in development."
     },
     "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3 a6 Qe2 Ne7": {
       "why": "Develops toward c6 and **guards d5 and f5**. Next ...Nc6 hits e5.",
       "hint": "Develop your king's knight to a square heading for c6."
     },
     "e4 e6 d4 d5 Nc3": {
-      "why": "White defends e4 with a developing move. Black chooses between the Winawer (...Bb4), the Classical (...Nf6) and the Rubinstein (...dxe4)."
+      "why": "White **defends e4 with development**. Black chooses between the Winawer (...Bb4), the Classical (...Nf6) and the Rubinstein (...dxe4)."
     },
     "e4 e6 d4 d5 Nc3 Bb4": {
-      "why": "The Winawer: pins the c3 knight, the defender of e4, and **threatens ...dxe4**.",
+      "why": "The Winawer pins the c3 knight, **the defender of e4**, so ...dxe4 becomes a real threat.",
       "hint": "Pin the knight that defends White's e-pawn.",
       "alts": [
         {
@@ -661,7 +701,7 @@
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+": {
       "why": "Black gives up the bishop pair to **double White's c-pawns**. The doubled pawns and the weak dark squares are Black's long-term trumps.",
-      "hint": "Capture the knight with check to damage White's queenside pawns.",
+      "hint": "Give up your bishop to damage White's queenside pawn structure.",
       "alts": [
         {
           "san": "Ba5",
@@ -697,49 +737,49 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7": {
-      "why": "**White grabs the pawn**."
+      "why": "White grabs the pawn and **hits the h8 rook**, so Black must react at once."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8": {
       "why": "Hits the queen and **opens the g-file** for Black's rook.",
       "hint": "Attack the queen with your rook."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7": {
-      "why": "**White grabs a second pawn and gets a passed h-pawn**."
+      "why": "White grabs a second pawn and gets **a passed h-pawn**, but the queen is far from the center."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4": {
-      "why": "Black takes back material in the center. **The c3 pawn** falls next, and Black's pieces get active.",
-      "hint": "Take on d4, opening the c-file toward c3."
+      "why": "Black strikes back in the center: **the c3 pawn falls next**, and Black's pieces get active.",
+      "hint": "Open the c-file toward White's weak doubled pawn."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2": {
-      "why": "The knight covers c3 and f4 and keeps a1 safe. This is the main line."
+      "why": "The knight **covers c3 and f4**, so ...Qxc3+ never wins the a1 rook. This is the main line."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6": {
-      "why": "Develops and **hits e5**.",
+      "why": "The knight develops and **hits the e5 pawn**, which White must now support with f4.",
       "hint": "Develop your queenside knight with pressure on e5."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4": {
-      "why": "White defends e5 with the f-pawn."
+      "why": "White props up e5 with the f-pawn, **keeping the kingside closed** for now."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3": {
-      "why": "Takes the doubled pawn. The pawn on c3 is **a thorn in White's position**.",
-      "hint": "Capture the doubled pawn."
+      "why": "Black wins back a pawn, and the c3 pawn becomes **a thorn in White's position**.",
+      "hint": "Win back material where White's pawns were already weak."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3": {
       "why": "**The queen returns to defend** and attacks c3."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 d4": {
-      "why": "Supports c3 and **frees d5** for Black's pieces.",
+      "why": "The pawn **supports the c3 thorn** and frees d5 for Black's pieces.",
       "hint": "Support your advanced pawn with another pawn."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 d4 Nxd4": {
-      "why": "White takes the d4 pawn."
+      "why": "White takes the d4 pawn to **undermine the c3 pawn**, which loses its support."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 d4 Nxd4 Nxd4": {
-      "why": "Trades knights, **opening lines** toward White's king.",
-      "hint": "Trade knights."
+      "why": "Black trades knights, **opening lines** toward White's king.",
+      "hint": "Answer the capture so that material stays level and lines open."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 d4 Nxd4 Nxd4 Qxd4": {
-      "why": "**White recaptures with the queen**."
+      "why": "White recaptures, and **the queen now eyes c3**, so the advanced pawn needs care."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 d4 Nxd4 Nxd4 Qxd4 Bd7": {
       "why": "Develops and **prepares long castling**. ...Nf5 will come with tempo on the queen.",
@@ -749,43 +789,43 @@
       "why": "**The positional approach**: White develops and keeps the center, planning a4 and Ba3 or Bd2."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5": {
-      "why": "The queen **hits c3 and a3**, the weak doubled pawns.",
+      "why": "The queen **hits c3 and a3**, White's weak queenside pawns.",
       "hint": "Bring your queen to the queenside, where it pressures White's weak pawns."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2": {
-      "why": "White defends c3."
+      "why": "White defends c3 with the bishop, **keeping the queenside intact** for now."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6": {
-      "why": "Develops and **adds pressure on d4**.",
+      "why": "The knight develops and **adds pressure on d4**, so White can never release the chain lightly.",
       "hint": "Develop your queenside knight toward the center."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6 Be2": {
-      "why": "**White develops and prepares to castle**."
+      "why": "White develops quietly and **prepares to castle short**, where the king is safe."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6 Be2 Bd7": {
-      "why": "Connects the rooks and **keeps long castling** as an option.",
-      "hint": "Develop your light-squared bishop to connect your rooks."
+      "why": "The bishop clears the back rank, so **long castling becomes possible**, and it covers a4 and b5.",
+      "hint": "Clear your back rank so that castling on the queenside becomes possible."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6 Be2 Bd7 O-O": {
-      "why": "**White castles**."
+      "why": "White castles short and **brings the f1 rook** toward the center or a later f4-f5."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Qa5 Bd2 Nbc6 Be2 Bd7 O-O c4": {
       "why": "Locks the queenside: **White's bishops lose scope**, and Black can later play ...O-O-O or ...f6.",
       "hint": "Lock the queenside with a pawn advance."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Nf3": {
-      "why": "A natural developing move but a blunder: nothing guards c3 any more, so **__the a1 rook__ hangs** after a queen check."
+      "why": "A natural developing move but a blunder: nothing guards c3, so **the a1 rook hangs** after a queen check. 10.Ne2 was needed."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Nf3 Qxc3+": {
       "why": "Takes c3 **with check**; the a1 rook is next.",
-      "hint": "Capture the loose pawn with check."
+      "hint": "Hit the king and the corner rook at the same time."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Nf3 Qxc3+ Kd1": {
-      "why": "**White has no good block**: Bd2 or Nd2 also drop the rook."
+      "why": "The king steps aside, since **every block also drops the rook**: Bd2 or Nd2 leave a1 just as loose."
     },
     "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Nf3 Qxc3+ Kd1 Qxa1": {
-      "why": "Black **wins a whole rook** for two pawns.",
-      "hint": "Take the undefended rook in the corner."
+      "why": "Black **wins a whole rook** for two pawns (Stockfish about -5.8).",
+      "hint": "Collect the material your fork was aiming at."
     },
     "e4 e6 d4 d5 Nc3 Nf6": {
       "why": "The Classical: develops and **attacks e4 a second time**, keeping the dark-squared bishop.",
@@ -804,10 +844,10 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5": {
-      "why": "The pin: the f6 knight can no longer simply take on e4 without losing the queen's protection. **White renews the defense of e4**."
+      "why": "The pin **renews the defense of e4**: the f6 knight cannot take there while the queen behind it hangs."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7": {
-      "why": "Breaks the pin calmly. This is **the classical main line**.",
+      "why": "Black breaks the pin calmly, so **the f6 knight is free** again. This is the classical main line.",
       "hint": "Unpin your knight by putting your dark-squared bishop between it and the queen.",
       "alts": [
         {
@@ -823,10 +863,10 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5": {
-      "why": "**White kicks the knight and gains space; now the pin is gone**."
+      "why": "White **kicks the pinned knight** and gains space; with the knight gone, the pin no longer matters."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7": {
-      "why": "The best square: from d7 the knight **supports the ...c5 and ...f6 breaks** and hits e5.",
+      "why": "The best square: from d7 the knight **supports both pawn breaks**, ...c5 and ...f6, and hits e5.",
       "hint": "Retreat the knight to the square that supports your pawn breaks.",
       "alts": [
         {
@@ -837,51 +877,51 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7": {
-      "why": "**White trades the bishops**."
+      "why": "White trades bishops and **removes Black's good bishop**, the one that guarded the dark squares."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7": {
       "why": "The queen recaptures and **guards the dark squares** d6 and f6.",
-      "hint": "Recapture with your queen."
+      "hint": "Restore material in a way that keeps the dark squares around your king covered."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4": {
-      "why": "White supports e5. The plan is Nf3, Qd2 and long castling."
+      "why": "White **bolsters e5 with a pawn**. The plan is Nf3, Qd2 and long castling."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6": {
-      "why": "**Stops Nb5** before Black plays ...c5. A useful prep move.",
+      "why": "Black **takes b5 from the knight** before playing ...c5, so the Nb5-c7 trick never works.",
       "hint": "Take b5 away from White's knight before you play your central break.",
       "alts": [
         {
           "san": "c5",
           "verdict": "dubious",
-          "why": "Too early: 8.Nb5! threatens Nc7+ and Nd6+, and Black must give up castling or material."
+          "why": "Too early: 8.Nb5 aims at c7, and after 8...O-O 9.Nc7 White wins the exchange (about +1.3)."
         },
         {
           "san": "O-O",
           "verdict": "good",
-          "why": "Also main: 8.Nf3 c5 9.Bd3. Then avoid 9...cxd4? 10.Bxh7+!, the Greek gift; play ...f6 or ...f5."
+          "why": "Also main: 8.Nf3 c5 9.Bd3 f6 is fine, but 9...cxd4? runs into 10.Bxh7+, the Greek gift (about +1.1)."
         }
       ]
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3": {
-      "why": "**White develops** and supports d4."
+      "why": "White develops and **reinforces d4** before ...c5 arrives."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5": {
-      "why": "Now the break: **hit the base**, d4.",
+      "why": "Now the break: Black **hits the base of the chain**, d4, with Nb5 no longer possible.",
       "hint": "Strike at the base of the pawn chain."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5 Qd2": {
-      "why": "**White connects the rooks and prepares long castling**."
+      "why": "White **prepares long castling**; the queen also guards d4 and f4."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5 Qd2 Nc6": {
-      "why": "Develops and adds **pressure on d4**.",
+      "why": "The knight develops and adds **another attacker on d4**.",
       "hint": "Bring another piece to bear on d4."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5 Qd2 Nc6 dxc5": {
-      "why": "White trades on c5 to free d4 for a knight."
+      "why": "White trades on c5 to **free d4 for a knight**, accepting that Black's pieces become active."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 a6 Nf3 c5 Qd2 Nc6 dxc5 Qxc5": {
       "why": "The queen recaptures and **eyes the g1-a7 diagonal**. Next come ...b5-b4 and ...Bb7.",
-      "hint": "Recapture the pawn with your queen.",
+      "hint": "Restore material with a piece that lands on the dark-square diagonal toward White's king.",
       "alts": [
         {
           "san": "Nxc5",
@@ -910,73 +950,73 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 h6 Bxe7": {
-      "why": "**White trades**."
+      "why": "The attacked bishop trades itself off, and **the h4 pawn stays useful** for a later g4-g5."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 h6 Bxe7 Qxe7": {
-      "why": "The queen recaptures and **guards the dark squares**.",
-      "hint": "Recapture with your queen."
+      "why": "The queen recaptures and **guards the dark squares**, and the h6 pawn keeps White's pieces off g5.",
+      "hint": "Restore material while keeping the dark squares covered."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 h6 Bxe7 Qxe7 f4": {
-      "why": "White supports e5."
+      "why": "White **supports e5 with the f-pawn**, building the same big center as in the main line."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 h6 Bxe7 Qxe7 f4 a6": {
-      "why": "Same idea as in the main line: **stop Nb5** before ...c5.",
+      "why": "Same idea as in the main line: **take b5 from the knight** before ...c5.",
       "hint": "Take b5 away from White's knight before your central break."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 h6 Bxe7 Qxe7 f4 a6 Nf3": {
-      "why": "**White develops**."
+      "why": "White develops and **reinforces d4**, ready for Qd2 and long castling."
     },
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 h6 Bxe7 Qxe7 f4 a6 Nf3 c5": {
-      "why": "The thematic break: **hit d4**.",
+      "why": "The thematic break: Black **hits the base, d4**, and the queenside play begins.",
       "hint": "Strike at the base of the pawn chain."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5": {
-      "why": "**The Steinitz: White kicks the knight at once, without a pin**."
+      "why": "The Steinitz: White **kicks the knight at once**, without first pinning it with Bg5."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7": {
-      "why": "Retreats to d7, **supporting ...c5 and ...f6**.",
+      "why": "The knight retreats to d7, where it **supports both pawn breaks** against White's chain.",
       "hint": "Retreat the knight to the square that supports your pawn breaks."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4": {
-      "why": "White bolsters e5 with a big pawn center."
+      "why": "White **bolsters e5 with the f-pawn** and builds a big pawn center."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5": {
-      "why": "**Hit the base** of the chain at once.",
+      "why": "Black **hits the base of the chain** at once, before Nf3 and Be3 consolidate.",
       "hint": "Attack the base of White's pawn chain."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3": {
-      "why": "White defends d4."
+      "why": "The knight **defends d4 and e5**, the two links of White's chain."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6": {
-      "why": "Develops and **adds pressure on d4**.",
+      "why": "The knight develops and **adds pressure on d4**, now attacked twice.",
       "hint": "Bring your queenside knight into the fight for d4."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3": {
-      "why": "White defends d4 again."
+      "why": "The bishop **adds a third guard on d4**, so White can recapture there with a piece."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4": {
       "why": "Trades so the f8 bishop can come to c5 and **the lines open** toward White's king.",
-      "hint": "Trade on d4 to open lines for your pieces."
+      "hint": "Release the central tension so your dark-squared bishop gets an active diagonal."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4": {
-      "why": "**White recaptures with the knight**."
+      "why": "White recaptures with the knight, which **stands well on d4** but is also a target."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5": {
       "why": "Develops with **pressure on the d4 knight**.",
       "hint": "Develop your dark-squared bishop with pressure on the d4 knight."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2": {
-      "why": "**White defends and prepares long castling**."
+      "why": "The queen **guards the d4 knight** and prepares long castling."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O": {
-      "why": "Black castles. **The race begins**: White goes long, Black storms the queenside.",
-      "hint": "Get your king safe before the race starts."
+      "why": "Black **tucks the king away first**, so the race can begin: White goes long, Black storms the queenside.",
+      "hint": "Finish your kingside setup before the pawn storms start."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O": {
-      "why": "**White castles long**."
+      "why": "White castles long, so **opposite-side castling** turns the game into a pawn race."
     },
     "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6": {
-      "why": "Prepares **the ...b5-b4 storm** against White's king.",
+      "why": "Black **prepares the queenside storm** with ...b5 and takes b5 from White's pieces.",
       "hint": "Prepare a queenside pawn storm."
     },
     "e4 e6 d4 d5 Nc3 dxe4": {
@@ -996,7 +1036,7 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4": {
-      "why": "**White gets a free center and an active knight**."
+      "why": "White regains the pawn with **an active centralized knight** and a free hand in the center."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7": {
       "why": "Prepares ...Ngf6, so that after Nxf6+ Black can **recapture with a knight** and keep the pawns intact.",
@@ -1010,25 +1050,25 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3": {
-      "why": "**White develops**."
+      "why": "White develops and **guards d4 and e5**, keeping the e4 knight supported."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6": {
-      "why": "**Challenges the e4 knight**.",
+      "why": "Black **challenges the e4 knight**, so White must trade it or retreat.",
       "hint": "Challenge the knight on e4."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+": {
-      "why": "**White trades knights**."
+      "why": "White trades knights rather than retreat, **keeping a small space edge** but easing Black's development."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6": {
-      "why": "Recaptures; Black's development is **easy and harmonious**.",
-      "hint": "Recapture with the knight."
+      "why": "Black recaptures with the knight, so **the pawn structure stays intact** and development is easy.",
+      "hint": "Restore material without damaging your kingside pawns."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3": {
-      "why": "The bishop aims at h7."
+      "why": "The bishop **aims at h7**, ready to join a kingside attack after castling."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5": {
-      "why": "**Hits d4 at once**, the freeing break.",
-      "hint": "Strike at White's d-pawn with your c-pawn.",
+      "why": "Black **hits d4 at once**, the freeing break that gives the pieces air.",
+      "hint": "Challenge White's last central pawn right away.",
       "alts": [
         {
           "san": "Be7",
@@ -1038,31 +1078,31 @@
       ]
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5": {
-      "why": "**White takes to open the position**."
+      "why": "White takes **to open the position** while ahead in development."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5 Bxc5": {
-      "why": "Recaptures **with a developing move**.",
-      "hint": "Recapture with a developing move."
+      "why": "Black recaptures **with a developing move**: the bishop lands on an active diagonal toward f2.",
+      "hint": "Restore material while bringing a new piece into play."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5 Bxc5 O-O": {
-      "why": "**White castles**."
+      "why": "White castles, and **the rooks are ready** for d1 and e1."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5 Bxc5 O-O O-O": {
-      "why": "Black castles. **No weaknesses**, all pieces out.",
-      "hint": "Castle."
+      "why": "Black's king is safe too, and **the position has no weaknesses**; only the c8 bishop still needs a job.",
+      "hint": "Finish kingside development before you deal with the c8 bishop."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5 Bxc5 O-O O-O Qe2": {
-      "why": "The queen prepares Bg5 or Rd1."
+      "why": "The queen **clears the d-file** for a rook, preparing Bg5 or Rd1."
     },
     "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5 Bxc5 O-O O-O Qe2 b6": {
       "why": "Prepares ...Bb7: the long diagonal **solves the bad-bishop problem**.",
       "hint": "Prepare to fianchetto your problem bishop."
     },
     "e4 e6 d4 d5 Nd2": {
-      "why": "**The Tarrasch**: the knight defends e4 without allowing a ...Bb4 pin, but it blocks the c1 bishop and the queen's view of d4."
+      "why": "The Tarrasch: the knight defends e4 **without allowing a pin**, but it blocks the c1 bishop and the queen's view of d4."
     },
     "e4 e6 d4 d5 Nd2 c5": {
-      "why": "Strikes at d4 now that **the d2 knight blocks the queen's defense** of d4.",
+      "why": "Black strikes at d4 now that **the queen's guard is blocked** by the d2 knight.",
       "hint": "Attack d4 while White's queen is cut off from it.",
       "alts": [
         {
@@ -1078,11 +1118,11 @@
       ]
     },
     "e4 e6 d4 d5 Nd2 c5 exd5": {
-      "why": "**White opens the center**."
+      "why": "White **opens the center** at once, hoping to gain time against Black's queen if it recaptures."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5": {
       "why": "Recaptures with the queen: **no isolated pawn**, and White cannot gain time with Nc3 because the knight is on d2.",
-      "hint": "Recapture with your queen; White's knight cannot chase it from c3.",
+      "hint": "Avoid an isolated pawn: the d2 knight cannot gain time from c3.",
       "alts": [
         {
           "san": "exd5",
@@ -1092,42 +1132,42 @@
       ]
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3": {
-      "why": "**White develops**."
+      "why": "White develops and **adds a guard to d4**."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4": {
-      "why": "Trades, **opening the c-file**.",
-      "hint": "Trade pawns on d4."
+      "why": "Black trades on d4, **opening the c-file**, and White needs time to win the pawn back.",
+      "hint": "Release the central tension and open a file for your rooks."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4": {
-      "why": "**The bishop hits the queen and gains time**."
+      "why": "The bishop **hits the queen with tempo** and eyes e6."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6": {
       "why": "The queen retreats to d6, where it **guards d4 and eyes h2**.",
       "hint": "Retreat your queen to a square where it still guards the d4 pawn."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O": {
-      "why": "**White castles**."
+      "why": "White castles, **trusting the lead in development** to win back d4 later."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6": {
-      "why": "Develops and **covers d5 and the kingside**.",
-      "hint": "Develop your king's knight."
+      "why": "The knight develops, **covers d5 and h7**, and lets Black castle soon.",
+      "hint": "Bring out the piece that guards your king and the d5 square."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3": {
-      "why": "White attacks d4 again."
+      "why": "The knight **attacks d4 again**, so White wins the pawn back next."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6": {
-      "why": "Develops and **defends d4** for the moment.",
+      "why": "The knight develops and **defends d4** for the moment, so White must trade to win it back.",
       "hint": "Develop your queenside knight to defend your d-pawn."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4": {
-      "why": "**White wins the pawn back**."
+      "why": "White **wins the pawn back** and centralizes a knight."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4": {
-      "why": "Trades a pair of knights to **ease the pressure**.",
-      "hint": "Trade knights."
+      "why": "Black trades a pair of knights to **ease the pressure**; each trade helps the side with less space.",
+      "hint": "Reduce White's attacking force with an exchange."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4": {
-      "why": "**White recaptures**."
+      "why": "White recaptures, and the knight **eyes b5 and e6**, so Black must watch those squares."
     },
     "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6": {
       "why": "**Keeps White's pieces off b5**, preparing ...Qc7, ...Bd6 and ...O-O.",
@@ -1138,39 +1178,39 @@
       "hint": "Attack White's e-pawn with your king's knight."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5": {
-      "why": "**White gains space and kicks the knight**."
+      "why": "White **gains space with tempo**, reaching an Advance-like chain."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7": {
-      "why": "The knight retreats to d7, **supporting ...c5 and ...f6**.",
+      "why": "The knight drops back to d7 to **support both central breaks**.",
       "hint": "Retreat the knight to the square that supports your pawn breaks."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3": {
-      "why": "The bishop aims at h7."
+      "why": "The bishop **aims at h7**, Black's future castled king."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5": {
-      "why": "**Hits the base** of the chain.",
+      "why": "Black **hits the base of the chain**, d4, as in every closed French.",
       "hint": "Attack the base of White's pawn chain."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3": {
-      "why": "White supports d4."
+      "why": "White **supports d4 with a pawn**, keeping the chain intact."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6": {
-      "why": "Develops with **more pressure on d4**.",
+      "why": "The knight develops with **more pressure on d4**, now hit twice.",
       "hint": "Develop your queenside knight toward d4."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2": {
       "why": "The knight supports d4 from e2, **keeping the f-pawn free**."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4": {
-      "why": "Trades to **open the c-file**.",
-      "hint": "Trade pawns on d4."
+      "why": "Black trades **to open the c-file** and fix d4 as a target.",
+      "hint": "Release the tension in the center to open a file for your rooks."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4": {
-      "why": "**White recaptures**."
+      "why": "White recaptures with the pawn, so the chain stays, but **d4 now relies on pieces**."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6": {
       "why": "**Hits the head of the chain** now: after exf6 Black gets free development and the half-open f-file.",
-      "hint": "Attack the head of White's pawn chain with your f-pawn.",
+      "hint": "Now attack the head of White's chain, the e5 pawn.",
       "alts": [
         {
           "san": "Qb6",
@@ -1180,56 +1220,56 @@
       ]
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6": {
-      "why": "**White takes**."
+      "why": "White takes on f6 rather than allow ...fxe5, giving Black **the half-open f-file**."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6": {
-      "why": "The knight recaptures and **eyes e4 and g4**.",
-      "hint": "Recapture with the knight."
+      "why": "The knight recaptures and **eyes e4 and g4**, while the f8 rook will use the f-file.",
+      "hint": "Restore material with a piece that heads for the central squares."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3": {
-      "why": "**White develops**."
+      "why": "The knight lands on f3 to **guard d4 and e5**, the key squares."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6": {
-      "why": "Develops and **aims at h2**.",
+      "why": "The bishop develops and **aims at h2**, while also controlling e5.",
       "hint": "Develop your bishop toward White's kingside."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O": {
-      "why": "**White castles**."
+      "why": "White castles, and **the fight for e5** decides the middlegame."
     },
     "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O O-O": {
-      "why": "Black castles; **the rook on f8** is already on the half-open file.",
-      "hint": "Castle."
+      "why": "Black castles, and **the f8 rook** already stands on the half-open f-file.",
+      "hint": "Put your rook on the half-open file and your king behind pawns in one move."
     },
     "e4 e6 d4 d5 exd5": {
       "why": "The Exchange: White releases the tension. **The structure is symmetrical** and the c8 bishop is free."
     },
     "e4 e6 d4 d5 exd5 exd5": {
-      "why": "Recaptures with the pawn; **the c8 bishop is free** now.",
-      "hint": "Recapture with your e-pawn."
+      "why": "Black recaptures with the pawn, so **the c8 bishop is free** and the e-file is open.",
+      "hint": "Restore material and open the diagonal for your problem bishop."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3": {
-      "why": "The bishop aims at h7."
+      "why": "The bishop **aims at h7** and contests f5, the c8 bishop's best square."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6": {
       "why": "Mirrors White's setup; the bishop **aims at h2**.",
       "hint": "Develop your bishop to mirror White's."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3": {
-      "why": "**White develops**."
+      "why": "White develops and **controls e5**, the key square on the open file."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3 Ne7": {
-      "why": "The knight goes to e7 to **avoid a pin by Bg5** and keep the f-pawn free.",
+      "why": "The knight goes to e7 to **dodge the bishop pin** on g5 and keep the f-pawn free.",
       "hint": "Develop your king's knight where it cannot be pinned by White's dark-squared bishop."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3 Ne7 O-O": {
-      "why": "**White castles**."
+      "why": "White castles, and **the open e-file** is next for the rook."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3 Ne7 O-O O-O": {
-      "why": "Black castles. **The game is level**.",
-      "hint": "Castle."
+      "why": "Black castles too, and with the symmetrical structure **the game is level**.",
+      "hint": "Get your king off the open e-file before it becomes dangerous."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3 Ne7 O-O O-O Re1": {
-      "why": "**The rook takes the open e-file**."
+      "why": "**The rook takes the open e-file** and eyes the e7 knight."
     },
     "e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Nf3 Ne7 O-O O-O Re1 Bf5": {
       "why": "**Trades off White's best bishop**, the one aiming at h7.",
@@ -1238,7 +1278,7 @@
         {
           "san": "Bg4",
           "verdict": "mistake",
-          "why": "8.Bxh7+! Kxh7 9.Ng5+ and 10.Qxg4: White wins a pawn and wrecks Black's king."
+          "why": "8.Bxh7+ Kxh7 9.Ng5+ uncovers the d1 queen on the g4 bishop, so after 10.Qxg4 White is a clean pawn up (about +1.2)."
         },
         {
           "san": "Nbc6",
@@ -1248,67 +1288,67 @@
       ]
     },
     "e4 e6 d3": {
-      "why": "**The King's Indian Attack**: White plans Nd2, Ngf3, g3, Bg2, O-O and e5, with a kingside attack."
+      "why": "The King's Indian Attack: White plans Nd2, Ngf3, g3, Bg2, O-O and e5, aiming for **a kingside attack**."
     },
     "e4 e6 d3 d5": {
-      "why": "**Take the center**, since White is not fighting for d4.",
-      "hint": "Occupy the center with your d-pawn."
+      "why": "Black **takes the center**, since White is not fighting for d4.",
+      "hint": "Grab the central square that White's setup does not contest."
     },
     "e4 e6 d3 d5 Nd2": {
-      "why": "The knight supports e4."
+      "why": "The knight **supports e4**, so White can keep the pawn there or push e5 later."
     },
     "e4 e6 d3 d5 Nd2 Nf6": {
-      "why": "Develops and **pressures e4**.",
-      "hint": "Develop your king's knight."
+      "why": "The knight develops and **pressures e4**, forcing White to commit.",
+      "hint": "Develop the piece that adds pressure on e4."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3": {
-      "why": "**White develops**."
+      "why": "White develops the second knight, **covering e5 and d4**, before the fianchetto."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5": {
       "why": "**Queenside space**: Black plans ...Nc6, ...b5 and ...b4.",
-      "hint": "Grab queenside space with your c-pawn."
+      "hint": "Grab space on the queenside, the wing where you will attack."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3": {
-      "why": "**White prepares the fianchetto**."
+      "why": "White **prepares the fianchetto**, the heart of the King's Indian Attack setup."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6": {
-      "why": "Develops and **controls d4 and e5**.",
-      "hint": "Develop your queenside knight."
+      "why": "The knight develops and **controls d4 and e5**, the squares White's e5 push needs.",
+      "hint": "Develop a piece that fights for the d4 and e5 squares."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2": {
-      "why": "**White completes the fianchetto**."
+      "why": "White completes the fianchetto, **guarding the king** and backing up e4 once the f3 knight moves."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7": {
-      "why": "Develops and prepares castling; **the king is safer on the kingside** here.",
-      "hint": "Develop your kingside bishop."
+      "why": "The bishop develops modestly and prepares castling, since **the kingside is safer** for Black here.",
+      "hint": "Develop your last minor piece on the kingside, quietly."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O": {
-      "why": "**White castles**."
+      "why": "White castles, and **the e5 push** is the next step."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O": {
-      "why": "Black castles. Now **the race** begins.",
-      "hint": "Castle."
+      "why": "Black castles too, and now **the race begins**: White on the kingside, Black on the queenside.",
+      "hint": "Finish your kingside setup so that your pawns can start running on the other wing."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1": {
-      "why": "The rook supports e5."
+      "why": "The rook **backs up the e5 push**."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5": {
       "why": "**The queenside storm** begins: ...b4 and ...a5-a4 follow.",
       "hint": "Start your queenside pawn storm."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5": {
-      "why": "**White gains space and kicks the knight**."
+      "why": "White **gains space with tempo**, kicking the f6 knight away from the kingside."
     },
     "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7": {
-      "why": "Retreats to d7, where it **hits e5** and supports ...b4.",
+      "why": "The knight retreats to d7, where it **keeps hitting e5** and leaves the f-pawn free for ...f6.",
       "hint": "Retreat your knight to the square that keeps pressure on e5."
     },
     "e4 e6 Qe2": {
-      "why": "**The Chigorin**: the queen prevents ...d5, because after exd5 the e6 pawn would be pinned."
+      "why": "The Chigorin: the queen **x-rays the e-file**, so ...d5 is met by exd5 with the e6 pawn pinned."
     },
     "e4 e6 Qe2 c5": {
       "why": "A Sicilian-like setup: **control d4** instead of playing ...d5 at once.",
-      "hint": "Fight for d4 with your c-pawn.",
+      "hint": "Fight for d4 Sicilian-style instead of challenging e4 at once.",
       "alts": [
         {
           "san": "d5",
@@ -1318,28 +1358,28 @@
       ]
     },
     "e4 e6 Qe2 c5 Nf3": {
-      "why": "**White develops**."
+      "why": "White develops and **watches d4 and e5**."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6": {
-      "why": "Develops and **controls d4**.",
-      "hint": "Develop your queenside knight."
+      "why": "The knight develops and **controls d4** together with the c5 pawn.",
+      "hint": "Add a second piece to the fight for d4."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6 g3": {
-      "why": "**White prepares the fianchetto**."
+      "why": "White **prepares the fianchetto**, aiming the bishop at the long diagonal."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6 g3 g6": {
-      "why": "Fianchetto: **the g7 bishop** fights for the long diagonal and d4.",
+      "why": "Black prepares a fianchetto too, so the bishop can **fight for d4** from g7.",
       "hint": "Prepare to fianchetto your kingside bishop."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6 g3 g6 Bg2": {
-      "why": "**White completes the fianchetto**."
+      "why": "White completes the fianchetto, **sheltering the future castled king**."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6 g3 g6 Bg2 Bg7": {
       "why": "Black completes the fianchetto, **pressuring d4 and b2**.",
-      "hint": "Complete your fianchetto."
+      "hint": "Put your bishop on the long diagonal toward b2."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6 g3 g6 Bg2 Bg7 O-O": {
-      "why": "**White castles**."
+      "why": "White castles, planning **a later central push** with c3 and d4."
     },
     "e4 e6 Qe2 c5 Nf3 Nc6 g3 g6 Bg2 Bg7 O-O Nge7": {
       "why": "The knight goes to e7, **keeping the f-pawn free** and supporting ...d5.",
