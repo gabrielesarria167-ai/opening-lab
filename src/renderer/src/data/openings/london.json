@@ -27,8 +27,8 @@
       "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4"
     },
     {
-      "title": "Lichess masters explorer: 1.d4 d5 2.Bf4",
-      "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4"
+      "title": "Lichess analysis: 1.d4 d5 2.Bf4",
+      "url": "https://lichess.org/analysis/standard/rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR_b_KQkq_-_1_2"
     }
   ],
   "lines": [
@@ -49,8 +49,8 @@
           "url": "https://en.wikipedia.org/wiki/London_System"
         },
         {
-          "title": "Lichess masters explorer: 5.Nd2 Qb6 6.Qb3 c4 7.Qc2",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,c2c3,b8c6,b1d2,d8b6,d1b3,c5c4,b3c2"
+          "title": "Lichess analysis: 5.Nd2 Qb6 6.Qb3 c4 7.Qc2",
+          "url": "https://lichess.org/analysis/standard/r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/2P1P3/PPQN1PPP/R3KBNR_b_KQkq_-_1_7"
         },
         {
           "title": "Wikibooks: London main line with ...d5",
@@ -75,8 +75,8 @@
           "url": "https://en.wikipedia.org/wiki/London_System"
         },
         {
-          "title": "Lichess masters explorer: 2.Nf3 ... 8.Qc1 e6 9.Nbd2",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,g1f3,g8f6,c1f4,c7c5,e2e3,b8c6,c2c3,d8b6,d1b3,c5c4,b3c2,c8f5,c2c1,e7e6,b1d2"
+          "title": "Lichess analysis: 2.Nf3 ... 8.Qc1 e6 9.Nbd2",
+          "url": "https://lichess.org/analysis/standard/r3kb1r/pp3ppp/1qn1pn2/3p1b2/2pP1B2/2P1PN2/PP1N1PPP/R1Q1KB1R_b_KQkq_-_1_9"
         }
       ]
     },
@@ -97,8 +97,8 @@
           "url": "https://en.wikipedia.org/wiki/London_System"
         },
         {
-          "title": "Lichess masters explorer: Poisoned Pawn Variation 5.Nc3",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,g1f3,d8b6,b1c3"
+          "title": "Lichess analysis: Poisoned Pawn Variation 5.Nc3",
+          "url": "https://lichess.org/analysis/standard/rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/2N1PN2/PPP2PPP/R2QKB1R_b_KQkq_-_3_5"
         },
         {
           "title": "Wikibooks: 2...c5 Steinitz Countergambit",
@@ -123,8 +123,8 @@
           "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4"
         },
         {
-          "title": "Lichess masters explorer: 1.d4 d5 2.Bf4",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4"
+          "title": "Lichess analysis: 1.d4 d5 2.Bf4",
+          "url": "https://lichess.org/analysis/standard/rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR_b_KQkq_-_1_2"
         }
       ]
     },
@@ -145,8 +145,8 @@
           "url": "https://en.wikipedia.org/wiki/London_System"
         },
         {
-          "title": "Lichess masters explorer: 2.Nc3 Nf6 3.Bf4",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,b1c3,g8f6,c1f4"
+          "title": "Lichess analysis: 2.Nc3 Nf6 3.Bf4",
+          "url": "https://lichess.org/analysis/standard/rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/2N5/PPP1PPPP/R2QKBNR_b_KQkq_-_3_3"
         }
       ]
     },
@@ -167,8 +167,8 @@
           "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...Nf6/2._Bf4/2...d5/3._e3"
         },
         {
-          "title": "Lichess masters explorer: ...Be7 setup, 10.Ne5",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,e7e6,g1f3,c7c5,c2c3,b8c6,b1d2,f8e7,h2h3,e8g8,f1d3,b7b6,e1g1,c8b7,f3e5"
+          "title": "Lichess analysis: ...Be7 setup, 10.Ne5",
+          "url": "https://lichess.org/analysis/standard/r2q1rk1/pb2bppp/1pn1pn2/2ppN3/3P1B2/2PBP2P/PP1N1PP1/R2Q1RK1_b_-_-_3_10"
         },
         {
           "title": "Wikipedia: London System",
@@ -189,8 +189,8 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: 5...Bf5 6.Ngf3 e6 7.Qb3 Qc8 8.Nh4",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,c2c3,b8c6,b1d2,c8f5,g1f3,e7e6,d1b3,d8c8,f3h4"
+          "title": "Lichess analysis: 5...Bf5 6.Ngf3 e6 7.Qb3 Qc8 8.Nh4",
+          "url": "https://lichess.org/analysis/standard/r1q1kb1r/pp3ppp/2n1pn2/2pp1b2/3P1B1N/1QP1P3/PP1N1PPP/R3KB1R_b_KQkq_-_3_8"
         },
         {
           "title": "Wikibooks: 2...c5 Steinitz Countergambit",
@@ -219,8 +219,8 @@
           "url": "https://www.chess.com/openings/London-System"
         },
         {
-          "title": "Lichess masters explorer: KID setup vs London",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,g8f6,c1f4,g7g6,e2e3,f8g7,g1f3,e8g8,f1e2,d7d6,h2h3,c7c5,c2c3,b7b6,e1g1,c8b7,b1d2"
+          "title": "Lichess analysis: KID setup vs London",
+          "url": "https://lichess.org/analysis/standard/rn1q1rk1/pb2ppbp/1p1p1np1/2p5/3P1B2/2P1PN1P/PP1NBPP1/R2Q1RK1_b_-_-_3_9"
         },
         {
           "title": "Wikipedia: London System (King's Indian-type defence)",
@@ -241,8 +241,8 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: 6.Qb3 c4 7.Qc2 g6 8.e4",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,c2c3,b8c6,b1d2,d8b6,d1b3,c5c4,b3c2,g7g6,e3e4"
+          "title": "Lichess analysis: 6.Qb3 c4 7.Qc2 g6 8.e4",
+          "url": "https://lichess.org/analysis/standard/r1b1kb1r/pp2pp1p/1qn2np1/3p4/2pPPB2/2P5/PPQN1PPP/R3KBNR_b_KQkq_-_0_8"
         },
         {
           "title": "Wikipedia: London System (...c5 and ...Qb6)",
@@ -263,8 +263,8 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: 5.Nc3 c4 6.Rb1",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,g1f3,d8b6,b1c3,c5c4,a1b1"
+          "title": "Lichess analysis: 5.Nc3 c4 6.Rb1",
+          "url": "https://lichess.org/analysis/standard/rnb1kb1r/pp2pppp/1q3n2/3p4/2pP1B2/2N1PN2/PPP2PPP/1R1QKB1R_b_Kkq_-_1_6"
         },
         {
           "title": "Wikipedia: London System (...Qb6 pressure on b2)",
@@ -289,8 +289,8 @@
           "url": "https://www.chess.com/openings/London-System"
         },
         {
-          "title": "Lichess masters explorer: 9.Ne5 Bb7 10.f4 Ne7 11.Qf3",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,c2c3,b8c6,b1d2,e7e6,g1f3,f8d6,f4g3,e8g8,f1d3,b7b6,f3e5,c8b7,f2f4,c6e7,d1f3"
+          "title": "Lichess analysis: 9.Ne5 Bb7 10.f4 Ne7 11.Qf3",
+          "url": "https://lichess.org/analysis/standard/r2q1rk1/pb2nppp/1p1bpn2/2ppN3/3P1P2/2PBPQB1/PP1N2PP/R3K2R_b_KQ_-_2_11"
         },
         {
           "title": "Wikibooks: 1.d4 d5 2.Bf4 (the ...Bd6 line and Bg3)",
@@ -315,8 +315,8 @@
           "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4"
         },
         {
-          "title": "Lichess masters explorer: 7...Bxg3 8.hxg3 Qd6 9.Bb5",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,c1f4,g8f6,e2e3,c7c5,c2c3,b8c6,b1d2,e7e6,g1f3,f8d6,f4g3,d6g3,h2g3,d8d6,f1b5"
+          "title": "Lichess analysis: 7...Bxg3 8.hxg3 Qd6 9.Bb5",
+          "url": "https://lichess.org/analysis/standard/r1b1k2r/pp3ppp/2nqpn2/1Bpp4/3P4/2P1PNP1/PP1N1PP1/R2QK2R_b_KQkq_-_2_9"
         }
       ]
     },
@@ -333,8 +333,8 @@
       },
       "refs": [
         {
-          "title": "Lichess masters explorer: Jobava 3...e6 4.Nb5 ... 7.h4",
-          "url": "https://explorer.lichess.ovh/masters?play=d2d4,d7d5,b1c3,g8f6,c1f4,e7e6,c3b5,b8a6,e2e3,f8e7,g1f3,e8g8,h2h4"
+          "title": "Lichess analysis: Jobava 3...e6 4.Nb5 ... 7.h4",
+          "url": "https://lichess.org/analysis/standard/r1bq1rk1/ppp1bppp/n3pn2/1N1p4/3P1B1P/4PN2/PPP2PP1/R2QKB1R_b_KQ_-_0_7"
         },
         {
           "title": "Wikipedia: London System (Jobava London)",
@@ -388,8 +388,8 @@
         },
         {
           "san": "e3",
-          "verdict": "dubious",
-          "why": "Locks in the c1-bishop; this is the Colle, not the London."
+          "verdict": "good",
+          "why": "Fine for the engine, but it locks in the c1-bishop: that is the Colle, not the London."
         }
       ]
     },
@@ -431,8 +431,8 @@
         },
         {
           "san": "dxc5",
-          "verdict": "dubious",
-          "why": "Gives up the center; Black regains the pawn easily with ...e6 and ...Bxc5."
+          "verdict": "good",
+          "why": "Also fine objectively: White gives up the center for quick development, and Black regains the pawn with ...e6 and ...Bxc5."
         }
       ]
     },
@@ -464,13 +464,13 @@
       "alts": [
         {
           "san": "Qc1",
-          "verdict": "good",
-          "why": "Passive but solid; b2 is covered."
+          "verdict": "dubious",
+          "why": "Covers b2 but is passive: after ...cxd4 exd4 e5! Black frees his game with tempo."
         },
         {
           "san": "Qc2",
-          "verdict": "dubious",
-          "why": "Covers b2 but allows ...c4 or ...Bf5 with tempo."
+          "verdict": "good",
+          "why": "Also fine: the queen covers b2 and eyes f5, though ...g6 and ...Nh5 can harass the f4 bishop."
         }
       ]
     },
@@ -483,8 +483,8 @@
       "alts": [
         {
           "san": "Qxb6",
-          "verdict": "good",
-          "why": "...axb6 gives a quiet position; White follows with Na3 or e4."
+          "verdict": "dubious",
+          "why": "After ...axb6 the a-file opens for Black's rook and the a2 pawn becomes a target; Black is slightly better."
         }
       ]
     },
@@ -497,8 +497,8 @@
       "alts": [
         {
           "san": "Qc1",
-          "verdict": "dubious",
-          "why": "Retreating gives Black the free tempo he wanted; take the bishop instead."
+          "verdict": "mistake",
+          "why": "Retreating throws away a free piece: the f5 bishop was simply hanging."
         }
       ]
     },
@@ -546,8 +546,8 @@
         },
         {
           "san": "e3",
-          "verdict": "dubious",
-          "why": "The Colle: the c1-bishop gets locked in."
+          "verdict": "good",
+          "why": "Fine for the engine, but it shuts in the c1-bishop: the Colle rather than the London."
         }
       ]
     },
@@ -599,7 +599,7 @@
       ]
     },
     "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4": {
-      "why": "Black gains space with tempo on the queen."
+      "why": "Black gains space **with tempo on the queen**, and the c4 pawn takes the b3 and d3 squares from White's pieces."
     },
     "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2": {
       "why": "The queen retreats and **still covers b2**.",
@@ -649,8 +649,8 @@
         },
         {
           "san": "dxc5",
-          "verdict": "dubious",
-          "why": "Gives up the center for a pawn Black regains."
+          "verdict": "good",
+          "why": "Also playable: White gives up the center, but Black regains the pawn with ...e6 and ...Bxc5 and the game is equal."
         }
       ]
     },
@@ -663,13 +663,13 @@
       "alts": [
         {
           "san": "Qc1",
-          "verdict": "good",
-          "why": "The solid way to cover b2."
+          "verdict": "dubious",
+          "why": "Covers b2 but is passive: after ...cxd4 exd4 Nc6 Black is comfortable and White has no edge."
         },
         {
           "san": "b3",
-          "verdict": "good",
-          "why": "Also solid, though it weakens c3."
+          "verdict": "dubious",
+          "why": "Solid, but it weakens c3 and the long diagonal; Black equalizes easily with ...Nc6 and ...Bg4."
         }
       ]
     },
@@ -682,8 +682,8 @@
       "alts": [
         {
           "san": "Na4",
-          "verdict": "dubious",
-          "why": "...Qb4+ and the queen escapes; Black keeps the pawn."
+          "verdict": "mistake",
+          "why": "After ...Qb4+ the queen escapes and Black is simply a pawn up."
         },
         {
           "san": "Bb5+",
@@ -701,8 +701,8 @@
       "alts": [
         {
           "san": "Nc7+",
-          "verdict": "dubious",
-          "why": "Too early: after ...Kd8 Nxa8 Qxa1 Black takes the rook back."
+          "verdict": "mistake",
+          "why": "Too early: after ...Kd8 Nxa8 Qxa1 Black takes a rook back and the a8 knight is trapped."
         }
       ]
     },
@@ -718,10 +718,10 @@
     },
     "d4 d5 Bf4 Nf6 e3 c5 Nf3 Qb6 Nc3 Qxb2 Nb5 Nc6 Rb1 Qxa2 Nc7+ Kd8 Nxa8": {
       "why": "White wins the rook. **Even if the a8 knight is trapped later**, White keeps a decisive material edge.",
-      "hint": "Take the rook."
+      "hint": "Collect the material your fork has won."
     },
     "d4 d5 Bf4 h5": {
-      "why": "**A sneaky trap**: Black prepares ...e5 and ...g5-h4 to trap the f4-bishop, which loses its retreat once e3 is played."
+      "why": "A sneaky idea: Black prepares ...e5 and ...g5-h4 to **trap the f4-bishop**, which has no retreat once e3 shuts the c1-h6 diagonal."
     },
     "d4 d5 Bf4 h5 Nf3": {
       "why": "The knight **controls e5**, so ...e5 is off the table and the bishop keeps all its retreats.",
@@ -730,7 +730,7 @@
         {
           "san": "e3",
           "verdict": "mistake",
-          "why": "The trap: 3...e5! 4.dxe5 g5 5.Bg3 h4 wins the bishop, and 4.Bxe5 f6 traps it too."
+          "why": "The trap: 3...e5! 4.dxe5 g5 5.Bg3 h4 wins the bishop, and after 4.Bxe5 f6 the bishop is lost too, for a pawn or two."
         },
         {
           "san": "c4",
@@ -815,11 +815,11 @@
       "hint": "Capture on c7 with check, and count who can recapture."
     },
     "d4 d5 Nc3 Nf6 Bf4 Bf5 Nb5 e6 Nxc7+ Qxc7": {
-      "why": "Black takes the knight; moving the king instead **loses the a8 rook** to Nxa8."
+      "why": "Black recaptures and **the queen falls to the bishop**. ...Kd7 was the lesser evil, though Nxa8 then wins a whole rook."
     },
     "d4 d5 Nc3 Nf6 Bf4 Bf5 Nb5 e6 Nxc7+ Qxc7 Bxc7": {
       "why": "**The bishop wins the queen.** White has queen and pawn for a knight.",
-      "hint": "Take the queen."
+      "hint": "Collect the piece that just stepped onto your bishop's diagonal."
     },
     "d4 d5 Bf4 Nf6 e3 e6": {
       "why": "Black chooses **a solid Queen's Gambit Declined setup** and keeps ...c5 and ...Bd6 for later."
@@ -854,8 +854,8 @@
         },
         {
           "san": "dxc5",
-          "verdict": "dubious",
-          "why": "Gives up the center; ...Bxc5 develops with tempo."
+          "verdict": "good",
+          "why": "Playable: White gives up the center, and ...Bxc5 develops with tempo; the game is equal."
         }
       ]
     },
@@ -911,7 +911,7 @@
     },
     "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Be7 h3 O-O Bd3 b6 O-O": {
       "why": "White castles; **the setup is complete** and the plans can start.",
-      "hint": "Castle and finish your setup.",
+      "hint": "Bring your king to safety; then your setup is complete.",
       "alts": [
         {
           "san": "Ne5",
@@ -1057,8 +1057,8 @@
         },
         {
           "san": "Bd3",
-          "verdict": "dubious",
-          "why": "Bites on g6 and can be hit by ...Nh5 and ...e5 tricks."
+          "verdict": "good",
+          "why": "Also playable, though the bishop bites on the g6 pawn and has no clear target."
         }
       ]
     },
@@ -1100,7 +1100,7 @@
     },
     "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 b6 O-O": {
       "why": "White castles; **the king is safe** behind the kingside pawns.",
-      "hint": "Castle.",
+      "hint": "Put your king in safety behind the kingside pawns.",
       "alts": [
         {
           "san": "a4",
@@ -1142,13 +1142,13 @@
       "alts": [
         {
           "san": "Ngf3",
-          "verdict": "good",
-          "why": "Calm development; e4 can follow."
+          "verdict": "dubious",
+          "why": "Too slow: ...Bf5 hits the queen, and after Qc1 Nh5 Black has taken over; the e4 break is gone."
         },
         {
           "san": "h3",
-          "verdict": "good",
-          "why": "Keeps ...Bf5 and ...Nh5 tricks in check."
+          "verdict": "dubious",
+          "why": "Slow: ...e5! frees Black's game at once, and the queen on b6 is no longer misplaced."
         }
       ]
     },
@@ -1217,7 +1217,7 @@
       "why": "Black prepares ...Bb7 to **contest e4**."
     },
     "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5": {
-      "why": "**The knight takes the e5 outpost.** With the bishop on g3, the f-pawn is free to come to f4 behind it.",
+      "why": "**The knight takes the e5 outpost.** With the bishop on g3, the f-pawn is free to come to f4 behind it. The engine slightly prefers the e4 break (about +0.5 against 0.0), but Ne5 starts the classic attacking setup.",
       "hint": "Plant your knight on the central outpost; your f-pawn can support it later.",
       "alts": [
         {
@@ -1255,7 +1255,7 @@
       "why": "The knight heads for f5, where it **blocks the d3 bishop's view of h7** and eyes the g3 bishop."
     },
     "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4 Ne7 Qf3": {
-      "why": "**The queen joins the attack**, ready for Qh3 or g4-g5 against Black's king.",
+      "why": "**The queen joins the attack**, ready for Qh3 or g4-g5 against Black's king. Objectively Black is fine here (engine about -0.4): ...Nf5 blocks the attack, so White must play it with care.",
       "hint": "Bring your queen to the kingside, ready to swing toward Black's king.",
       "alts": [
         {
