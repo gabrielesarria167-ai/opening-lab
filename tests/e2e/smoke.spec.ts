@@ -149,11 +149,68 @@ test.describe.serial('OpeningLab smoke', () => {
 
   test('play: own engine (level 1) answers', async () => {
     await engineAnswers('1', 5000)
+    // the opening is named from the lichess book (ECO · name)
+    await expect(page.locator('.comment-title', { hasText: /^[A-E]\d\d · / })).toBeVisible()
+  })
+
+  test('play: the game goes on while you visit another section', async () => {
+    const nav = page.getByRole('navigation', { name: 'Main' })
+    await nav.getByRole('button', { name: 'Play' }).click()
+    await page.getByRole('button', { name: 'New game' }).click()
+    await page.getByLabel('Engine level').selectOption('5')
+    await page.getByLabel('Your color').selectOption('white')
+    await page.getByRole('button', { name: 'Start game' }).click()
+    await play(0, 'e4', ['e4'])
+    // leave while Stockfish is thinking; it answers in the background
+    await nav.getByRole('button', { name: 'Explore' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Explore' })).toBeVisible()
+    await nav.getByRole('button', { name: 'Play' }).click()
+    await expect(moveList()).toHaveCount(2, { timeout: 10_000 })
+    await expect(page.getByText('Your move.', { exact: true })).toBeVisible()
   })
 
   test('play: Stockfish (level 5) answers within 10 s', async () => {
     await engineAnswers('5', 10_000)
     await expect(page.getByText(/Engine error/)).toHaveCount(0)
+  })
+
+  test('review: resign, then the moves are rated and explained', async () => {
+    await engineAnswers('1', 5000)
+    await page.getByRole('button', { name: 'Resign' }).click()
+    await page.getByRole('button', { name: 'Review game' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Game review' })).toBeVisible()
+    await expect(page.getByText(/^Accuracy \d+%$/)).toBeVisible({ timeout: 20_000 })
+    await page.keyboard.press('ArrowRight')
+    await expect(page.locator('.comment-title', { hasText: '1.e4 is a book move' })).toBeVisible()
+    // optional Gemini explanations ask for the user's own key first
+    await expect(page.getByLabel(/Gemini API key/)).toBeVisible()
+    await page.getByRole('button', { name: 'Back to game' }).click()
+    await expect(page.getByRole('button', { name: 'Review game' })).toBeVisible()
+  })
+
+  test('explore: both sides move and the opening is named', async () => {
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Explore' })
+      .click()
+    await play(0, 'd4', ['d4', 'd5'])
+    await play(1, 'd5', ['d4', 'd5'])
+    await expect(moveList()).toHaveCount(2)
+    await expect(page.locator('.comment-title', { hasText: "Queen's Pawn Game" })).toBeVisible()
+    await expect(
+      page.getByRole('list', { name: 'Possible openings' }).getByText("Queen's Gambit Declined", {
+        exact: true
+      })
+    ).toBeVisible()
+
+    // an opening with a lesson links to Learn
+    await page
+      .getByRole('list', { name: 'Possible openings' })
+      .getByRole('button', { name: "Queen's Gambit Declined", exact: true })
+      .click()
+    await expect(page.getByRole('button', { name: "← Queen's Gambit" })).toBeVisible()
+    // ...at the position we were in
+    await expect(page.locator('.comment-title', { hasText: 'Black played 1...d5' })).toBeVisible()
   })
 
   test('no console errors', async () => {

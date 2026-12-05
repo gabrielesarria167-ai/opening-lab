@@ -1,11 +1,14 @@
 export default function MoveList({
   moves,
   current,
-  onSelect
+  onSelect,
+  marks = {}
 }: {
   moves: string[]
   current: number
   onSelect?: (ply: number) => void
+  /** shown after the move at this index, e.g. a "??" for a blunder */
+  marks?: Record<number, React.ReactNode>
 }): React.JSX.Element {
   return (
     <div className="move-list flex flex-wrap gap-x-1 gap-y-1 text-sm">
@@ -18,6 +21,7 @@ export default function MoveList({
             onClick={() => onSelect?.(i + 1)}
           >
             {m}
+            {marks[i]}
           </button>
         </span>
       ))}

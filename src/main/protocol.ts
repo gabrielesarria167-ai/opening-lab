@@ -18,8 +18,9 @@ const MIME: Record<string, string> = {
 }
 
 // Same policy as the meta tag in src/renderer/index.html; sent as a header so workers get it too.
+// connect-src allows Gemini for the optional move explanations in the game review (lib/gemini.ts).
 export const CSP =
-  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'"
+  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'"
 
 export const mimeFor = (file: string): string =>
   MIME[extname(file).toLowerCase()] ?? 'application/octet-stream'

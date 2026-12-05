@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Crown, House, Shield, Swords, type LucideIcon } from 'lucide-react'
+import { Compass, Crown, House, Shield, Swords, type LucideIcon } from 'lucide-react'
 import Home from './screens/Home'
 import OpeningPage from './screens/OpeningPage'
 import Learn from './screens/Learn'
 import Drill from './screens/Drill'
 import Play from './screens/Play'
-import type { Route } from './lib/route'
+import Explore from './screens/Explore'
+import type { Go, Route } from './lib/route'
 
 const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) => boolean }[] = [
   {
@@ -26,11 +27,25 @@ const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) =
     route: { name: 'home', filter: 'black' },
     active: (r) => r.name === 'home' && r.filter === 'black'
   },
-  { label: 'Play', icon: Swords, route: { name: 'play' }, active: (r) => r.name === 'play' }
+  { label: 'Play', icon: Swords, route: { name: 'play' }, active: (r) => r.name === 'play' },
+  {
+    label: 'Explore',
+    icon: Compass,
+    route: { name: 'explore' },
+    active: (r) => r.name === 'explore'
+  }
 ]
 
 export default function App(): React.JSX.Element {
-  const [route, go] = useState<Route>({ name: 'home' })
+  const [route, setRoute] = useState<Route>({ name: 'home' })
+  // Play stays mounted so a game goes on while you visit other sections. A Play route that names an
+  // opening (or line, or side) starts a new game; the bare one from the nav resumes the current game.
+  const [play, setPlay] = useState<{ route: Extract<Route, { name: 'play' }>; n: number }>()
+  const go: Go = (r) => {
+    if (r.name === 'play' && (r.id || r.lineId || r.side || !play))
+      setPlay({ route: r, n: (play?.n ?? 0) + 1 })
+    setRoute(r)
+  }
   return (
     <div className="flex h-full bg-bg text-text">
       <nav className="nav-rail w-52 shrink-0 p-3 flex flex-col gap-1" aria-label="Main">
@@ -52,9 +67,12 @@ export default function App(): React.JSX.Element {
         {route.name === 'opening' && (
           <OpeningPage key={route.id} id={route.id} side={route.side} go={go} />
         )}
-        {route.name === 'learn' && <Learn key={route.id + route.lineId} route={route} go={go} />}
+        {route.name === 'learn' && (
+          <Learn key={`${route.id} ${route.lineId} ${route.ply}`} route={route} go={go} />
+        )}
         {route.name === 'drill' && <Drill key={JSON.stringify(route)} route={route} go={go} />}
-        {route.name === 'play' && <Play key={JSON.stringify(route)} route={route} go={go} />}
+        {play && <Play key={play.n} route={play.route} go={go} active={route.name === 'play'} />}
+        {route.name === 'explore' && <Explore go={go} />}
       </main>
     </div>
   )

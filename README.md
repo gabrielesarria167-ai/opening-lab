@@ -7,6 +7,10 @@ A desktop app that teaches chess openings by explaining why each move is played.
 - **Learn**: step through each line with a reason for every move, plans for both sides, and the traps.
 - **Drill**: play the moves from memory. Hints give the idea, never the move.
 - **Play**: play games against an engine. Levels 1-4 use our own alpha-beta engine, levels 5-7 use Stockfish 19 (WASM).
+  As you play, the opening is named (from the lichess opening list, transpositions included) with the openings it can still become, until no book moves are left.
+- **Game review**: after a game, Stockfish rates each of your moves (book, best, excellent, good, inaccuracy, mistake, blunder), gives your accuracy, and explains each move: what the reply wins or threatens, and what the best move was.
+  Optionally, Gemini adds a coach-style explanation to each of your moves, grounded in the engine's lines: paste your own [Gemini API key](https://aistudio.google.com/apikey) in the review. It stays on your computer; after each game, its moves are sent to Google in one request.
+- **Explore**: a free board where you play both sides; the opening is named as you go.
 
 ## Openings
 

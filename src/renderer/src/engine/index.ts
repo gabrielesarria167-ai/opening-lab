@@ -71,19 +71,40 @@ export function getMove(fen: string, level: Level): Promise<string> {
   return stockfish().bestMove(fen, SKILL[level as 5 | 6 | 7], 700)
 }
 
-/** Stockfish eval in centipawns from White's point of view; mate = ±(100000 - plies). */
-export async function evalCp(fen: string, depth = 12): Promise<number> {
+/** cp: Stockfish eval in centipawns from White's point of view; mate = ±(100000 - plies).
+ *  pv: the engine's best line from `fen`, in SAN. */
+export type Analysis = { cp: number; pv: string[] }
+
+// shortcut: never evicted; entries are small and a session analyses a few thousand positions at most
+const analysed = new Map<string, Analysis>()
+
+export async function analyse(fen: string, depth = 12): Promise<Analysis> {
+  const key = `${depth} ${fen}`
+  const hit = analysed.get(key)
+  if (hit) return hit
   const g = new Chess(fen)
   const white = g.turn() === 'w'
-  if (g.isCheckmate()) return white ? -100000 : 100000
-  if (g.isGameOver()) return 0
-  const { cp, mate } = await stockfish().evaluate(fen, depth)
+  if (g.isCheckmate()) return { cp: white ? -100000 : 100000, pv: [] }
+  if (g.isGameOver()) return { cp: 0, pv: [] }
+  const { cp, mate, pv } = await stockfish().evaluate(fen, depth)
   const stm =
     mate !== undefined
       ? Math.sign(mate) * (100000 - (Math.abs(mate) * 2 - (mate > 0 ? 1 : 0)))
       : cp!
-  return white ? stm : -stm
+  const san: string[] = []
+  try {
+    for (const u of pv)
+      san.push(g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san)
+  } catch {
+    /* keep the legal prefix */
+  }
+  const a = { cp: white ? stm : -stm, pv: san }
+  analysed.set(key, a)
+  return a
 }
+
+export const evalCp = async (fen: string, depth = 12): Promise<number> =>
+  (await analyse(fen, depth)).cp
 
 /** Terminates both workers; pending requests reject. Workers are recreated on next use. */
 export function stopEngines(): void {

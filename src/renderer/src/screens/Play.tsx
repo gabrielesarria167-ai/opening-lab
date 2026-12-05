@@ -6,19 +6,24 @@ import { lineMoves, pathKey } from '../drill/drill'
 import type { Go, Route } from '../lib/route'
 import type { Side } from '../data/types'
 import Comment from '../components/Comment'
-import { ArrowUpDown, Flag, Plus, Play as PlayIcon, Undo2 } from 'lucide-react'
+import { ArrowUpDown, Flag, Plus, Play as PlayIcon, SearchCheck, Undo2 } from 'lucide-react'
 import Board, { type Move } from '../components/Board'
 import MoveList from '../components/MoveList'
+import OpeningCard from '../components/OpeningCard'
+import Review from '../components/Review'
 
 const opposite = (s: Side): Side => (s === 'white' ? 'black' : 'white')
 
+/** Stays mounted while you visit other sections (`active` false), so a game keeps going. */
 export default function Play({
   route,
-  go
+  go,
+  active
 }: {
   route: Extract<Route, { name: 'play' }>
   go: Go
-}): React.JSX.Element {
+  active: boolean
+}): React.JSX.Element | null {
   // setup
   const [openingId, setOpeningId] = useState(route.id ?? '')
   const [lineId, setLineId] = useState(route.lineId ?? '')
@@ -34,6 +39,7 @@ export default function Play({
   const [thinking, setThinking] = useState(false)
   const [flipped, setFlipped] = useState(false)
   const [engineError, setEngineError] = useState(false)
+  const [reviewing, setReviewing] = useState(false)
 
   const opening = getOpening(openingId)
   const bookLines = useMemo(() => opening?.lines ?? [], [opening])
@@ -81,16 +87,20 @@ export default function Play({
     if (nexts.length) {
       timer = setTimeout(() => apply(nexts[Math.floor(Math.random() * nexts.length)]), 500)
     } else {
-      pending = true
-      getMove(game.fen(), level)
-        .then(apply)
-        .catch(() => {
-          pending = false
-          if (!stale) {
+      const ask = (retries: number): void => {
+        pending = true
+        getMove(game.fen(), level)
+          .then(apply)
+          .catch(() => {
+            pending = false
+            if (stale) return
+            // another screen may have stopped the shared engine while this game ran in the background
+            if (retries > 0) return ask(retries - 1)
             setThinking(false)
             setEngineError(true)
-          }
-        })
+          })
+      }
+      ask(1)
     }
     return () => {
       stale = true
@@ -112,6 +122,7 @@ export default function Play({
     setThinking(false)
     setEngineError(false)
     setFlipped(false)
+    setReviewing(false)
     setStarted(true)
   }
   const reset = (): void => {
@@ -134,6 +145,11 @@ export default function Play({
       /* illegal */
     }
   }
+
+  if (!active) return null
+
+  if (reviewing)
+    return <Review moves={hist} color={color} from={startLen} onBack={() => setReviewing(false)} />
 
   if (!started) {
     const label = 'block text-sm text-muted mb-1'
@@ -292,8 +308,15 @@ export default function Play({
               <Comment kind="info" title="End of book" body="The engine plays on from here." />
             ))}
         </div>
+        <OpeningCard moves={hist} go={go} />
         <MoveList moves={hist} current={hist.length} />
         <div className="flex gap-2 flex-wrap">
+          {over && hist.length > startLen && (
+            <button className="btn btn-primary" onClick={() => setReviewing(true)}>
+              <SearchCheck size={18} aria-hidden="true" />
+              Review game
+            </button>
+          )}
           <button
             className="btn btn-secondary"
             disabled={hist.length <= startLen}

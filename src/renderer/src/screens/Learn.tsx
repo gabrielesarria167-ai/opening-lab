@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { getOpening } from '../data'
 import type { Line } from '../data/types'
 import { alternativesAt, fenAfter, isSideMove, lineMoves, noteAt, squaresOf } from '../drill/drill'
@@ -10,6 +10,7 @@ import MoveList from '../components/MoveList'
 import Comment from '../components/Comment'
 import Plans from '../components/Plans'
 import Refs from '../components/Refs'
+import PlyNav from '../components/PlyNav'
 
 export default function Learn({
   route,
@@ -22,21 +23,8 @@ export default function Learn({
   const [lineId, setLineId] = useState(route.lineId)
   const line = o?.lines.find((l) => l.id === lineId)
   const moves = line ? lineMoves(line) : []
-  const [ply, setPly] = useState(0)
   const max = moves.length
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'ArrowRight') setPly((p) => Math.min(max, p + 1))
-      else if (e.key === 'ArrowLeft') setPly((p) => Math.max(0, p - 1))
-      else if (e.key === 'Home') setPly(0)
-      else if (e.key === 'End') setPly(max)
-      else return
-      e.preventDefault()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [max])
+  const [ply, setPly] = useState(Math.min(route.ply ?? 0, max))
 
   if (!o || !line) return <p>Line not found.</p>
   const note = ply > 0 ? noteAt(o, moves, ply - 1) : undefined
@@ -65,43 +53,7 @@ export default function Learn({
             lastMove={last}
             arrows={arrows}
           />
-          <div className="flex gap-2 items-center">
-            <button
-              className="btn btn-secondary"
-              onClick={() => setPly(0)}
-              disabled={ply === 0}
-              aria-label="Start"
-            >
-              ⏮
-            </button>
-            <button
-              className="btn btn-secondary"
-              onClick={() => setPly(ply - 1)}
-              disabled={ply === 0}
-              aria-label="Previous move"
-            >
-              ←
-            </button>
-            <button
-              className="btn btn-primary"
-              onClick={() => setPly(ply + 1)}
-              disabled={ply === max}
-              aria-label="Next move"
-            >
-              →
-            </button>
-            <button
-              className="btn btn-secondary"
-              onClick={() => setPly(max)}
-              disabled={ply === max}
-              aria-label="End"
-            >
-              ⏭
-            </button>
-            <span className="text-muted text-sm">
-              <span className="kbd">←</span> <span className="kbd">→</span>
-            </span>
-          </div>
+          <PlyNav ply={ply} max={max} setPly={setPly} />
         </div>
         <div className="space-y-4 overflow-auto max-h-[calc(100vh-5rem)]">
           <div>

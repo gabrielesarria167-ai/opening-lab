@@ -81,13 +81,18 @@ export class StockfishClient {
     })
   }
 
-  /** Score of the last depth reached, from the side to move's view. */
-  evaluate(fen: string, depth: number): Promise<Score> {
+  /** Score and principal variation (UCI) of the last depth reached, from the side to move's view. */
+  evaluate(fen: string, depth: number): Promise<Score & { pv: string[] }> {
     return this.enqueue(async () => {
       const lines = await this.go(fen, 20, `go depth ${depth}`)
       for (let i = lines.length - 1; i >= 0; i--) {
         const m = lines[i].match(/^info .*\bscore (cp|mate) (-?\d+)/)
-        if (m) return m[1] === 'cp' ? { cp: +m[2] } : { mate: +m[2] }
+        const pv =
+          lines[i]
+            .match(/\bpv (.+)$/)?.[1]
+            .trim()
+            .split(' ') ?? []
+        if (m) return m[1] === 'cp' ? { cp: +m[2], pv } : { mate: +m[2], pv }
       }
       throw new Error('no score from stockfish')
     })
