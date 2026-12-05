@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Compass, Crown, House, Shield, Swords, type LucideIcon } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Compass, Crown, Download, House, Shield, Swords, type LucideIcon } from 'lucide-react'
 import Home from './screens/Home'
 import OpeningPage from './screens/OpeningPage'
 import Learn from './screens/Learn'
@@ -41,6 +41,8 @@ export default function App(): React.JSX.Element {
   // Play stays mounted so a game goes on while you visit other sections. A Play route that names an
   // opening (or line, or side) starts a new game; the bare one from the nav resumes the current game.
   const [play, setPlay] = useState<{ route: Extract<Route, { name: 'play' }>; n: number }>()
+  const [update, setUpdate] = useState<{ version: string; download: boolean }>()
+  useEffect(() => window.updates?.onUpdate(setUpdate), [])
   const go: Go = (r) => {
     if (r.name === 'play' && (r.id || r.lineId || r.side || !play))
       setPlay({ route: r, n: (play?.n ?? 0) + 1 })
@@ -61,6 +63,19 @@ export default function App(): React.JSX.Element {
             {n.label}
           </button>
         ))}
+        {update && (
+          <div className="mt-auto space-y-3 p-1">
+            <p className="text-sm text-muted">
+              {update.download
+                ? `Version ${update.version} is out: download it, then drag it onto Applications.`
+                : `Version ${update.version} is ready. Update restarts OpeningLab.`}
+            </p>
+            <button className="btn btn-primary w-full" onClick={() => window.updates?.install()}>
+              <Download size={18} aria-hidden="true" />
+              {update.download ? 'Download' : 'Update'}
+            </button>
+          </div>
+        )}
       </nav>
       <main className="flex-1 min-w-0 overflow-auto p-6">
         {route.name === 'home' && <Home filter={route.filter} go={go} />}

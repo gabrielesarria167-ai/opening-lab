@@ -27,6 +27,8 @@ Get it from the [download page](https://gabrielesarria167-ai.github.io/opening-l
 | Windows | `OpeningLab-win-x64.exe` |
 | Linux | `OpeningLab-linux-x86_64.AppImage` |
 
+Updates: on Windows and Linux the app downloads new versions itself and installs them when you quit (or right away with **Update**). On macOS a **Download** button fetches the new `.dmg`, since unsigned Mac apps can't update themselves.
+
 Builds are unsigned:
 
 - **macOS**: open the app once; when macOS blocks it, go to System Settings → Privacy & Security → Open Anyway. Or run `xattr -cr /Applications/OpeningLab.app`.

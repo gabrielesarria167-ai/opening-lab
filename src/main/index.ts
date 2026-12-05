@@ -1,7 +1,8 @@
-import { app, shell, BrowserWindow, protocol, net, session } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, protocol, net, session } from 'electron'
 import { join } from 'path'
 import { pathToFileURL } from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { autoUpdater } from 'electron-updater'
 import icon from '../../resources/icon.png?asset'
 import { CSP, mimeFor, resolveAppFile } from './protocol'
 
@@ -31,7 +32,12 @@ function createWindow(): void {
     backgroundColor: '#312e2b',
     title: 'OpeningLab',
     ...(process.platform === 'linux' ? { icon } : {}),
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      preload: join(__dirname, '../preload/index.js')
+    }
   })
 
   mainWindow.on('ready-to-show', () => mainWindow.show())
@@ -48,6 +54,30 @@ function createWindow(): void {
 
   mainWindow.loadURL(devUrl ?? 'app://bundle/index.html')
 }
+
+// Updates from GitHub Releases. Windows and Linux download them in the background and install on quit;
+// the button installs right away. macOS can't install them: Squirrel.Mac only accepts an update signed
+// like the running app, and our builds are ad-hoc signed, so there the button downloads the new .dmg.
+// shortcut: macOS updates by hand until the app is signed with an Apple Developer ID.
+const MAC = process.platform === 'darwin'
+const DMG = `https://github.com/gabrielesarria167-ai/opening-lab/releases/latest/download/OpeningLab-mac-${process.arch}.dmg`
+let update: { version: string; download: boolean } | null = null
+
+function checkForUpdates(): void {
+  autoUpdater.autoDownload = !MAC
+  autoUpdater.on(MAC ? 'update-available' : 'update-downloaded', ({ version }) => {
+    update = { version, download: MAC }
+    for (const w of BrowserWindow.getAllWindows()) w.webContents.send('update', update)
+  })
+  autoUpdater.on('error', (e) => console.error('update:', e.message)) // offline is fine
+  const check = (): void => void autoUpdater.checkForUpdates().catch(() => {})
+  check()
+  setInterval(check, 60 * 60 * 1000) // so a release also reaches an app left open
+}
+ipcMain.handle('update-get', () => update)
+ipcMain.handle('update-install', () =>
+  MAC ? shell.openExternal(DMG) : autoUpdater.quitAndInstall(true, true)
+)
 
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.openinglab.app')
@@ -74,6 +104,7 @@ app.whenReady().then(() => {
   app.on('browser-window-created', (_, window) => optimizer.watchWindowShortcuts(window))
 
   createWindow()
+  if (app.isPackaged) checkForUpdates()
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

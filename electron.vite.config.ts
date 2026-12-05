@@ -72,6 +72,7 @@ export function eco(): Plugin {
 
 export default defineConfig({
   main: {},
+  preload: {},
   renderer: {
     resolve: {
       alias: {
