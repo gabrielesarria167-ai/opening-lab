@@ -86,6 +86,13 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false))
   session.defaultSession.setPermissionCheckHandler(() => false)
 
+  // The game APIs (My games) ask clients to name themselves and a contact; lichess may refuse otherwise.
+  const ua = `OpeningLab/${app.getVersion()} (+https://github.com/gabrielesarria167-ai/opening-lab)`
+  session.defaultSession.webRequest.onBeforeSendHeaders(
+    { urls: ['https://api.chess.com/*', 'https://lichess.org/*'] },
+    ({ requestHeaders }, cb) => cb({ requestHeaders: { ...requestHeaders, 'User-Agent': ua } })
+  )
+
   const root = join(__dirname, '../renderer')
   protocol.handle('app', async (request) => {
     const file = resolveAppFile(root, request.url)

@@ -10,6 +10,8 @@ A desktop app that teaches chess openings by explaining why each move is played.
   As you play, the opening is named (from the lichess opening list, transpositions included) with the openings it can still become, until no book moves are left.
 - **Game review**: after a game, Stockfish rates each of your moves (book, best, excellent, good, inaccuracy, mistake, blunder), gives your accuracy, and explains each move: what the reply wins or threatens, and what the best move was.
   Optionally, Gemini adds a coach-style explanation to each of your moves, grounded in the engine's lines: paste your own [Gemini API key](https://aistudio.google.com/apikey) in the review. It stays on your computer; after each game, its moves are sent to Google in one request.
+- **My games**: type a chess.com or lichess username to list the last 100 rated games (bullet and variants are skipped), then open one for the same Stockfish review. Games are read from each site's public API and stay on your computer; Gemini is not used for them.
+  The accuracy is OpeningLab's own (Stockfish 19 lite, depth 12), so it won't match the number chess.com or lichess shows. OpeningLab is not affiliated with Chess.com or lichess.org.
 - **Explore**: a free board where you play both sides; the opening is named as you go.
 
 ## Openings

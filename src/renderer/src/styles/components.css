@@ -227,6 +227,72 @@
     box-shadow: inset 3px 0 0 var(--accent);
   }
 
+  /* ---------- Segmented choice: a radio group (My games site) ---------- */
+  .segmented {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-btn);
+    background: var(--panel-2);
+  }
+  .segmented label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: calc(var(--radius-btn) - 0.25rem);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+  .segmented label:hover {
+    color: var(--text);
+  }
+  .segmented label:has(:checked) {
+    color: var(--text);
+    font-weight: 800;
+    background: var(--panel);
+    box-shadow: var(--shadow-card);
+  }
+  .segmented label:has(:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Text field ---------- */
+  .field {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--panel-2);
+    color: var(--text);
+    font: inherit;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .field:hover {
+    border-color: var(--border-hover);
+  }
+
+  /* ---------- Clickable row in a .card list (My games) ---------- */
+  .list-row {
+    width: 100%;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color var(--dur) var(--ease);
+  }
+  .list-row:hover {
+    background: var(--panel-hover);
+  }
+  .list-row:focus-visible {
+    outline-offset: -2px; /* the card clips its overflow */
+  }
+
   /* ---------- Keyboard hint ---------- */
   .kbd {
     display: inline-flex;

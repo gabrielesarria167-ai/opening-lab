@@ -8,5 +8,6 @@ export type Route =
   | { name: 'learn'; id: string; lineId: string; side: Side; ply?: number }
   | { name: 'drill'; id: string; scope: Scope; side: Side }
   | { name: 'play'; id?: string; lineId?: string; side?: Side }
+  | { name: 'games' }
   | { name: 'explore' }
 export type Go = (r: Route) => void

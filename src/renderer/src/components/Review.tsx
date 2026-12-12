@@ -30,17 +30,20 @@ const fmtEval = (cp: number): string =>
     ? `${cp < 0 ? '-' : ''}M${Math.ceil((100000 - Math.abs(cp)) / 2)}`
     : `${cp >= 0 ? '+' : ''}${(cp / 100).toFixed(1)}`
 
-/** Post-game review: Stockfish analyses every position from `from` on and rates `color`'s moves. */
+/** Post-game review: Stockfish analyses every position from `from` on and rates `color`'s moves.
+ *  `imported` marks a game from chess.com or lichess (My games): no Gemini, the opponent by name. */
 export default function Review({
   moves,
   color,
   from,
-  onBack
+  onBack,
+  imported
 }: {
   moves: string[]
   color: Side
   from: number
   onBack: () => void
+  imported?: { opponent: string; site: string; url: string }
 }): React.JSX.Element {
   const fens = useMemo(() => {
     const c = new Chess()
@@ -142,11 +145,26 @@ export default function Review({
       </div>
       <div className="space-y-4 overflow-auto max-h-[calc(100vh-5rem)]">
         <h1 className="font-display text-3xl">Game review</h1>
+        {imported && (
+          <p className="text-muted">
+            Against {imported.opponent} ·{' '}
+            <a
+              className="text-accent underline"
+              href={imported.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open on {imported.site}
+            </a>
+          </p>
+        )}
         <div className="card p-4 space-y-2">
           {failed ? (
             <p className="feedback-mistake p-3">Engine error: the analysis stopped.</p>
           ) : done ? (
-            <p className="font-bold">Accuracy {accuracyOf(rs).toFixed(0)}%</p>
+            <p className="font-bold">
+              {imported ? 'OpeningLab accuracy' : 'Accuracy'} {accuracyOf(rs).toFixed(0)}%
+            </p>
           ) : (
             <p className="text-muted" role="status">
               Analyzing… {analysed} / {fens.length - from} positions
@@ -162,7 +180,7 @@ export default function Review({
                 </li>
               ))}
           </ul>
-          <GeminiExplain facts={facts} onExplained={setExplanations} />
+          {!imported && <GeminiExplain facts={facts} onExplained={setExplanations} />}
         </div>
         <div aria-live="polite">
           {i < from ? (
@@ -180,7 +198,10 @@ export default function Review({
           ) : isSideMove(i, color) ? (
             <p className="text-muted">Analyzing this move…</p>
           ) : (
-            <Comment kind="opponent" title={`${numbered(fens[i], [moves[i]])} (engine)`} />
+            <Comment
+              kind="opponent"
+              title={`${numbered(fens[i], [moves[i]])} (${imported?.opponent ?? 'engine'})`}
+            />
           )}
           {r && explanations[i] && (
             <Comment
@@ -196,7 +217,7 @@ export default function Review({
         <MoveList moves={moves} current={ply} onSelect={setPly} marks={marks} />
         <button className="btn btn-secondary" onClick={onBack}>
           <ArrowLeft size={18} aria-hidden="true" />
-          Back to game
+          {imported ? 'Back to my games' : 'Back to game'}
         </button>
       </div>
     </div>
