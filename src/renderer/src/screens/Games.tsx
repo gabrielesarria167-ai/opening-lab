@@ -1,0 +1,266 @@
+import { Import } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import Review from '../components/Review'
+import { recognize } from '../lib/book'
+import { loadGames, LoadError, SITE_NAME, type ImportedGame, type Site } from '../lib/games'
+
+const SITES: Site[] = ['chess.com', 'lichess']
+const RESULT = {
+  win: { label: 'Won', color: 'text-good' },
+  loss: { label: 'Lost', color: 'text-mistake' },
+  draw: { label: 'Draw', color: 'text-muted' }
+} as const
+const day = (ms: number): string =>
+  new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+// The last site and the username used on each, kept on this computer.
+type Saved = { site: Site; names: Partial<Record<Site, string>> }
+const STORE = 'openinglab.myGames'
+function recall(): Saved {
+  try {
+    const v = JSON.parse(localStorage.getItem(STORE) ?? '')
+    const names: Saved['names'] = {}
+    for (const s of SITES) if (typeof v?.names?.[s] === 'string') names[s] = v.names[s]
+    return { site: SITES.includes(v?.site) ? v.site : 'chess.com', names }
+  } catch {
+    return { site: 'chess.com', names: {} } // first visit, or storage unavailable
+  }
+}
+function remember(v: Saved): void {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(v))
+  } catch {
+    /* storage unavailable: remembered for this session only */
+  }
+}
+
+/** My games: a player's recent rated games from chess.com or lichess; one opens in the review. */
+export default function Games(): React.JSX.Element {
+  const [saved] = useState(recall)
+  const [site, setSite] = useState<Site>(saved.site)
+  const [names, setNames] = useState(saved.names)
+  const name = names[site] ?? ''
+  const [games, setGames] = useState<ImportedGame[] | null>(null)
+  const [owner, setOwner] = useState('') // whose games are listed
+  const [progress, setProgress] = useState('')
+  const [loading, setLoading] = useState(() => !!saved.names[saved.site]) // see the effect below
+  const [error, setError] = useState<LoadError | null>(null)
+  const [cooldown, setCooldown] = useState(false) // after a 429, both APIs ask for a minute's wait
+  const [open, setOpen] = useState<ImportedGame | null>(null)
+  const ctrl = useRef<AbortController | null>(null)
+  const timer = useRef<number | undefined>(undefined)
+  const opened = useRef<{ row: HTMLElement; top: number } | null>(null)
+
+  // state is set only after the first await, so the visit effect can call it
+  const fetchGames = async (on: Site, who: string): Promise<void> => {
+    ctrl.current?.abort()
+    const c = (ctrl.current = new AbortController())
+    remember({ site: on, names: { ...names, [on]: who } })
+    try {
+      const list = await loadGames(
+        on,
+        who,
+        (n, month) =>
+          c.signal.aborted ||
+          setProgress(
+            !month
+              ? `Loading games from ${SITE_NAME[on]}…`
+              : n
+                ? `Loaded ${n} of 100 games, checking ${month}…`
+                : `Checking ${month}…`
+          ),
+        c.signal
+      )
+      if (c.signal.aborted) return
+      setGames(list)
+      setOwner(who)
+    } catch (e) {
+      if (c.signal.aborted) return
+      const err = e instanceof LoadError ? e : new LoadError('failed', 'Loading failed. Try again.')
+      setError(err)
+      if (err.kind === 'rate-limited') {
+        setCooldown(true)
+        clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => setCooldown(false), 60_000)
+      }
+    } finally {
+      if (!c.signal.aborted) setLoading(false)
+    }
+  }
+  const load = (on: Site, who: string): void => {
+    setGames(null)
+    setError(null)
+    setLoading(true)
+    setProgress('')
+    void fetchGames(on, who)
+  }
+
+  // a remembered player's games load on each visit; nothing is kept between visits
+  useEffect(() => {
+    if (saved.names[saved.site]) void fetchGames(saved.site, saved.names[saved.site]!)
+    return () => {
+      ctrl.current?.abort()
+      clearTimeout(timer.current)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
+  }, [])
+
+  const pick = (s: Site): void => {
+    ctrl.current?.abort()
+    setSite(s)
+    setGames(null)
+    setError(null)
+    setLoading(false)
+    setProgress('')
+    remember({ site: s, names })
+  }
+
+  // back from a review: the same scroll position, focus on the game that was opened
+  useEffect(() => {
+    const o = opened.current
+    if (open || !o) return
+    const main = o.row.closest('main')
+    if (main) main.scrollTop = o.top
+    o.row.focus({ preventScroll: true })
+  }, [open])
+  const show = (g: ImportedGame, row: HTMLElement): void => {
+    const main = row.closest('main')
+    opened.current = { row, top: main?.scrollTop ?? 0 }
+    if (main) main.scrollTop = 0
+    setOpen(g)
+  }
+
+  const openings = useMemo(() => games?.map((g) => recognize(g.moves).opening?.name), [games])
+  const status = loading
+    ? progress
+    : !games || error
+      ? ''
+      : games.length
+        ? `${games.length} rated ${games.length === 1 ? 'game' : 'games'} of ${owner}, newest first.`
+        : `${owner} has no rated games to review.${site === 'chess.com' ? ' chess.com can take up to a day to list new games.' : ''}`
+
+  return (
+    <>
+      {open && (
+        <Review
+          key={open.id}
+          moves={open.moves}
+          color={open.color}
+          from={0}
+          onBack={() => setOpen(null)}
+          imported={{ opponent: open.opponent, site: SITE_NAME[open.site], url: open.url }}
+        />
+      )}
+      <div className="max-w-4xl mx-auto space-y-4" hidden={!!open}>
+        <div>
+          <h1 className="font-display text-3xl mb-1">My games</h1>
+          <p className="text-muted">Load your recent games and see where each one went wrong.</p>
+        </div>
+        <form
+          className="card p-4 flex flex-wrap items-end gap-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            load(site, name.trim())
+          }}
+        >
+          <fieldset>
+            <legend className="text-sm text-muted mb-1.5">Site</legend>
+            <div className="segmented">
+              {SITES.map((s) => (
+                <label key={s}>
+                  <input
+                    type="radio"
+                    name="site"
+                    className="sr-only"
+                    checked={site === s}
+                    onChange={() => pick(s)}
+                  />
+                  {SITE_NAME[s]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="flex-1 min-w-48">
+            <label htmlFor="games-username" className="block text-sm text-muted mb-1.5">
+              Username
+            </label>
+            <input
+              id="games-username"
+              className="field w-full"
+              value={name}
+              onChange={(e) => setNames({ ...names, [site]: e.target.value })}
+              autoComplete="off"
+              spellCheck={false}
+              autoFocus={!name}
+            />
+          </div>
+          <button className="btn btn-primary" disabled={!name.trim() || loading || cooldown}>
+            <Import size={20} aria-hidden="true" />
+            {loading
+              ? 'Loading…'
+              : error && error.kind !== 'not-found'
+                ? 'Try again'
+                : 'Load games'}
+          </button>
+        </form>
+
+        <div>
+          <p role="status" className="text-sm text-muted">
+            {status}
+          </p>
+          {error && (
+            <p role="alert" className="feedback-dubious p-3">
+              {error.message}
+            </p>
+          )}
+        </div>
+
+        {games && games.length > 0 && (
+          <ul
+            className="card divide-y divide-border overflow-hidden"
+            aria-label={`Games of ${owner}`}
+          >
+            {games.map((g, k) => {
+              const r = RESULT[g.result]
+              const side = g.color === 'white' ? 'White' : 'Black'
+              const opening = openings?.[k]
+              const rating = g.opponentRating ? ` (${g.opponentRating})` : ''
+              return (
+                <li key={g.id}>
+                  <button
+                    className="list-row grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.4fr)_7rem_6.5rem] items-center gap-4 px-4 py-3"
+                    onClick={(e) => show(g, e.currentTarget)}
+                    aria-label={`${r.label} against ${g.opponent}${rating} as ${side}, ${opening ?? 'unknown opening'}, ${g.speed}, ${day(g.playedAt)}`}
+                  >
+                    <span className={`font-display font-extrabold ${r.color}`}>{r.label}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-bold" title={g.opponent}>
+                        {g.opponent}
+                      </span>
+                      <span className="block text-sm text-muted tabular-nums">
+                        {g.opponentRating ? `${g.opponentRating} · ` : ''}as {side}
+                      </span>
+                    </span>
+                    <span className="truncate text-sm" title={opening}>
+                      {opening ?? <span className="text-muted">Unknown opening</span>}
+                    </span>
+                    <span className="text-sm text-muted capitalize">{g.speed}</span>
+                    <span className="text-sm text-muted text-right tabular-nums">
+                      {day(g.playedAt)}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+
+        <p className="text-xs text-muted max-w-prose">
+          Rated games only: bullet and variants are skipped. Games are read from each site&apos;s
+          public API and stay on this computer. OpeningLab is not affiliated with Chess.com or
+          lichess.org.
+        </p>
+      </div>
+    </>
+  )
+}

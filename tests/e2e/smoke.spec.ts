@@ -213,6 +213,44 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(page.locator('.comment-title', { hasText: 'Black played 1...d5' })).toBeVisible()
   })
 
+  test('my games: a chess.com game loads and opens in the review', async () => {
+    // fake chess.com answers (shaped like the real API), so the test never goes online
+    const base = 'https://api.chess.com/pub/player/alice_k/games/'
+    const game = {
+      url: 'https://www.chess.com/game/live/1',
+      uuid: 'g1',
+      pgn: '[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 1-0',
+      rules: 'chess',
+      rated: true,
+      time_class: 'blitz',
+      end_time: 1_790_000_000,
+      white: { username: 'Alice_K', rating: 1500, result: 'win' },
+      black: { username: 'bob', rating: 1480, result: 'resigned' }
+    }
+    await app.context().route(`${base}**`, (route) =>
+      route.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        json: route.request().url().endsWith('archives')
+          ? { archives: [`${base}2026/12`] }
+          : { games: [game] }
+      })
+    )
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'My games' })
+      .click()
+    await page.getByLabel('Username').fill('Alice_K')
+    await page.getByRole('button', { name: 'Load games' }).click()
+    await expect(status('1 rated game of Alice_K')).toBeVisible()
+    const row = page.getByRole('button', { name: /^Won against bob \(1480\) as White/ })
+    await row.click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Game review' })).toBeVisible()
+    await expect(page.getByText(/^OpeningLab accuracy \d+%$/)).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByLabel(/Gemini API key/)).toHaveCount(0) // imported games skip Gemini
+    await page.getByRole('button', { name: 'Back to my games' }).click()
+    await expect(row).toBeFocused()
+  })
+
   test('no console errors', async () => {
     expect(errors).toEqual([])
   })

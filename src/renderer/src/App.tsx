@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react'
-import { Compass, Crown, Download, House, Shield, Swords, type LucideIcon } from 'lucide-react'
+import {
+  Compass,
+  Crown,
+  Download,
+  History,
+  House,
+  Shield,
+  Swords,
+  type LucideIcon
+} from 'lucide-react'
 import Home from './screens/Home'
 import OpeningPage from './screens/OpeningPage'
 import Learn from './screens/Learn'
 import Drill from './screens/Drill'
 import Play from './screens/Play'
 import Explore from './screens/Explore'
+import Games from './screens/Games'
 import type { Go, Route } from './lib/route'
 
 const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) => boolean }[] = [
@@ -28,6 +38,7 @@ const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) =
     active: (r) => r.name === 'home' && r.filter === 'black'
   },
   { label: 'Play', icon: Swords, route: { name: 'play' }, active: (r) => r.name === 'play' },
+  { label: 'My games', icon: History, route: { name: 'games' }, active: (r) => r.name === 'games' },
   {
     label: 'Explore',
     icon: Compass,
@@ -87,6 +98,7 @@ export default function App(): React.JSX.Element {
         )}
         {route.name === 'drill' && <Drill key={JSON.stringify(route)} route={route} go={go} />}
         {play && <Play key={play.n} route={play.route} go={go} active={route.name === 'play'} />}
+        {route.name === 'games' && <Games />}
         {route.name === 'explore' && <Explore go={go} />}
       </main>
     </div>

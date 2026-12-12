@@ -1,0 +1,58 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+(An Electron desktop app for macOS, Windows and Linux. The interface is a web UI; it follows no native OS design language.)
+
+## Users
+
+Adult chess improvers, roughly 800 to 1800 rated, who study openings and want to see where their real games go wrong. Confirmed 2026-12-13.
+
+## Product Purpose
+
+OpeningLab teaches chess openings by explaining why each move is played. Users learn a line, drill it from memory, play it against an engine, and review the game afterwards. Success is a user who can play their openings from understanding, not rote memory, and who sees where their own games leave the book or go wrong.
+
+## Positioning
+
+Every move comes with a reason. The opening data is checked against the lichess opening list and verified with Stockfish (docs/VERIFICATION.md). The app runs locally with no account: the engine is on the user's computer.
+
+## Operating Context
+
+- Sections: Learn, Drill, Play, Game review, Explore, and My games: import of the user's public chess.com or lichess games for review.
+- Designed for a 1280×860 window (minimum 1000×700).
+- Works offline, except the optional Gemini explanations and game import.
+- Distributed as unsigned builds from GitHub Releases, with in-app updates.
+
+## Capabilities and Constraints
+
+- Engines: our own alpha-beta engine (levels 1-4) and Stockfish 19 lite (WASM, in a worker) for levels 5-7 and all analysis.
+- Game review: Stockfish rates each of the player's moves (book, best, excellent, good, inaccuracy, mistake, blunder) and gives an accuracy.
+- Gemini: optional, with the user's own API key, for reviews of games played in the app. Imported games are reviewed with Stockfish only (decided 2026-12-13).
+- Imported games: rated standard chess from the initial position only, no bullet (decided 2026-12-13); up to the last 100 games per username; only OpeningLab's own accuracy is shown, never the site's (decided 2026-12-13).
+- No accounts, no servers, no telemetry.
+
+## Brand Commitments
+
+- Name: OpeningLab. License: GPL-3.0-only.
+- It borrows generic chess-site conventions (dark warm greys, green call to action, green and cream board) but never chess.com's name, logo, fonts, icons, pieces, sounds, feature names ("Game Review") or move-classification glyphs. See docs/DESIGN.md, "What not to copy".
+- State plainly that OpeningLab is not affiliated with Chess.com or lichess.org wherever their data is used.
+
+## Evidence on Hand
+
+- Opening data: `src/renderer/src/data/openings/*.json`; verification method: `docs/VERIFICATION.md`.
+- No user counts, testimonials, ratings or press exist. Do not invent them.
+
+## Product Principles
+
+1. Explain the why, never only the move.
+2. Engine facts first, language second: any AI text explains Stockfish's lines and never invents its own.
+3. Local and private by default: data stays on the user's computer unless they choose a feature that sends it, and the app says so.
+4. Borrow conventions, never identity.
+
+## Accessibility & Inclusion
+
+WCAG AA contrast on every surface (checked in docs/DESIGN.md), a visible focus ring, meaning never carried by colour alone, and no motion under `prefers-reduced-motion`.
