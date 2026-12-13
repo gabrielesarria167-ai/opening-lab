@@ -1,10 +1,11 @@
-import { Import } from 'lucide-react'
+import { Copy, Import } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Review from '../components/Review'
 import { recognize } from '../lib/book'
 import { loadGames, LoadError, SITE_NAME, type ImportedGame, type Site } from '../lib/games'
 
 const SITES: Site[] = ['chess.com', 'lichess']
+const COPY = [1, 10, 50] // how many of the latest games the PGN buttons copy
 const RESULT = {
   win: { label: 'Won', color: 'text-good' },
   loss: { label: 'Lost', color: 'text-mistake' },
@@ -47,6 +48,7 @@ export default function Games(): React.JSX.Element {
   const [error, setError] = useState<LoadError | null>(null)
   const [cooldown, setCooldown] = useState(false) // after a 429, both APIs ask for a minute's wait
   const [open, setOpen] = useState<ImportedGame | null>(null)
+  const [copied, setCopied] = useState('') // outcome of the last PGN copy
   const ctrl = useRef<AbortController | null>(null)
   const timer = useRef<number | undefined>(undefined)
   const opened = useRef<{ row: HTMLElement; top: number } | null>(null)
@@ -89,6 +91,7 @@ export default function Games(): React.JSX.Element {
   }
   const load = (on: Site, who: string): void => {
     setGames(null)
+    setCopied('')
     setError(null)
     setLoading(true)
     setProgress('')
@@ -109,6 +112,7 @@ export default function Games(): React.JSX.Element {
     ctrl.current?.abort()
     setSite(s)
     setGames(null)
+    setCopied('')
     setError(null)
     setLoading(false)
     setProgress('')
@@ -128,6 +132,21 @@ export default function Games(): React.JSX.Element {
     opened.current = { row, top: main?.scrollTop ?? 0 }
     if (main) main.scrollTop = 0
     setOpen(g)
+  }
+
+  // the latest n games, newest first, separated by a blank line as in any PGN file
+  const copy = async (list: ImportedGame[], n: number): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(
+        list
+          .slice(0, n)
+          .map((g) => `${g.pgn.trim()}\n`)
+          .join('\n')
+      )
+      setCopied(`Copied ${n === 1 ? 'the latest game' : `the latest ${n} games`} as PGN.`)
+    } catch {
+      setCopied("Couldn't copy to the clipboard.")
+    }
   }
 
   const openings = useMemo(() => games?.map((g) => recognize(g.moves).opening?.name), [games])
@@ -207,7 +226,30 @@ export default function Games(): React.JSX.Element {
         <div>
           <p role="status" className="text-sm text-muted">
             {status}
+            {status && copied && ` ${copied}`}
           </p>
+          {games && games.length > 0 && (
+            <div role="group" aria-labelledby="copy-pgn" className="mt-2 flex items-center gap-2">
+              <span id="copy-pgn" className="flex items-center gap-1.5 text-sm text-muted mr-1">
+                <Copy size={16} aria-hidden="true" />
+                Copy PGN
+              </span>
+              {/* a short list gets one button for all of it, not 10 and 50 that copy the same */}
+              {COPY.filter((_, i) => i === 0 || games.length > COPY[i - 1]).map((n) => {
+                const k = Math.min(n, games.length)
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => void copy(games, k)}
+                  >
+                    {k === 1 ? 'Latest game' : `Latest ${k}`}
+                  </button>
+                )
+              })}
+            </div>
+          )}
           {error && (
             <p role="alert" className="feedback-dubious p-3">
               {error.message}

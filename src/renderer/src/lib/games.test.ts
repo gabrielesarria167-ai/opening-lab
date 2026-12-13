@@ -35,6 +35,7 @@ const li = (over: Partial<LiGame>): LiGame => ({
   lastMoveAt: 1_790_000_300_000,
   winner: 'black',
   moves: 'd4 d5 Bf4 c5',
+  pgn: '[White "carol"]\n[Black "Alice_K"]\n[Result "0-1"]\n\n1. d4 d5 2. Bf4 c5 0-1\n',
   players: {
     white: { user: { name: 'carol' }, rating: 1700 },
     black: { user: { name: 'Alice_K' }, rating: 1650 }
@@ -69,7 +70,8 @@ describe('fromChessCom', () => {
       opponentRating: 1480,
       result: 'win',
       speed: 'blitz',
-      moves: ['e4', 'e5', 'Nf3', 'Nc6']
+      moves: ['e4', 'e5', 'Nf3', 'Nc6'],
+      pgn: cc({}).pgn
     })
     const asBlack = cc({
       white: { username: 'bob', result: 'agreed' },
@@ -104,7 +106,8 @@ describe('fromLichess', () => {
       opponentRating: 1700,
       result: 'win',
       speed: 'blitz',
-      moves: ['d4', 'd5', 'Bf4', 'c5']
+      moves: ['d4', 'd5', 'Bf4', 'c5'],
+      pgn: li({}).pgn
     })
     expect(fromLichess(li({ winner: undefined, status: 'draw' }), 'alice_k')?.result).toBe('draw')
     expect(fromLichess(li({ winner: 'white' }), 'alice_k')?.result).toBe('loss')
@@ -141,7 +144,7 @@ describe('loadGames', () => {
   })
   it('lichess: one ndjson request for rated non-bullet games', async () => {
     const url =
-      'https://lichess.org/api/games/user/alice_k?max=100&rated=true&perfType=blitz,rapid,classical,correspondence'
+      'https://lichess.org/api/games/user/alice_k?max=100&rated=true&perfType=blitz,rapid,classical,correspondence&pgnInJson=true'
     const lines = [
       li({ id: 'old', lastMoveAt: 1 }),
       li({ id: 'new', lastMoveAt: 2 }),

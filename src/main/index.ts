@@ -82,9 +82,11 @@ ipcMain.handle('update-install', () =>
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.openinglab.app')
 
-  // The app needs no camera, mic, location, notifications, etc.: deny everything.
-  session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false))
-  session.defaultSession.setPermissionCheckHandler(() => false)
+  // The app needs no camera, mic, location, notifications, etc.: deny everything but writing
+  // to the clipboard (Copy PGN in My games). Reading the clipboard stays denied.
+  const allowed = (perm: string): boolean => perm === 'clipboard-sanitized-write'
+  session.defaultSession.setPermissionRequestHandler((_wc, perm, cb) => cb(allowed(perm)))
+  session.defaultSession.setPermissionCheckHandler((_wc, perm) => allowed(perm))
 
   // The game APIs (My games) ask clients to name themselves and a contact; lichess may refuse otherwise.
   const ua = `OpeningLab/${app.getVersion()} (+https://github.com/gabrielesarria167-ai/opening-lab)`

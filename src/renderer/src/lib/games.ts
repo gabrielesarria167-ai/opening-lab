@@ -21,6 +21,7 @@ export type ImportedGame = {
   speed: string
   /** SAN from the initial position */
   moves: string[]
+  pgn: string // the site's own PGN, headers included
 }
 
 export class LoadError extends Error {
@@ -86,7 +87,8 @@ export function fromChessCom(g: CcGame, me: string): ImportedGame | null {
     opponentRating: theirs.rating,
     result: mine.result === 'win' ? 'win' : DRAWS.has(mine.result) ? 'draw' : 'loss',
     speed: g.time_class,
-    moves
+    moves,
+    pgn: g.pgn
   }
 }
 
@@ -101,6 +103,7 @@ export type LiGame = {
   lastMoveAt?: number
   winner?: Side
   moves?: string
+  pgn?: string
   initialFen?: string
   players: { white: LiPlayer; black: LiPlayer }
 }
@@ -135,7 +138,8 @@ export function fromLichess(g: LiGame, me: string): ImportedGame | null {
     opponentRating: theirs.rating,
     result: !g.winner ? 'draw' : g.winner === color ? 'win' : 'loss',
     speed: g.speed,
-    moves
+    moves,
+    pgn: g.pgn ?? ''
   }
 }
 
@@ -204,7 +208,7 @@ export async function loadGames(
   if (site === 'lichess') {
     onProgress?.(0)
     const res = await get(
-      `https://lichess.org/api/games/user/${encodeURIComponent(me)}?max=${max}&rated=true&perfType=blitz,rapid,classical,correspondence`,
+      `https://lichess.org/api/games/user/${encodeURIComponent(me)}?max=${max}&rated=true&perfType=blitz,rapid,classical,correspondence&pgnInJson=true`,
       site,
       name,
       signal,
