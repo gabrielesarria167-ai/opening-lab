@@ -242,6 +242,16 @@ test.describe.serial('OpeningLab smoke', () => {
     await page.getByLabel('Username').fill('Alice_K')
     await page.getByRole('button', { name: 'Load games' }).click()
     await expect(status('1 rated game of Alice_K')).toBeVisible()
+    // copy as PGN goes through the real clipboard; put back what was there before
+    const clip = (): Promise<string> => app.evaluate(({ clipboard }) => clipboard.readText())
+    const before = await clip()
+    await page
+      .getByRole('group', { name: 'Copy PGN' })
+      .getByRole('button', { name: 'Latest game' })
+      .click()
+    await expect(status('Copied the latest game as PGN.')).toBeVisible()
+    expect(await clip()).toBe(`${game.pgn}\n`)
+    await app.evaluate(({ clipboard }, text) => clipboard.writeText(text), before)
     const row = page.getByRole('button', { name: /^Won against bob \(1480\) as White/ })
     await row.click()
     await expect(page.getByRole('heading', { level: 1, name: 'Game review' })).toBeVisible()
