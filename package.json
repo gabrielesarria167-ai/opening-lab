@@ -1,6 +1,6 @@
 {
   "name": "opening-lab",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Learn chess openings by understanding why every move is played",
   "main": "./out/main/index.js",
   "author": "OpeningLab contributors",
