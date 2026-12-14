@@ -2,8 +2,15 @@ import { Copy, Import } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Openings, Results } from '../components/Dashboard'
 import Review from '../components/Review'
-import { familyOf, recognize } from '../lib/book'
-import { loadGames, LoadError, SITE_NAME, type ImportedGame, type Site } from '../lib/games'
+import { familyOf, openingOf } from '../lib/book'
+import {
+  loadGames,
+  LoadError,
+  MAX_GAMES,
+  SITE_NAME,
+  type ImportedGame,
+  type Site
+} from '../lib/games'
 
 const SITES: Site[] = ['chess.com', 'lichess']
 const COPY = [1, 10, 50] // how many of the latest games the PGN buttons copy
@@ -36,7 +43,7 @@ function remember(v: Saved): void {
   }
 }
 
-// The last account's games, kept on this computer (decided 2026-12-13); 100 games is about 0.3 MB.
+// The last account's games, kept on this computer (decided 2026-12-13); 350 games is about 1.1 MB.
 type Kept = { v: 1; site: Site; name: string; games: ImportedGame[] }
 const KEPT = 'openinglab.dashboard'
 function kept(site: Site, name = ''): ImportedGame[] | null {
@@ -95,7 +102,7 @@ export default function Games(): React.JSX.Element {
             !month
               ? `Loading games from ${SITE_NAME[on]}…`
               : n
-                ? `Loaded ${n} of 100 games, checking ${month}…`
+                ? `Loaded ${n} of ${MAX_GAMES} games, checking ${month}…`
                 : `Checking ${month}…`
           ),
         c.signal
@@ -177,7 +184,7 @@ export default function Games(): React.JSX.Element {
     }
   }
 
-  const openings = useMemo(() => games?.map((g) => recognize(g.moves).opening?.name), [games])
+  const openings = useMemo(() => games?.map((g) => openingOf(g.moves)), [games])
   const families = useMemo(() => openings?.map((n) => n && familyOf(n)) ?? [], [openings])
   const has = !!games && games.length > 0 // the tabs and dashboard need games
   const status = loading
@@ -237,7 +244,7 @@ export default function Games(): React.JSX.Element {
           <Openings games={games} families={families} />
         ) : (
           <>
-            {has && <Results games={games} capped={games.length >= 100} />}
+            {has && <Results games={games} capped={games.length >= MAX_GAMES} />}
             {has && <h2 className="font-display text-xl pt-4">Game reviews</h2>}
             <form
               className="card p-4 flex flex-wrap items-end gap-4"
