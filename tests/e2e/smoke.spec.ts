@@ -230,7 +230,9 @@ test.describe.serial('OpeningLab smoke', () => {
       black: { username: 'bob', rating: 1480, result: 'resigned' }
     }
     let delay = 0 // ms before the fake answers
+    let loads = 0 // archive lists asked for: one per load
     await app.context().route(`${base}**`, async (route) => {
+      if (route.request().url().endsWith('archives')) loads++
       await new Promise((r) => setTimeout(r, delay))
       await route.fulfill({
         headers: { 'access-control-allow-origin': '*' },
@@ -308,15 +310,26 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(page.getByLabel(/Gemini API key/)).toHaveCount(0) // imported games skip Gemini
     await page.getByRole('button', { name: 'Back to my games' }).click()
     await expect(row).toBeFocused()
-    // kept on this computer: after a restart the games show at once, before the refresh answers
+    // kept on this computer: the app loads them again when it opens, and until that answers the
+    // kept ones show at once
     delay = 3000
+    const nav = (name: string): Promise<void> =>
+      page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name }).click()
     await page.reload()
-    await page
-      .getByRole('navigation', { name: 'Main' })
-      .getByRole('button', { name: 'My games' })
-      .click()
+    await expect.poll(() => loads).toBe(2) // before visiting My games
+    await nav('My games')
     await expect(row).toBeVisible({ timeout: 1000 })
+    await expect(page.getByRole('button', { name: 'Refreshing…' })).toBeDisabled()
     await expect(status('1 rated game of Alice_K')).toBeVisible({ timeout: 10_000 })
+    // another visit loads nothing; Refresh loads them again
+    delay = 0
+    await nav('Home')
+    await nav('My games')
+    await expect(row).toBeVisible()
+    expect(loads).toBe(2)
+    await page.getByRole('button', { name: 'Refresh' }).click()
+    await expect.poll(() => loads).toBe(3)
+    await expect(status('1 rated game of Alice_K')).toBeVisible()
   })
 
   test('puzzles: a lichess puzzle is solved move by move', async () => {

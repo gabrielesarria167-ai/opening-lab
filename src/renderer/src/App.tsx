@@ -16,6 +16,7 @@ import Drill from './screens/Drill'
 import Play from './screens/Play'
 import Explore from './screens/Explore'
 import Games from './screens/Games'
+import { loadOnStart } from './lib/myGames'
 import type { Go, Route } from './lib/route'
 
 const NAV: { label: string; icon: LucideIcon; route: Route; active: (r: Route) => boolean }[] = [
@@ -54,6 +55,7 @@ export default function App(): React.JSX.Element {
   const [play, setPlay] = useState<{ route: Extract<Route, { name: 'play' }>; n: number }>()
   const [update, setUpdate] = useState<{ version: string; download: boolean }>()
   useEffect(() => window.updates?.onUpdate(setUpdate), [])
+  useEffect(loadOnStart, []) // My games: the remembered account's games, once per start
   const go: Go = (r) => {
     if (r.name === 'play' && (r.id || r.lineId || r.side || !play))
       setPlay({ route: r, n: (play?.n ?? 0) + 1 })

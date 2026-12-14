@@ -1,4 +1,4 @@
-import { Copy, Import } from 'lucide-react'
+import { Copy, Import, RefreshCw } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MistakesCard, Openings, PuzzlesCard, Results } from '../components/Dashboard'
 import PuzzleTrainer from '../components/PuzzleTrainer'
@@ -7,16 +7,9 @@ import Trainer from '../components/Trainer'
 import type { Go } from '../lib/route'
 import { familyOf, trace } from '../lib/book'
 import { analyseInBackground, useMistakes, type Mistake } from '../lib/mistakes'
-import {
-  loadGames,
-  LoadError,
-  MAX_GAMES,
-  SITE_NAME,
-  type ImportedGame,
-  type Site
-} from '../lib/games'
+import { MAX_GAMES, SITE_NAME, type ImportedGame, type Site } from '../lib/games'
+import { fetchMyGames, pickSite, recall, SITES, useMyGames } from '../lib/myGames'
 
-const SITES: Site[] = ['chess.com', 'lichess']
 const COPY = [1, 10, 50] // how many of the latest games the PGN buttons copy
 const RESULT = {
   win: { label: 'Won', color: 'text-good' },
@@ -26,128 +19,21 @@ const RESULT = {
 const day = (ms: number): string =>
   new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
-// The last site and the username used on each, kept on this computer.
-type Saved = { site: Site; names: Partial<Record<Site, string>> }
-const STORE = 'openinglab.myGames'
-function recall(): Saved {
-  try {
-    const v = JSON.parse(localStorage.getItem(STORE) ?? '')
-    const names: Saved['names'] = {}
-    for (const s of SITES) if (typeof v?.names?.[s] === 'string') names[s] = v.names[s]
-    return { site: SITES.includes(v?.site) ? v.site : 'chess.com', names }
-  } catch {
-    return { site: 'chess.com', names: {} } // first visit, or storage unavailable
-  }
-}
-function remember(v: Saved): void {
-  try {
-    localStorage.setItem(STORE, JSON.stringify(v))
-  } catch {
-    /* storage unavailable: remembered for this session only */
-  }
-}
-
-// The last account's games, kept on this computer (decided 2026-12-13); 350 games is about 1.1 MB.
-type Kept = { v: 1; site: Site; name: string; games: ImportedGame[] }
-const KEPT = 'openinglab.dashboard'
-function kept(site: Site, name = ''): ImportedGame[] | null {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEPT) ?? '') as Kept
-    const ok =
-      v?.v === 1 &&
-      v.site === site &&
-      v.name.toLowerCase() === name.toLowerCase() &&
-      Array.isArray(v.games) &&
-      v.games.every((g) => Array.isArray(g?.moves) && typeof g.playedAt === 'number')
-    return ok ? v.games : null
-  } catch {
-    return null // none kept yet, or storage unavailable
-  }
-}
-function keep(site: Site, name: string, games: ImportedGame[]): void {
-  try {
-    localStorage.setItem(KEPT, JSON.stringify({ v: 1, site, name, games } satisfies Kept))
-  } catch {
-    /* storage full or unavailable: kept for this session only */
-  }
-}
-
 /** My games: a player's recent rated games from chess.com or lichess; one opens in the review. */
 export default function Games({ go }: { go: Go }): React.JSX.Element {
-  const [saved] = useState(recall)
-  const [site, setSite] = useState<Site>(saved.site)
-  const [names, setNames] = useState(saved.names)
+  const { site, owner, games, loading, progress, error, cooldown } = useMyGames()
+  const [names, setNames] = useState(() => recall().names)
   const name = names[site] ?? ''
-  const [games, setGames] = useState(() => kept(saved.site, saved.names[saved.site]))
-  const [owner, setOwner] = useState(() => (games ? saved.names[saved.site]! : '')) // whose games are listed
   const [view, setView] = useState<'overview' | 'openings'>('overview')
-  const [progress, setProgress] = useState('')
-  const [loading, setLoading] = useState(() => !!saved.names[saved.site]) // see the effect below
-  const [error, setError] = useState<LoadError | null>(null)
-  const [cooldown, setCooldown] = useState(false) // after a 429, both APIs ask for a minute's wait
   const [open, setOpen] = useState<ImportedGame | null>(null)
   // a round of mistakes, fixed when it starts, or puzzles
   const [training, setTraining] = useState<Mistake[] | 'puzzles' | null>(null)
   const [copied, setCopied] = useState('') // outcome of the last PGN copy
-  const ctrl = useRef<AbortController | null>(null)
-  const timer = useRef<number | undefined>(undefined)
   const opened = useRef<{ row: HTMLElement; top: number } | null>(null)
-
-  // state is set only after the first await, so the visit effect can call it
-  const fetchGames = async (on: Site, who: string): Promise<void> => {
-    ctrl.current?.abort()
-    const c = (ctrl.current = new AbortController())
-    remember({ site: on, names: { ...names, [on]: who } })
-    try {
-      const list = await loadGames(
-        on,
-        who,
-        (n, month) =>
-          c.signal.aborted ||
-          setProgress(
-            !month
-              ? `Loading games from ${SITE_NAME[on]}…`
-              : n
-                ? `Loaded ${n} of ${MAX_GAMES} games, checking ${month}…`
-                : `Checking ${month}…`
-          ),
-        c.signal
-      )
-      if (c.signal.aborted) return
-      setGames(list)
-      setOwner(who)
-      keep(on, who, list)
-    } catch (e) {
-      if (c.signal.aborted) return
-      const err = e instanceof LoadError ? e : new LoadError('failed', 'Loading failed. Try again.')
-      setError(err)
-      if (err.kind === 'rate-limited') {
-        setCooldown(true)
-        clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => setCooldown(false), 60_000)
-      }
-    } finally {
-      if (!c.signal.aborted) setLoading(false)
-    }
-  }
-  const load = (on: Site, who: string): void => {
-    setGames(null)
+  const load = (on: Site, who: string, clear: boolean): void => {
     setCopied('')
-    setError(null)
-    setLoading(true)
-    setProgress('')
-    void fetchGames(on, who)
+    void fetchMyGames(on, who, names, clear)
   }
-
-  // a remembered player's kept games show at once and are refreshed on each visit
-  useEffect(() => {
-    if (saved.names[saved.site]) void fetchGames(saved.site, saved.names[saved.site]!)
-    return () => {
-      ctrl.current?.abort()
-      clearTimeout(timer.current)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
-  }, [])
 
   // the newest games are analysed in the background, for the trainer and each game's accuracy
   useEffect(() => {
@@ -156,14 +42,8 @@ export default function Games({ go }: { go: Go }): React.JSX.Element {
   const accuracy = useMistakes()?.accuracy ?? {}
 
   const pick = (s: Site): void => {
-    ctrl.current?.abort()
-    setSite(s)
-    setGames(null)
     setCopied('')
-    setError(null)
-    setLoading(false)
-    setProgress('')
-    remember({ site: s, names })
+    pickSite(s, names)
   }
 
   // back from a review: the same scroll position, focus on the game that was opened
@@ -226,13 +106,30 @@ export default function Games({ go }: { go: Go }): React.JSX.Element {
         games && <Trainer round={training} games={games} onBack={() => setTraining(null)} />
       )}
       <div className="max-w-5xl mx-auto space-y-4" hidden={!!open || !!training}>
-        <div>
-          <h1 className="font-display text-3xl mb-1">My games</h1>
-          <p className="text-muted">
-            {has
-              ? `${owner} on ${SITE_NAME[site]} · ${games.length} ${games.length === 1 ? 'game' : 'games'} kept on this computer`
-              : 'Load your recent games and see where each one went wrong.'}
-          </p>
+        <div className="flex items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <h1 className="font-display text-3xl mb-1">My games</h1>
+            <p className="text-muted">
+              {has
+                ? `${owner} on ${SITE_NAME[site]} · ${games.length} ${games.length === 1 ? 'game' : 'games'} kept on this computer`
+                : 'Load your recent games and see where each one went wrong.'}
+            </p>
+          </div>
+          {/* the kept games load when the app opens; this loads them again on request */}
+          {games && owner && (
+            <button
+              className="btn btn-secondary shrink-0"
+              disabled={loading || cooldown}
+              onClick={() => load(site, owner, false)}
+            >
+              <RefreshCw
+                size={18}
+                aria-hidden="true"
+                className={loading ? 'motion-safe:animate-spin' : ''}
+              />
+              {loading ? 'Refreshing…' : 'Refresh'}
+            </button>
+          )}
         </div>
         {has && (
           <fieldset>
@@ -286,7 +183,7 @@ export default function Games({ go }: { go: Go }): React.JSX.Element {
               className="card p-4 flex flex-wrap items-end gap-4"
               onSubmit={(e) => {
                 e.preventDefault()
-                load(site, name.trim())
+                load(site, name.trim(), true)
               }}
             >
               <fieldset>
