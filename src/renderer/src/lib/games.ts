@@ -193,6 +193,10 @@ export function monthOf(url: string): string {
   })
 }
 
+/** How many of the newest games are imported (raised from 100 on 2026-12-14, so that the 30-day
+ *  results cover an active player's month). */
+export const MAX_GAMES = 350
+
 /**
  * Up to `max` of `name`'s rated standard games, newest first. `onProgress(found, month)` reports
  * progress; chess.com is read month by month, newest first. Throws LoadError with a readable message.
@@ -202,7 +206,7 @@ export async function loadGames(
   name: string,
   onProgress?: (found: number, month?: string) => void,
   signal?: AbortSignal,
-  max = 100
+  max = MAX_GAMES
 ): Promise<ImportedGame[]> {
   const me = name.toLowerCase()
   if (site === 'lichess') {

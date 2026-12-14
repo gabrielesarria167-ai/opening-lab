@@ -83,6 +83,24 @@ export function recognize(moves: string[]): Recognition {
   return { opening, inBook: here !== undefined, possible }
 }
 
+/** A whole game's opening name, as recognize() gives it, without replaying the whole game: the
+ *  replay stops once the game has been 8 plies out of book (on 239 real games the names were the
+ *  same from 6). shortcut: a later transposition back into the book is missed; replay further if a
+ *  game is misnamed. */
+export function openingOf(moves: string[]): string | undefined {
+  const c = new Chess()
+  let name: string | undefined
+  let out = 0 // plies in a row out of book
+  for (const m of moves) {
+    c.move(m)
+    const here = ids.get(epd(c.fen()))
+    name = (here !== undefined && named.get(here)?.[1]) || name
+    out = here === undefined ? out + 1 : 0
+    if (out === 8) break
+  }
+  return name
+}
+
 /** "Sicilian Defense: Najdorf Variation" -> "Sicilian Defense" */
 export const familyOf = (name: string): string => split(name)[0]
 

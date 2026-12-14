@@ -144,7 +144,7 @@ describe('loadGames', () => {
   })
   it('lichess: one ndjson request for rated non-bullet games', async () => {
     const url =
-      'https://lichess.org/api/games/user/alice_k?max=100&rated=true&perfType=blitz,rapid,classical,correspondence&pgnInJson=true'
+      'https://lichess.org/api/games/user/alice_k?max=350&rated=true&perfType=blitz,rapid,classical,correspondence&pgnInJson=true'
     const lines = [
       li({ id: 'old', lastMoveAt: 1 }),
       li({ id: 'new', lastMoveAt: 2 }),

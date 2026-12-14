@@ -32,7 +32,7 @@ Every move comes with a reason. The opening data is checked against the lichess 
 - Engines: our own alpha-beta engine (levels 1-4) and Stockfish 19 lite (WASM, in a worker) for levels 5-7 and all analysis.
 - Game review: Stockfish rates each of the player's moves (book, best, excellent, good, inaccuracy, mistake, blunder) and gives an accuracy.
 - Gemini: optional, with the user's own API key, for reviews of games played in the app. Imported games are reviewed with Stockfish only (decided 2026-12-13).
-- Imported games: rated standard chess from the initial position only, no bullet (decided 2026-12-13); up to the last 100 games per username; only OpeningLab's own accuracy is shown, never the site's (decided 2026-12-13). The last account's games are kept on this computer (decided 2026-12-13). Results use rolling periods (today, 7 days, 30 days) and a score where a draw counts half (decided 2026-12-14).
+- Imported games: rated standard chess from the initial position only, no bullet (decided 2026-12-13); up to the last 350 games per username (raised from 100, decided 2026-12-14); only OpeningLab's own accuracy is shown, never the site's (decided 2026-12-13). The last account's games are kept on this computer (decided 2026-12-13). Results use rolling periods (today, 7 days, 30 days) and a score where a draw counts half (decided 2026-12-14).
 - No accounts, no servers, no telemetry.
 
 ## Brand Commitments
