@@ -16,6 +16,8 @@ export type ImportedGame = {
   color: Side
   opponent: string
   opponentRating?: number
+  /** the player's own rating in this game: puzzles start near it */
+  rating?: number
   result: 'win' | 'loss' | 'draw'
   /** blitz, rapid, classical, daily or correspondence */
   speed: string
@@ -85,6 +87,7 @@ export function fromChessCom(g: CcGame, me: string): ImportedGame | null {
     color,
     opponent: theirs.username,
     opponentRating: theirs.rating,
+    rating: mine.rating,
     result: mine.result === 'win' ? 'win' : DRAWS.has(mine.result) ? 'draw' : 'loss',
     speed: g.time_class,
     moves,
@@ -128,6 +131,7 @@ export function fromLichess(g: LiGame, me: string): ImportedGame | null {
     return null
   }
   const theirs = g.players[color === 'white' ? 'black' : 'white']
+  const mine = g.players[color]
   return {
     id: g.id,
     site: 'lichess',
@@ -136,6 +140,7 @@ export function fromLichess(g: LiGame, me: string): ImportedGame | null {
     color,
     opponent: theirs.user?.name ?? 'Anonymous',
     opponentRating: theirs.rating,
+    rating: mine.rating,
     result: !g.winner ? 'draw' : g.winner === color ? 'win' : 'loss',
     speed: g.speed,
     moves,
