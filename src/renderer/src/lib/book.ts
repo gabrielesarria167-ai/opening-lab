@@ -20,6 +20,7 @@ export type Recognition = {
 
 const epd = (fen: string): string => fen.split(' ').slice(0, 4).join(' ')
 const ids = new Map(book.positions.map((p, i) => [p, i]))
+const ours = new Map(book.extra.map((p, k) => [p, book.positions.length + k])) // only on our lines
 const named = new Map(book.rows.map((r) => [r[2].at(-1)!, r]))
 // book position -> our lines through it, main lines first
 type Lesson = { openingId: string; lineId: string; path: number[] }
@@ -83,22 +84,41 @@ export function recognize(moves: string[]): Recognition {
   return { opening, inBook: here !== undefined, possible }
 }
 
-/** A whole game's opening name, as recognize() gives it, without replaying the whole game: the
- *  replay stops once the game has been 8 plies out of book (on 239 real games the names were the
- *  same from 6). shortcut: a later transposition back into the book is missed; replay further if a
- *  game is misnamed. */
-export function openingOf(moves: string[]): string | undefined {
+/** A game's opening, as recognize() names it, and `path[i]`, the position after i moves: a book
+ *  position (< book.positions.length), one only on our lines (see virtual:eco), or undefined. The
+ *  replay stops once the game has been 8 plies off both (on 239 real games the names were the same
+ *  from 6). shortcut: a later transposition back is missed; replay further if a game is misnamed. */
+export type Trace = { name?: string; path: (number | undefined)[] }
+export function trace(moves: string[]): Trace {
   const c = new Chess()
+  const path: Trace['path'] = [ids.get(epd(c.fen()))]
   let name: string | undefined
-  let out = 0 // plies in a row out of book
+  let out = 0 // plies in a row off the book and our lines
   for (const m of moves) {
-    c.move(m)
-    const here = ids.get(epd(c.fen()))
+    const k = epd(c.move(m).after)
+    const here = ids.get(k) ?? ours.get(k)
+    path.push(here)
     name = (here !== undefined && named.get(here)?.[1]) || name
     out = here === undefined ? out + 1 : 0
     if (out === 8) break
   }
-  return name
+  return { name, path }
+}
+
+let through: Map<number, number> | undefined // book position -> named lines through it
+/** The book's moves from this position, the ones most named lines go through first. */
+export function bookMoves(fen: string): string[] {
+  if (!through) {
+    through = new Map()
+    for (const [, , path] of book.rows)
+      for (const p of new Set(path)) through.set(p, (through.get(p) ?? 0) + 1)
+  }
+  const lines = (after: string): number => through!.get(ids.get(epd(after))!) ?? 0
+  return new Chess(fen)
+    .moves({ verbose: true })
+    .filter((m) => ids.has(epd(m.after)))
+    .sort((a, b) => lines(b.after) - lines(a.after))
+    .map((m) => m.san)
 }
 
 /** "Sicilian Defense: Najdorf Variation" -> "Sicilian Defense" */

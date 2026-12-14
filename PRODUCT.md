@@ -22,7 +22,7 @@ Every move comes with a reason. The opening data is checked against the lichess 
 
 ## Operating Context
 
-- Sections: Learn, Drill, Play, Game review, Explore, and My games: import of the user's public chess.com or lichess games for review, with results by period, favourite openings, each game's accuracy, a trainer for the user's own mistakes, and lichess puzzles.
+- Sections: Learn, Drill, Play, Game review, Explore, and My games: import of the user's public chess.com or lichess games for review, with results by period, favourite openings and where the user leaves the book, each game's accuracy, a trainer for the user's own mistakes, and lichess puzzles.
 - Designed for a 1280×860 window (minimum 1000×700).
 - Works offline, except the optional Gemini explanations and game import.
 - Distributed as unsigned builds from GitHub Releases, with in-app updates.
@@ -35,6 +35,7 @@ Every move comes with a reason. The opening data is checked against the lichess 
 - Imported games: rated standard chess from the initial position only, no bullet (decided 2026-12-13); up to the last 350 games per username (raised from 100, decided 2026-12-14); only OpeningLab's own accuracy is shown, never the site's (decided 2026-12-13). The last account's games are kept on this computer (decided 2026-12-13). Results use rolling periods (today, 7 days, 30 days) and a score where a draw counts half (decided 2026-12-14).
 - Fix your mistakes: the newest 100 games are analysed in the background while the app is open (Stockfish depth 12, one position at a time); their mistakes and blunders are practised in rounds of 10, the newest game's first. A move the review rates good or better counts as found; a wrong move gets one more try, then the answer. A mistake is learned once found 3 times at the first try (decided 2026-12-14).
 - Puzzles: from lichess.org's open puzzle database, fetched without an account 30 at a time; up to 50 are kept on this computer, so some can be solved offline (decided 2026-12-13). Difficulty follows lichess's five bands, starting from the player's game rating (under 1000 easiest, 1400 easier, 1800 normal, 2100 harder, else hardest); 3 solved in a row go up a band, 2 missed in a row go down. A wrong move gets one more try, as in Fix your mistakes, and only a first-try solve counts; any checkmate solves (decided 2026-12-14).
+- Where you leave the book: for each opening with 3 or more games, the user's move after which their games most often never come back to the book, when that happens in 2 or more games. In the 10 openings OpeningLab teaches (from either side) the book is OpeningLab's own lines, so the row links Drill this line; elsewhere it is the lichess opening list, and the row says Not taught here. A move that only changes the move order is not an exit (decided 2026-12-14).
 - No accounts, no servers, no telemetry.
 
 ## Brand Commitments

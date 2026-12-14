@@ -1,11 +1,13 @@
-// My games' dashboard parts: results by period and the mistakes trainer's card (Overview tab), and
-// favourite openings (Openings tab).
-import { useEffect, useState } from 'react'
+// My games' dashboard parts: results by period, Fix your mistakes and Puzzles (Overview tab), and
+// favourite openings and where you leave the book (Openings tab).
+import { useEffect, useMemo, useState } from 'react'
 import type { Side } from '../data/types'
-import { familyFen } from '../lib/book'
+import { familyFen, type Trace } from '../lib/book'
+import { bookExits } from '../lib/exits'
 import type { ImportedGame } from '../lib/games'
 import { ANALYSED_GAMES, LEARNED, round, useMistakes, type Mistake } from '../lib/mistakes'
 import { BANDS, nextPuzzle, solvedToday, startPuzzles, usePuzzles } from '../lib/puzzles'
+import type { Go } from '../lib/route'
 import { openingsBy, played, score, since, tally, type Period, type Tally } from '../lib/stats'
 import Board from './Board'
 
@@ -212,11 +214,16 @@ export function PuzzlesCard({
 
 export function Openings({
   games,
-  families
+  families,
+  traces,
+  go
 }: {
   games: ImportedGame[]
   families: (string | undefined)[]
+  traces: Trace[]
+  go: Go
 }): React.JSX.Element {
+  const exits = useMemo(() => bookExits(games, traces), [games, traces])
   return (
     <div className="space-y-3">
       <div className="grid items-start gap-4 lg:grid-cols-2">
@@ -224,6 +231,55 @@ export function Openings({
           <SideOpenings key={side} side={side} games={games} families={families} />
         ))}
       </div>
+      <section className="card overflow-hidden" aria-labelledby="exits">
+        <h2 id="exits" className="px-5 pt-5 pb-3 font-display text-xl">
+          Where you leave the book
+        </h2>
+        {exits.length ? (
+          <ul className="divide-y divide-border border-t border-border">
+            {exits.map((e) => {
+              const dots = e.side === 'black' ? '...' : ''
+              const theirs = e.book.slice(0, 2).map((m) => dots + m)
+              return (
+                <li key={`${e.side} ${e.opening}`} className="flex items-center gap-4 px-5 py-3">
+                  <div className="min-w-0 flex-1">
+                    <p>
+                      <span className="font-bold">{e.opening}</span>{' '}
+                      <span className="text-sm text-muted">as {NAME[e.side]}</span>
+                    </p>
+                    <p className="text-sm text-muted">
+                      Move {Math.floor(e.ply / 2) + 1}: you play {dots + e.played}, the book plays{' '}
+                      {theirs.join(' or ')} · {e.count} of {e.games} games
+                    </p>
+                  </div>
+                  {e.drill ? (
+                    <button
+                      className="btn btn-secondary shrink-0"
+                      aria-label={`Drill this line: ${e.opening} as ${NAME[e.side]}`}
+                      onClick={() =>
+                        go({
+                          name: 'drill',
+                          id: e.drill!.id,
+                          scope: { kind: 'line', lineId: e.drill!.lineId },
+                          side: e.side
+                        })
+                      }
+                    >
+                      Drill this line
+                    </button>
+                  ) : (
+                    <span className="shrink-0 text-sm text-muted">Not taught here</span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="px-5 pb-5 text-muted">
+            No move of yours leaves the book in 2 or more games of the same opening yet.
+          </p>
+        )}
+      </section>
       <p className="text-sm text-muted">
         Openings with 3 or more games, from your newest {games.length}.
       </p>
