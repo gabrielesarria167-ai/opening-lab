@@ -1,7 +1,8 @@
 import { Copy, Import } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Openings, Results } from '../components/Dashboard'
 import Review from '../components/Review'
-import { recognize } from '../lib/book'
+import { familyOf, recognize } from '../lib/book'
 import { loadGames, LoadError, SITE_NAME, type ImportedGame, type Site } from '../lib/games'
 
 const SITES: Site[] = ['chess.com', 'lichess']
@@ -35,14 +36,40 @@ function remember(v: Saved): void {
   }
 }
 
+// The last account's games, kept on this computer (decided 2026-12-13); 100 games is about 0.3 MB.
+type Kept = { v: 1; site: Site; name: string; games: ImportedGame[] }
+const KEPT = 'openinglab.dashboard'
+function kept(site: Site, name = ''): ImportedGame[] | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEPT) ?? '') as Kept
+    const ok =
+      v?.v === 1 &&
+      v.site === site &&
+      v.name.toLowerCase() === name.toLowerCase() &&
+      Array.isArray(v.games) &&
+      v.games.every((g) => Array.isArray(g?.moves) && typeof g.playedAt === 'number')
+    return ok ? v.games : null
+  } catch {
+    return null // none kept yet, or storage unavailable
+  }
+}
+function keep(site: Site, name: string, games: ImportedGame[]): void {
+  try {
+    localStorage.setItem(KEPT, JSON.stringify({ v: 1, site, name, games } satisfies Kept))
+  } catch {
+    /* storage full or unavailable: kept for this session only */
+  }
+}
+
 /** My games: a player's recent rated games from chess.com or lichess; one opens in the review. */
 export default function Games(): React.JSX.Element {
   const [saved] = useState(recall)
   const [site, setSite] = useState<Site>(saved.site)
   const [names, setNames] = useState(saved.names)
   const name = names[site] ?? ''
-  const [games, setGames] = useState<ImportedGame[] | null>(null)
-  const [owner, setOwner] = useState('') // whose games are listed
+  const [games, setGames] = useState(() => kept(saved.site, saved.names[saved.site]))
+  const [owner, setOwner] = useState(() => (games ? saved.names[saved.site]! : '')) // whose games are listed
+  const [view, setView] = useState<'overview' | 'openings'>('overview')
   const [progress, setProgress] = useState('')
   const [loading, setLoading] = useState(() => !!saved.names[saved.site]) // see the effect below
   const [error, setError] = useState<LoadError | null>(null)
@@ -76,6 +103,7 @@ export default function Games(): React.JSX.Element {
       if (c.signal.aborted) return
       setGames(list)
       setOwner(who)
+      keep(on, who, list)
     } catch (e) {
       if (c.signal.aborted) return
       const err = e instanceof LoadError ? e : new LoadError('failed', 'Loading failed. Try again.')
@@ -98,7 +126,7 @@ export default function Games(): React.JSX.Element {
     void fetchGames(on, who)
   }
 
-  // a remembered player's games load on each visit; nothing is kept between visits
+  // a remembered player's kept games show at once and are refreshed on each visit
   useEffect(() => {
     if (saved.names[saved.site]) void fetchGames(saved.site, saved.names[saved.site]!)
     return () => {
@@ -150,6 +178,8 @@ export default function Games(): React.JSX.Element {
   }
 
   const openings = useMemo(() => games?.map((g) => recognize(g.moves).opening?.name), [games])
+  const families = useMemo(() => openings?.map((n) => n && familyOf(n)) ?? [], [openings])
+  const has = !!games && games.length > 0 // the tabs and dashboard need games
   const status = loading
     ? progress
     : !games || error
@@ -170,137 +200,177 @@ export default function Games(): React.JSX.Element {
           imported={{ opponent: open.opponent, site: SITE_NAME[open.site], url: open.url }}
         />
       )}
-      <div className="max-w-4xl mx-auto space-y-4" hidden={!!open}>
+      <div className="max-w-5xl mx-auto space-y-4" hidden={!!open}>
         <div>
           <h1 className="font-display text-3xl mb-1">My games</h1>
-          <p className="text-muted">Load your recent games and see where each one went wrong.</p>
+          <p className="text-muted">
+            {has
+              ? `${owner} on ${SITE_NAME[site]} · ${games.length} ${games.length === 1 ? 'game' : 'games'} kept on this computer`
+              : 'Load your recent games and see where each one went wrong.'}
+          </p>
         </div>
-        <form
-          className="card p-4 flex flex-wrap items-end gap-4"
-          onSubmit={(e) => {
-            e.preventDefault()
-            load(site, name.trim())
-          }}
-        >
+        {has && (
           <fieldset>
-            <legend className="text-sm text-muted mb-1.5">Site</legend>
+            <legend className="sr-only">View</legend>
             <div className="segmented">
-              {SITES.map((s) => (
-                <label key={s}>
+              {(
+                [
+                  ['overview', 'Overview'],
+                  ['openings', 'Openings']
+                ] as const
+              ).map(([v, label]) => (
+                <label key={v}>
                   <input
                     type="radio"
-                    name="site"
+                    name="view"
                     className="sr-only"
-                    checked={site === s}
-                    onChange={() => pick(s)}
+                    checked={view === v}
+                    onChange={() => setView(v)}
                   />
-                  {SITE_NAME[s]}
+                  {label}
                 </label>
               ))}
             </div>
           </fieldset>
-          <div className="flex-1 min-w-48">
-            <label htmlFor="games-username" className="block text-sm text-muted mb-1.5">
-              Username
-            </label>
-            <input
-              id="games-username"
-              className="field w-full"
-              value={name}
-              onChange={(e) => setNames({ ...names, [site]: e.target.value })}
-              autoComplete="off"
-              spellCheck={false}
-              autoFocus={!name}
-            />
-          </div>
-          <button className="btn btn-primary" disabled={!name.trim() || loading || cooldown}>
-            <Import size={20} aria-hidden="true" />
-            {loading
-              ? 'Loading…'
-              : error && error.kind !== 'not-found'
-                ? 'Try again'
-                : 'Load games'}
-          </button>
-        </form>
+        )}
+        {has && view === 'openings' ? (
+          <Openings games={games} families={families} />
+        ) : (
+          <>
+            {has && <Results games={games} capped={games.length >= 100} />}
+            {has && <h2 className="font-display text-xl pt-4">Game reviews</h2>}
+            <form
+              className="card p-4 flex flex-wrap items-end gap-4"
+              onSubmit={(e) => {
+                e.preventDefault()
+                load(site, name.trim())
+              }}
+            >
+              <fieldset>
+                <legend className="text-sm text-muted mb-1.5">Site</legend>
+                <div className="segmented">
+                  {SITES.map((s) => (
+                    <label key={s}>
+                      <input
+                        type="radio"
+                        name="site"
+                        className="sr-only"
+                        checked={site === s}
+                        onChange={() => pick(s)}
+                      />
+                      {SITE_NAME[s]}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="flex-1 min-w-48">
+                <label htmlFor="games-username" className="block text-sm text-muted mb-1.5">
+                  Username
+                </label>
+                <input
+                  id="games-username"
+                  className="field w-full"
+                  value={name}
+                  onChange={(e) => setNames({ ...names, [site]: e.target.value })}
+                  autoComplete="off"
+                  spellCheck={false}
+                  autoFocus={!name}
+                />
+              </div>
+              <button className="btn btn-primary" disabled={!name.trim() || loading || cooldown}>
+                <Import size={20} aria-hidden="true" />
+                {loading
+                  ? 'Loading…'
+                  : error && error.kind !== 'not-found'
+                    ? 'Try again'
+                    : 'Load games'}
+              </button>
+            </form>
 
-        <div>
-          <p role="status" className="text-sm text-muted">
-            {status}
-            {status && copied && ` ${copied}`}
-          </p>
-          {games && games.length > 0 && (
-            <div role="group" aria-labelledby="copy-pgn" className="mt-2 flex items-center gap-2">
-              <span id="copy-pgn" className="flex items-center gap-1.5 text-sm text-muted mr-1">
-                <Copy size={16} aria-hidden="true" />
-                Copy PGN
-              </span>
-              {/* a short list gets one button for all of it, not 10 and 50 that copy the same */}
-              {COPY.filter((_, i) => i === 0 || games.length > COPY[i - 1]).map((n) => {
-                const k = Math.min(n, games.length)
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => void copy(games, k)}
-                  >
-                    {k === 1 ? 'Latest game' : `Latest ${k}`}
-                  </button>
-                )
-              })}
+            <div>
+              <p role="status" className="text-sm text-muted">
+                {status}
+                {status && copied && ` ${copied}`}
+              </p>
+              {games && games.length > 0 && (
+                <div
+                  role="group"
+                  aria-labelledby="copy-pgn"
+                  className="mt-2 flex items-center gap-2"
+                >
+                  <span id="copy-pgn" className="flex items-center gap-1.5 text-sm text-muted mr-1">
+                    <Copy size={16} aria-hidden="true" />
+                    Copy PGN
+                  </span>
+                  {/* a short list gets one button for all of it, not 10 and 50 that copy the same */}
+                  {COPY.filter((_, i) => i === 0 || games.length > COPY[i - 1]).map((n) => {
+                    const k = Math.min(n, games.length)
+                    return (
+                      <button
+                        key={n}
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => void copy(games, k)}
+                      >
+                        {k === 1 ? 'Latest game' : `Latest ${k}`}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+              {error && (
+                <p role="alert" className="feedback-dubious p-3">
+                  {error.message}
+                </p>
+              )}
             </div>
-          )}
-          {error && (
-            <p role="alert" className="feedback-dubious p-3">
-              {error.message}
-            </p>
-          )}
-        </div>
 
-        {games && games.length > 0 && (
-          <ul
-            className="card divide-y divide-border overflow-hidden"
-            aria-label={`Games of ${owner}`}
-          >
-            {games.map((g, k) => {
-              const r = RESULT[g.result]
-              const side = g.color === 'white' ? 'White' : 'Black'
-              const opening = openings?.[k]
-              const rating = g.opponentRating ? ` (${g.opponentRating})` : ''
-              return (
-                <li key={g.id}>
-                  <button
-                    className="list-row grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.4fr)_7rem_6.5rem] items-center gap-4 px-4 py-3"
-                    onClick={(e) => show(g, e.currentTarget)}
-                    aria-label={`${r.label} against ${g.opponent}${rating} as ${side}, ${opening ?? 'unknown opening'}, ${g.speed}, ${day(g.playedAt)}`}
-                  >
-                    <span className={`font-display font-extrabold ${r.color}`}>{r.label}</span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-bold" title={g.opponent}>
-                        {g.opponent}
-                      </span>
-                      <span className="block text-sm text-muted tabular-nums">
-                        {g.opponentRating ? `${g.opponentRating} · ` : ''}as {side}
-                      </span>
-                    </span>
-                    <span className="truncate text-sm" title={opening}>
-                      {opening ?? <span className="text-muted">Unknown opening</span>}
-                    </span>
-                    <span className="text-sm text-muted capitalize">{g.speed}</span>
-                    <span className="text-sm text-muted text-right tabular-nums">
-                      {day(g.playedAt)}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+            {games && games.length > 0 && (
+              <ul
+                className="card divide-y divide-border overflow-hidden"
+                aria-label={`Games of ${owner}`}
+              >
+                {games.map((g, k) => {
+                  const r = RESULT[g.result]
+                  const side = g.color === 'white' ? 'White' : 'Black'
+                  const opening = openings?.[k]
+                  const rating = g.opponentRating ? ` (${g.opponentRating})` : ''
+                  return (
+                    <li key={g.id}>
+                      <button
+                        className="list-row grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.4fr)_7rem_6.5rem] items-center gap-4 px-4 py-3"
+                        onClick={(e) => show(g, e.currentTarget)}
+                        aria-label={`${r.label} against ${g.opponent}${rating} as ${side}, ${opening ?? 'unknown opening'}, ${g.speed}, ${day(g.playedAt)}`}
+                      >
+                        <span className={`font-display font-extrabold ${r.color}`}>{r.label}</span>
+                        <span className="min-w-0">
+                          <span className="block truncate font-bold" title={g.opponent}>
+                            {g.opponent}
+                          </span>
+                          <span className="block text-sm text-muted tabular-nums">
+                            {g.opponentRating ? `${g.opponentRating} · ` : ''}as {side}
+                          </span>
+                        </span>
+                        <span className="truncate text-sm" title={opening}>
+                          {opening ?? <span className="text-muted">Unknown opening</span>}
+                        </span>
+                        <span className="text-sm text-muted capitalize">{g.speed}</span>
+                        <span className="text-sm text-muted text-right tabular-nums">
+                          {day(g.playedAt)}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </>
         )}
 
         <p className="text-xs text-muted max-w-prose">
           Rated games only: bullet and variants are skipped. Games are read from each site&apos;s
-          public API and stay on this computer. OpeningLab is not affiliated with Chess.com or
-          lichess.org.
+          public API; the last account&apos;s games are kept on this computer. OpeningLab is not
+          affiliated with Chess.com or lichess.org.
         </p>
       </div>
     </>

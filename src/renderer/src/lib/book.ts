@@ -82,3 +82,14 @@ export function recognize(moves: string[]): Recognition {
     .sort((a, b) => +!!b.lesson - +!!a.lesson || b.count - a.count || a.name.localeCompare(b.name))
   return { opening, inBook: here !== undefined, possible }
 }
+
+/** "Sicilian Defense: Najdorf Variation" -> "Sicilian Defense" */
+export const familyOf = (name: string): string => split(name)[0]
+
+/** FEN of an opening family's first named position, e.g. after 1.e4 c6 for "Caro-Kann Defense". */
+export function familyFen(family: string): string | undefined {
+  let first: (typeof book.rows)[number] | undefined
+  for (const r of book.rows)
+    if (familyOf(r[1]) === family && (!first || r[2].length < first[2].length)) first = r
+  return first && `${book.positions[first[2].at(-1)!]} 0 1` // positions are EPD
+}

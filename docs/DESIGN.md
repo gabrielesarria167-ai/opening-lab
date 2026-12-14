@@ -140,7 +140,7 @@ Keep the library's default pieces, or use another openly licensed set.
 | `.feedback-good` / `-dubious` / `-mistake` | Drill result box: tinted fill plus a thin tone border, white text |
 | `.nav-rail`, `.nav-item`, `.nav-item.active` | The left navigation |
 | `.kbd` | Keyboard hint (← →) |
-| `.segmented` | A choice of 2-3 options as a radio group (My games site). The checked label turns white, weight 800, on `--panel` with the card shadow |
+| `.segmented` | A choice of 2-3 options as a radio group (My games site, view and results period). The checked label turns white, weight 800, on `--panel` with the card shadow |
 | `.field` | Text input: 44px high, `--panel-2` fill, 1px `--border` (`--border-hover` on hover) |
 | `.list-row` | A clickable row inside a `.card` list (`divide-y divide-border`). Hover is `--panel-hover`; the focus ring is drawn inside the row |
 

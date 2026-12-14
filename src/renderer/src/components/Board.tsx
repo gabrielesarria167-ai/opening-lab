@@ -1,6 +1,6 @@
 import { Chess, type Square } from 'chess.js'
 import { Chessboard, defaultArrowOptions } from 'react-chessboard'
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 
 export type Move = { from: string; to: string; promotion?: string }
 type Props = {
@@ -36,6 +36,7 @@ export default function Board({
   const sel = picked?.fen === fen ? picked.sq : null
   const setSel = (sq: string | null): void => setPicked(sq ? { fen, sq } : null)
   const game = useMemo(() => new Chess(fen), [fen])
+  const uid = useId().replace(/:/g, '') // small previews can share a screen
 
   const legal = (from: string): { to: string; capture: boolean }[] =>
     game
@@ -77,7 +78,8 @@ export default function Board({
     >
       <Chessboard
         options={{
-          id: 'main-board',
+          id: size ? `preview-${uid}` : 'main-board',
+          showNotation: !size, // coordinates are unreadable on small previews
           position: fen,
           boardOrientation: orientation,
           allowDragging: !!movable,
