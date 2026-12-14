@@ -1,8 +1,10 @@
-// My games' dashboard parts: results by period (Overview tab) and favourite openings (Openings tab).
+// My games' dashboard parts: results by period and the mistakes trainer's card (Overview tab), and
+// favourite openings (Openings tab).
 import { useState } from 'react'
 import type { Side } from '../data/types'
 import { familyFen } from '../lib/book'
 import type { ImportedGame } from '../lib/games'
+import { ANALYSED_GAMES, LEARNED, round, useMistakes, type Mistake } from '../lib/mistakes'
 import { openingsBy, played, score, since, tally, type Period, type Tally } from '../lib/stats'
 import Board from './Board'
 
@@ -109,6 +111,58 @@ export function Results({
 }
 
 /** Favourite openings, White on the left and Black on the right. `families[i]` names games[i]'s. */
+/** Fix your mistakes: the next round's first position, how many mistakes wait, and Practise. */
+export function MistakesCard({
+  games,
+  onPractise
+}: {
+  games: ImportedGame[]
+  onPractise: (round: Mistake[]) => void
+}): React.JSX.Element {
+  const kept = useMistakes()
+  const [now] = useState(Date.now) // shortcut: "this week" is fixed while the page is open
+  const all = kept?.mistakes ?? []
+  const next = round(all, games)
+  const waiting = all.filter((m) => m.found < LEARNED).length
+  const learned = all.filter((m) => (m.learnedAt ?? 0) >= since('week', now)).length
+  const total = Math.min(games.length, ANALYSED_GAMES)
+  const last = total === 1 ? 'your last game' : `your last ${total} games`
+  const done = Object.keys(kept?.accuracy ?? {}).length
+  const first = next[0]
+  const g = first && games.find((x) => x.id === first.game)
+  const status = kept?.busy
+    ? `Analysing ${last}: ${done} done, ${waiting} ${waiting === 1 ? 'mistake' : 'mistakes'} found so far.`
+    : !all.length
+      ? `No mistakes or blunders in ${last}.`
+      : !waiting
+        ? `All ${all.length} learned. Your next games will bring new ones.`
+        : `${waiting} waiting, from ${last}${learned ? ` · ${learned} learned this week` : ''}`
+  return (
+    <section className="card p-4 flex gap-4 items-start" aria-labelledby="fix">
+      {g ? (
+        <Board fen={first.fen} orientation={g.color} size={128} />
+      ) : (
+        <div className="size-32 shrink-0 rounded-lg bg-panel-2" aria-hidden />
+      )}
+      <div className="min-w-0 space-y-2">
+        <h2 id="fix" className="font-display text-xl">
+          Fix your mistakes
+        </h2>
+        <p className="text-muted text-sm" role="status">
+          {status}
+        </p>
+        <button
+          className="btn btn-primary"
+          disabled={!next.length}
+          onClick={() => onPractise(next)}
+        >
+          Practise
+        </button>
+      </div>
+    </section>
+  )
+}
+
 export function Openings({
   games,
   families

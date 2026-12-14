@@ -1,8 +1,10 @@
 import { Copy, Import } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Openings, Results } from '../components/Dashboard'
+import { MistakesCard, Openings, Results } from '../components/Dashboard'
 import Review from '../components/Review'
+import Trainer from '../components/Trainer'
 import { familyOf, openingOf } from '../lib/book'
+import { analyseInBackground, useMistakes, type Mistake } from '../lib/mistakes'
 import {
   loadGames,
   LoadError,
@@ -82,6 +84,7 @@ export default function Games(): React.JSX.Element {
   const [error, setError] = useState<LoadError | null>(null)
   const [cooldown, setCooldown] = useState(false) // after a 429, both APIs ask for a minute's wait
   const [open, setOpen] = useState<ImportedGame | null>(null)
+  const [training, setTraining] = useState<Mistake[] | null>(null) // a round, fixed when it starts
   const [copied, setCopied] = useState('') // outcome of the last PGN copy
   const ctrl = useRef<AbortController | null>(null)
   const timer = useRef<number | undefined>(undefined)
@@ -142,6 +145,12 @@ export default function Games(): React.JSX.Element {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
   }, [])
+
+  // the newest games are analysed in the background, for the trainer and each game's accuracy
+  useEffect(() => {
+    if (games?.length) analyseInBackground(games[0].site, owner, games)
+  }, [games, owner])
+  const accuracy = useMistakes()?.accuracy ?? {}
 
   const pick = (s: Site): void => {
     ctrl.current?.abort()
@@ -207,7 +216,10 @@ export default function Games(): React.JSX.Element {
           imported={{ opponent: open.opponent, site: SITE_NAME[open.site], url: open.url }}
         />
       )}
-      <div className="max-w-5xl mx-auto space-y-4" hidden={!!open}>
+      {training && games && (
+        <Trainer round={training} games={games} onBack={() => setTraining(null)} />
+      )}
+      <div className="max-w-5xl mx-auto space-y-4" hidden={!!open || !!training}>
         <div>
           <h1 className="font-display text-3xl mb-1">My games</h1>
           <p className="text-muted">
@@ -245,6 +257,17 @@ export default function Games(): React.JSX.Element {
         ) : (
           <>
             {has && <Results games={games} capped={games.length >= MAX_GAMES} />}
+            {has && (
+              <div className="grid gap-4 lg:grid-cols-2">
+                <MistakesCard
+                  games={games}
+                  onPractise={(r) => {
+                    document.querySelector('main')?.scrollTo(0, 0)
+                    setTraining(r)
+                  }}
+                />
+              </div>
+            )}
             {has && <h2 className="font-display text-xl pt-4">Game reviews</h2>}
             <form
               className="card p-4 flex flex-wrap items-end gap-4"
@@ -342,12 +365,13 @@ export default function Games(): React.JSX.Element {
                   const side = g.color === 'white' ? 'White' : 'Black'
                   const opening = openings?.[k]
                   const rating = g.opponentRating ? ` (${g.opponentRating})` : ''
+                  const acc = g.id in accuracy ? `${Math.round(accuracy[g.id])}%` : ''
                   return (
                     <li key={g.id}>
                       <button
-                        className="list-row grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.4fr)_7rem_6.5rem] items-center gap-4 px-4 py-3"
+                        className="list-row grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.4fr)_7.5rem_5rem_6.5rem] items-center gap-4 px-4 py-3"
                         onClick={(e) => show(g, e.currentTarget)}
-                        aria-label={`${r.label} against ${g.opponent}${rating} as ${side}, ${opening ?? 'unknown opening'}, ${g.speed}, ${day(g.playedAt)}`}
+                        aria-label={`${r.label} against ${g.opponent}${rating} as ${side}, ${opening ?? 'unknown opening'}${acc && `, ${acc} accuracy`}, ${g.speed}, ${day(g.playedAt)}`}
                       >
                         <span className={`font-display font-extrabold ${r.color}`}>{r.label}</span>
                         <span className="min-w-0">
@@ -360,6 +384,14 @@ export default function Games(): React.JSX.Element {
                         </span>
                         <span className="truncate text-sm" title={opening}>
                           {opening ?? <span className="text-muted">Unknown opening</span>}
+                        </span>
+                        <span className="text-sm text-muted">
+                          {acc && (
+                            <>
+                              <span className="font-bold text-text tabular-nums">{acc}</span>{' '}
+                              accuracy
+                            </>
+                          )}
                         </span>
                         <span className="text-sm text-muted capitalize">{g.speed}</span>
                         <span className="text-sm text-muted text-right tabular-nums">
@@ -376,8 +408,8 @@ export default function Games(): React.JSX.Element {
 
         <p className="text-xs text-muted max-w-prose">
           Rated games only: bullet and variants are skipped. Games are read from each site&apos;s
-          public API; the last account&apos;s games are kept on this computer. OpeningLab is not
-          affiliated with Chess.com or lichess.org.
+          public API; the last account&apos;s games and their analysis are kept on this computer.
+          OpeningLab is not affiliated with Chess.com or lichess.org.
         </p>
       </div>
     </>

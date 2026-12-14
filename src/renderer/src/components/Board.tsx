@@ -75,6 +75,7 @@ export default function Board({
     <div
       className="aspect-square"
       style={{ width: size ? `${size}px` : 'min(100%, calc(100vh - 7rem))' }}
+      aria-hidden={size ? true : undefined} // previews are decorative: the text beside them says what they show
     >
       <Chessboard
         options={{

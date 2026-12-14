@@ -30,7 +30,9 @@ let app: ElectronApplication
 let page: Page
 const errors: string[] = []
 
-const sq = (s: string): ReturnType<Page['locator']> => page.locator(`[data-square="${s}"]`)
+// the main board's squares: small preview boards can be on the page too
+const sq = (s: string): ReturnType<Page['locator']> =>
+  page.locator(`#main-board-board [data-square="${s}"]`)
 async function play(ply: number, san: string, path = moves): Promise<void> {
   const { from, to } = squares(ply, san, path)
   await sq(from).click()
@@ -213,13 +215,13 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(page.locator('.comment-title', { hasText: 'Black played 1...d5' })).toBeVisible()
   })
 
-  test('my games: a chess.com game loads and opens in the review', async () => {
+  test('my games: a game loads, its blunder is practised, and it opens in the review', async () => {
     // fake chess.com answers (shaped like the real API), so the test never goes online
     const base = 'https://api.chess.com/pub/player/alice_k/games/'
     const game = {
       url: 'https://www.chess.com/game/live/1',
       uuid: 'g1',
-      pgn: '[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 1-0',
+      pgn: '[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Qxe5+ Nxe5 1-0', // 3.Qxe5+ gives the queen away
       rules: 'chess',
       rated: true,
       time_class: 'blitz',
@@ -252,6 +254,24 @@ test.describe.serial('OpeningLab smoke', () => {
     await page.getByRole('radio', { name: 'Openings' }).check({ force: true })
     await expect(page.getByText('No opening played 3 times as White yet.')).toBeVisible()
     await page.getByRole('radio', { name: 'Overview' }).check({ force: true })
+    // the game is analysed in the background, and its blunder is practised
+    const fix = page.getByRole('region', { name: 'Fix your mistakes' })
+    await expect(fix.getByRole('status')).toHaveText('1 waiting, from your last game', {
+      timeout: 20_000
+    })
+    await fix.getByRole('button', { name: 'Practise' }).click()
+    await expect(page.getByText(/You played 3\.Qxe5\+, a blunder\./)).toBeVisible()
+    const blunder = ['e4', 'e5', 'Qh5', 'Nc6', 'Qxe5+']
+    await play(4, 'Qxe5+', blunder)
+    await expect(comment("That doesn't fix it.")).toBeVisible({ timeout: 10_000 })
+    // the board shows the wrong move, then goes back for the second try
+    await expect(sq('f1').getByRole('button')).toBeEnabled({ timeout: 3000 })
+    await play(4, 'Bc4', blunder)
+    await expect(comment('Found · 3.Bc4')).toBeVisible({ timeout: 10_000 })
+    await page.getByRole('button', { name: 'Finish round' }).click()
+    await expect(comment('Round done: 0 of 1 found')).toBeVisible() // only a first-try find counts
+    await page.getByRole('button', { name: 'Back to my games' }).click()
+    await expect(fix.getByRole('status')).toHaveText('1 waiting, from your last game')
     // copy as PGN goes through the real clipboard; put back what was there before
     const clip = (): Promise<string> => app.evaluate(({ clipboard }) => clipboard.readText())
     const before = await clip()
