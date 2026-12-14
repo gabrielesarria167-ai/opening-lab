@@ -22,7 +22,7 @@ Every move comes with a reason. The opening data is checked against the lichess 
 
 ## Operating Context
 
-- Sections: Learn, Drill, Play, Game review, Explore, and My games: import of the user's public chess.com or lichess games for review, with results by period and favourite openings.
+- Sections: Learn, Drill, Play, Game review, Explore, and My games: import of the user's public chess.com or lichess games for review, with results by period, favourite openings, each game's accuracy and a trainer for the user's own mistakes.
 - Designed for a 1280×860 window (minimum 1000×700).
 - Works offline, except the optional Gemini explanations and game import.
 - Distributed as unsigned builds from GitHub Releases, with in-app updates.
@@ -33,6 +33,7 @@ Every move comes with a reason. The opening data is checked against the lichess 
 - Game review: Stockfish rates each of the player's moves (book, best, excellent, good, inaccuracy, mistake, blunder) and gives an accuracy.
 - Gemini: optional, with the user's own API key, for reviews of games played in the app. Imported games are reviewed with Stockfish only (decided 2026-12-13).
 - Imported games: rated standard chess from the initial position only, no bullet (decided 2026-12-13); up to the last 350 games per username (raised from 100, decided 2026-12-14); only OpeningLab's own accuracy is shown, never the site's (decided 2026-12-13). The last account's games are kept on this computer (decided 2026-12-13). Results use rolling periods (today, 7 days, 30 days) and a score where a draw counts half (decided 2026-12-14).
+- Fix your mistakes: the newest 100 games are analysed in the background while the app is open (Stockfish depth 12, one position at a time); their mistakes and blunders are practised in rounds of 10, the newest game's first. A move the review rates good or better counts as found; a wrong move gets one more try, then the answer. A mistake is learned once found 3 times at the first try (decided 2026-12-14).
 - No accounts, no servers, no telemetry.
 
 ## Brand Commitments

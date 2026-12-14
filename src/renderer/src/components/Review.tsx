@@ -3,8 +3,9 @@ import { ArrowLeft, Sparkles } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { analyse, type Analysis } from '../engine'
 import { isSideMove } from '../drill/drill'
+import { bookNames, positions, rate } from '../lib/analysis'
 import { recognize } from '../lib/book'
-import { accuracyOf, numbered, reviewMove, type Reviewed, type Verdict } from '../lib/review'
+import { accuracyOf, numbered, type Verdict } from '../lib/review'
 import type { Side } from '../data/types'
 import type { GameFacts } from '../lib/gemini'
 import Board from './Board'
@@ -45,12 +46,7 @@ export default function Review({
   onBack: () => void
   imported?: { opponent: string; site: string; url: string }
 }): React.JSX.Element {
-  const fens = useMemo(() => {
-    const c = new Chess()
-    const out = [c.fen()]
-    for (const m of moves) out.push(c.move(m).after)
-    return out
-  }, [moves])
+  const fens = useMemo(() => positions(moves), [moves])
   const [analyses, setAnalyses] = useState<Record<number, Analysis>>({})
   const [failed, setFailed] = useState(false)
   const [ply, setPly] = useState(from)
@@ -69,24 +65,11 @@ export default function Review({
     }
   }, [fens, from])
 
-  // opening name per ply while the game is in book ('' if in book but unnamed)
-  const book = useMemo(() => {
-    const out: string[] = []
-    for (let i = 0; i < moves.length; i++) {
-      const r = recognize(moves.slice(0, i + 1))
-      if (!r.inBook) break
-      out[i] = r.opening?.name ?? ''
-    }
-    return out
-  }, [moves])
-
-  const reviews = useMemo(() => {
-    const out: Record<number, Reviewed> = {}
-    for (let i = from; i < moves.length; i++)
-      if (isSideMove(i, color) && analyses[i] && analyses[i + 1])
-        out[i] = reviewMove(fens[i], moves[i], analyses[i], analyses[i + 1], book[i])
-    return out
-  }, [from, moves, color, analyses, fens, book])
+  const book = useMemo(() => bookNames(moves), [moves])
+  const reviews = useMemo(
+    () => rate(fens, moves, color, analyses, book, from),
+    [from, moves, color, analyses, fens, book]
+  )
 
   const analysed = Object.keys(analyses).length
   const done = analysed === fens.length - from

@@ -75,10 +75,11 @@ export function getMove(fen: string, level: Level): Promise<string> {
  *  pv: the engine's best line from `fen`, in SAN. */
 export type Analysis = { cp: number; pv: string[] }
 
-// shortcut: never evicted; entries are small and a session analyses a few thousand positions at most
+// shortcut: never evicted; entries are small and a session reviews a few thousand positions at most
+// (background analysis passes keep = false)
 const analysed = new Map<string, Analysis>()
 
-export async function analyse(fen: string, depth = 12): Promise<Analysis> {
+export async function analyse(fen: string, depth = 12, keep = true): Promise<Analysis> {
   const key = `${depth} ${fen}`
   const hit = analysed.get(key)
   if (hit) return hit
@@ -99,7 +100,7 @@ export async function analyse(fen: string, depth = 12): Promise<Analysis> {
     /* keep the legal prefix */
   }
   const a = { cp: white ? stm : -stm, pv: san }
-  analysed.set(key, a)
+  if (keep) analysed.set(key, a)
   return a
 }
 
