@@ -11,6 +11,7 @@ interface Window {
 declare module 'virtual:eco' {
   const book: {
     positions: string[]
+    extra: string[]
     rows: [eco: string, name: string, path: number[]][]
     lessons: [openingId: string, lineId: string, path: number[]][]
   }

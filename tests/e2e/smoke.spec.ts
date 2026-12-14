@@ -269,6 +269,9 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(results).toContainText('100% score over 1 game')
     await page.getByRole('radio', { name: 'Openings' }).check({ force: true })
     await expect(page.getByText('No opening played 3 times as White yet.')).toBeVisible()
+    await expect(
+      page.getByRole('region', { name: 'Where you leave the book' }).getByText(/^No move of yours/)
+    ).toBeVisible()
     await page.getByRole('radio', { name: 'Overview' }).check({ force: true })
     // the game is analysed in the background, and its blunder is practised
     const fix = page.getByRole('region', { name: 'Fix your mistakes' })

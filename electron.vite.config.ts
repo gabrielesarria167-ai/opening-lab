@@ -10,8 +10,8 @@ const epd = (fen: string): string => fen.split(' ').slice(0, 4).join(' ')
 
 /** `virtual:eco`: the lichess opening book. Each row is [eco, name, path], where path lists the
  *  positions (indexes into `positions`, as EPD) from the start to the named one. Each lesson is
- *  [openingId, lineId, path]: one of our lines, path[i] being the book position after i moves
- *  (-1 if not a book position); main lines first.
+ *  [openingId, lineId, path]: one of our lines, path[i] being the position after i moves; main lines
+ *  first. A position only on our lines is `extra[k]`, numbered positions.length + k.
  *  Built here because replaying the ~3.9k lines with chess.js at runtime takes about a second. */
 export function eco(): Plugin {
   const id = 'virtual:eco'
@@ -44,6 +44,7 @@ export function eco(): Plugin {
         }
       }
       const lessons: [string, string, number[], number][] = []
+      const extra = new Map<string, number>()
       const kinds = ['main', 'sideline', 'trap']
       const odir = resolve('src/renderer/src/data/openings')
       for (const f of readdirSync(odir).filter((f) => f.endsWith('.json'))) {
@@ -53,8 +54,9 @@ export function eco(): Plugin {
           const c = new Chess()
           const ids = [index.get(epd(c.fen()))!]
           for (const san of line.moves.trim().split(/\s+/)) {
-            c.move(san)
-            ids.push(index.get(epd(c.fen())) ?? -1)
+            const k = epd(c.move(san).after)
+            if (!index.has(k) && !extra.has(k)) extra.set(k, index.size + extra.size)
+            ids.push(index.get(k) ?? extra.get(k)!)
           }
           lessons.push([part.id, line.id, ids, kinds.indexOf(line.kind)])
         }
@@ -62,6 +64,7 @@ export function eco(): Plugin {
       lessons.sort((a, b) => a[3] - b[3])
       const book = {
         positions: [...index.keys()],
+        extra: [...extra.keys()],
         rows,
         lessons: lessons.map(([o, l, ids]) => [o, l, ids])
       }

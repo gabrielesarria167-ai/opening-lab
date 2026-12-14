@@ -2,7 +2,7 @@ import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
 import { getOpening } from '../data'
 import { fenAfter, lineMoves } from '../drill/drill'
-import { familyFen, familyOf, openingOf, recognize } from './book'
+import { familyFen, familyOf, recognize, trace } from './book'
 
 const r = (moves: string): ReturnType<typeof recognize> =>
   recognize(moves.split(' ').filter(Boolean))
@@ -74,17 +74,19 @@ describe('opening recognition', () => {
   })
 })
 
-describe('openingOf', () => {
+describe('trace', () => {
   const ruy = ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5']
   const kings = ['Ke7', 'Ke2', 'Ke8', 'Ke1'] // back where they were, without castling: out of book
   it('names a game like recognize', () => {
     const game = [...ruy, ...kings]
-    expect(openingOf(game)).toBeDefined()
-    expect(openingOf(game)).toBe(recognize(game).opening?.name)
-    expect(openingOf([])).toBeUndefined()
+    expect(trace(game).name).toBeDefined()
+    expect(trace(game).name).toBe(recognize(game).opening?.name)
+    expect(trace([])).toEqual({ name: undefined, path: [0] })
   })
-  it('stops replaying after 8 plies out of book', () => {
-    expect(openingOf([...ruy, ...kings, ...kings, 'Zz9'])).toBe(recognize(ruy).opening?.name)
+  it('stops replaying after 8 plies off the book and our lines', () => {
+    const t = trace([...ruy, ...kings, ...kings, 'Zz9'])
+    expect(t.name).toBe(recognize(ruy).opening?.name)
+    expect(t.path).toHaveLength(1 + ruy.length + 8)
   })
 })
 

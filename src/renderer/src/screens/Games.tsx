@@ -4,7 +4,8 @@ import { MistakesCard, Openings, PuzzlesCard, Results } from '../components/Dash
 import PuzzleTrainer from '../components/PuzzleTrainer'
 import Review from '../components/Review'
 import Trainer from '../components/Trainer'
-import { familyOf, openingOf } from '../lib/book'
+import type { Go } from '../lib/route'
+import { familyOf, trace } from '../lib/book'
 import { analyseInBackground, useMistakes, type Mistake } from '../lib/mistakes'
 import {
   loadGames,
@@ -72,7 +73,7 @@ function keep(site: Site, name: string, games: ImportedGame[]): void {
 }
 
 /** My games: a player's recent rated games from chess.com or lichess; one opens in the review. */
-export default function Games(): React.JSX.Element {
+export default function Games({ go }: { go: Go }): React.JSX.Element {
   const [saved] = useState(recall)
   const [site, setSite] = useState<Site>(saved.site)
   const [names, setNames] = useState(saved.names)
@@ -195,8 +196,8 @@ export default function Games(): React.JSX.Element {
     }
   }
 
-  const openings = useMemo(() => games?.map((g) => openingOf(g.moves)), [games])
-  const families = useMemo(() => openings?.map((n) => n && familyOf(n)) ?? [], [openings])
+  const traces = useMemo(() => games?.map((g) => trace(g.moves)) ?? [], [games])
+  const families = useMemo(() => traces.map((t) => t.name && familyOf(t.name)), [traces])
   const has = !!games && games.length > 0 // the tabs and dashboard need games
   const status = loading
     ? progress
@@ -258,7 +259,7 @@ export default function Games(): React.JSX.Element {
           </fieldset>
         )}
         {has && view === 'openings' ? (
-          <Openings games={games} families={families} />
+          <Openings games={games} families={families} traces={traces} go={go} />
         ) : (
           <>
             {has && <Results games={games} capped={games.length >= MAX_GAMES} />}
@@ -375,7 +376,7 @@ export default function Games(): React.JSX.Element {
                 {games.map((g, k) => {
                   const r = RESULT[g.result]
                   const side = g.color === 'white' ? 'White' : 'Black'
-                  const opening = openings?.[k]
+                  const opening = traces[k]?.name
                   const rating = g.opponentRating ? ` (${g.opponentRating})` : ''
                   const acc = g.id in accuracy ? `${Math.round(accuracy[g.id])}%` : ''
                   return (
