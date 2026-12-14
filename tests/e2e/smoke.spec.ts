@@ -223,18 +223,20 @@ test.describe.serial('OpeningLab smoke', () => {
       rules: 'chess',
       rated: true,
       time_class: 'blitz',
-      end_time: 1_790_000_000,
+      end_time: Math.floor(Date.now() / 1000) - 3600, // an hour ago: counts in today's results
       white: { username: 'Alice_K', rating: 1500, result: 'win' },
       black: { username: 'bob', rating: 1480, result: 'resigned' }
     }
-    await app.context().route(`${base}**`, (route) =>
-      route.fulfill({
+    let delay = 0 // ms before the fake answers
+    await app.context().route(`${base}**`, async (route) => {
+      await new Promise((r) => setTimeout(r, delay))
+      await route.fulfill({
         headers: { 'access-control-allow-origin': '*' },
         json: route.request().url().endsWith('archives')
           ? { archives: [`${base}2026/12`] }
           : { games: [game] }
       })
-    )
+    })
     await page
       .getByRole('navigation', { name: 'Main' })
       .getByRole('button', { name: 'My games' })
@@ -242,6 +244,14 @@ test.describe.serial('OpeningLab smoke', () => {
     await page.getByLabel('Username').fill('Alice_K')
     await page.getByRole('button', { name: 'Load games' }).click()
     await expect(status('1 rated game of Alice_K')).toBeVisible()
+    await expect(
+      page.getByText('Alice_K on chess.com · 1 game kept on this computer')
+    ).toBeVisible()
+    const results = page.getByRole('region', { name: 'Results' })
+    await expect(results).toContainText('100% score over 1 game')
+    await page.getByRole('radio', { name: 'Openings' }).check({ force: true })
+    await expect(page.getByText('No opening played 3 times as White yet.')).toBeVisible()
+    await page.getByRole('radio', { name: 'Overview' }).check({ force: true })
     // copy as PGN goes through the real clipboard; put back what was there before
     const clip = (): Promise<string> => app.evaluate(({ clipboard }) => clipboard.readText())
     const before = await clip()
@@ -259,6 +269,15 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(page.getByLabel(/Gemini API key/)).toHaveCount(0) // imported games skip Gemini
     await page.getByRole('button', { name: 'Back to my games' }).click()
     await expect(row).toBeFocused()
+    // kept on this computer: after a restart the games show at once, before the refresh answers
+    delay = 3000
+    await page.reload()
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'My games' })
+      .click()
+    await expect(row).toBeVisible({ timeout: 1000 })
+    await expect(status('1 rated game of Alice_K')).toBeVisible({ timeout: 10_000 })
   })
 
   test('no console errors', async () => {

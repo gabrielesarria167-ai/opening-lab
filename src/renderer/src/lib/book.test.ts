@@ -1,7 +1,8 @@
+import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
 import { getOpening } from '../data'
 import { fenAfter, lineMoves } from '../drill/drill'
-import { recognize } from './book'
+import { familyFen, familyOf, recognize } from './book'
 
 const r = (moves: string): ReturnType<typeof recognize> =>
   recognize(moves.split(' ').filter(Boolean))
@@ -70,5 +71,17 @@ describe('opening recognition', () => {
       inBook: false,
       possible: []
     })
+  })
+})
+
+describe('opening families', () => {
+  it('names the family and finds its first position', () => {
+    expect(familyOf('Sicilian Defense: Najdorf Variation, English Attack')).toBe('Sicilian Defense')
+    const c = new Chess()
+    c.move('e4')
+    c.move('c6')
+    const epd = (f?: string): string | undefined => f?.split(' ').slice(0, 4).join(' ')
+    expect(epd(familyFen('Caro-Kann Defense'))).toBe(epd(c.fen()))
+    expect(familyFen('No Such Opening')).toBeUndefined()
   })
 })
