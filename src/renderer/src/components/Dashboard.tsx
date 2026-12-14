@@ -1,10 +1,11 @@
 // My games' dashboard parts: results by period and the mistakes trainer's card (Overview tab), and
 // favourite openings (Openings tab).
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Side } from '../data/types'
 import { familyFen } from '../lib/book'
 import type { ImportedGame } from '../lib/games'
 import { ANALYSED_GAMES, LEARNED, round, useMistakes, type Mistake } from '../lib/mistakes'
+import { BANDS, nextPuzzle, solvedToday, startPuzzles, usePuzzles } from '../lib/puzzles'
 import { openingsBy, played, score, since, tally, type Period, type Tally } from '../lib/stats'
 import Board from './Board'
 
@@ -157,6 +158,52 @@ export function MistakesCard({
           onClick={() => onPractise(next)}
         >
           Practise
+        </button>
+      </div>
+    </section>
+  )
+}
+
+/** Puzzles: the next lichess puzzle, the band, and today's count. Fetches puzzles when shown. */
+export function PuzzlesCard({
+  rating,
+  onSolve
+}: {
+  rating?: number
+  onSolve: () => void
+}): React.JSX.Element {
+  const s = usePuzzles()
+  useEffect(() => {
+    // the first band comes from the rating; games kept before ratings were read get it on refresh
+    if (rating) void startPuzzles(rating)
+  }, [rating])
+  const p = nextPuzzle(s)
+  const band = BANDS.find((b) => b.band === s?.band)
+  const status = p
+    ? `Band: ${band?.band}, about ${band?.about} · ${solvedToday(s)} solved today${s && s.inRow > 1 ? `, ${s.inRow} in a row` : ''}`
+    : s?.error
+      ? `${s.error} Puzzles need internet the first time.`
+      : 'Fetching puzzles from lichess.org…'
+  return (
+    <section className="card p-4 flex gap-4 items-start" aria-labelledby="puzzles">
+      {p ? (
+        <Board
+          fen={p.fen}
+          orientation={p.fen.split(' ')[1] === 'w' ? 'white' : 'black'}
+          size={128}
+        />
+      ) : (
+        <div className="size-32 shrink-0 rounded-lg bg-panel-2" aria-hidden />
+      )}
+      <div className="min-w-0 space-y-2">
+        <h2 id="puzzles" className="font-display text-xl">
+          Puzzles
+        </h2>
+        <p className="text-muted text-sm" role="status">
+          {status}
+        </p>
+        <button className="btn btn-secondary" disabled={!p} onClick={onSolve}>
+          Solve puzzles
         </button>
       </div>
     </section>

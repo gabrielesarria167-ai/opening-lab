@@ -239,6 +239,22 @@ test.describe.serial('OpeningLab smoke', () => {
           : { games: [game] }
       })
     })
+    // puzzles start with the Overview: a fake lichess answer with one real puzzle (public domain)
+    await app.context().route('https://lichess.org/api/puzzle/**', (route) =>
+      route.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        json: {
+          puzzles: [
+            {
+              game: {
+                pgn: 'e4 e6 Nc3 d5 f4 Nc6 Nf3 dxe4 Nxe4 Nf6 Nf2 Bc5 g3 O-O Bg2 Bxf2+ Kxf2 Ng4+ Kg1 Nd4 h3 Nxf3+ Bxf3'
+              },
+              puzzle: { id: 'SKKa4', rating: 1186, solution: ['d8d4', 'g1f1', 'd4f2'] }
+            }
+          ]
+        }
+      })
+    )
     await page
       .getByRole('navigation', { name: 'Main' })
       .getByRole('button', { name: 'My games' })
@@ -298,6 +314,24 @@ test.describe.serial('OpeningLab smoke', () => {
       .click()
     await expect(row).toBeVisible({ timeout: 1000 })
     await expect(status('1 rated game of Alice_K')).toBeVisible({ timeout: 10_000 })
+  })
+
+  test('puzzles: a lichess puzzle is solved move by move', async () => {
+    const card = page.getByRole('region', { name: 'Puzzles' })
+    await expect(card.getByRole('status')).toHaveText('Band: normal, about 1500 · 0 solved today') // from a 1500 game
+    await card.getByRole('button', { name: 'Solve puzzles' }).click()
+    await expect(page.getByText('Find the best move for Black.')).toBeVisible()
+    const line =
+      'e4 e6 Nc3 d5 f4 Nc6 Nf3 dxe4 Nxe4 Nf6 Nf2 Bc5 g3 O-O Bg2 Bxf2+ Kxf2 Ng4+ Kg1 Nd4 h3 Nxf3+ Bxf3'.split(
+        ' '
+      )
+    await play(23, 'Qd4+', line)
+    await expect(comment('Best move · 12...Qd4+')).toBeVisible()
+    await expect(sq('d4').getByRole('button')).toBeEnabled({ timeout: 3000 }) // White answered 13.Kf1
+    await play(25, 'Qf2#', [...line, 'Qd4+', 'Kf1'])
+    await expect(comment('Solved · 13...Qf2#')).toBeVisible()
+    await page.getByRole('button', { name: 'Back to my games' }).click()
+    await expect(card.getByRole('status')).toContainText('1 solved today')
   })
 
   test('no console errors', async () => {

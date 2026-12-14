@@ -1,6 +1,7 @@
 import { Copy, Import } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MistakesCard, Openings, Results } from '../components/Dashboard'
+import { MistakesCard, Openings, PuzzlesCard, Results } from '../components/Dashboard'
+import PuzzleTrainer from '../components/PuzzleTrainer'
 import Review from '../components/Review'
 import Trainer from '../components/Trainer'
 import { familyOf, openingOf } from '../lib/book'
@@ -84,7 +85,8 @@ export default function Games(): React.JSX.Element {
   const [error, setError] = useState<LoadError | null>(null)
   const [cooldown, setCooldown] = useState(false) // after a 429, both APIs ask for a minute's wait
   const [open, setOpen] = useState<ImportedGame | null>(null)
-  const [training, setTraining] = useState<Mistake[] | null>(null) // a round, fixed when it starts
+  // a round of mistakes, fixed when it starts, or puzzles
+  const [training, setTraining] = useState<Mistake[] | 'puzzles' | null>(null)
   const [copied, setCopied] = useState('') // outcome of the last PGN copy
   const ctrl = useRef<AbortController | null>(null)
   const timer = useRef<number | undefined>(undefined)
@@ -216,8 +218,11 @@ export default function Games(): React.JSX.Element {
           imported={{ opponent: open.opponent, site: SITE_NAME[open.site], url: open.url }}
         />
       )}
-      {training && games && (
-        <Trainer round={training} games={games} onBack={() => setTraining(null)} />
+      {training === 'puzzles' ? (
+        <PuzzleTrainer onBack={() => setTraining(null)} />
+      ) : (
+        training &&
+        games && <Trainer round={training} games={games} onBack={() => setTraining(null)} />
       )}
       <div className="max-w-5xl mx-auto space-y-4" hidden={!!open || !!training}>
         <div>
@@ -264,6 +269,13 @@ export default function Games(): React.JSX.Element {
                   onPractise={(r) => {
                     document.querySelector('main')?.scrollTo(0, 0)
                     setTraining(r)
+                  }}
+                />
+                <PuzzlesCard
+                  rating={games.find((g) => g.rating)?.rating}
+                  onSolve={() => {
+                    document.querySelector('main')?.scrollTo(0, 0)
+                    setTraining('puzzles')
                   }}
                 />
               </div>
