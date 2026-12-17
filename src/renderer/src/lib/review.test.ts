@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
-import { accuracyOf, numbered, pieces, reviewMove } from './review'
+import { accuracyOf, boardFacts, numbered, pieceList, pieces, reviewMove } from './review'
 
 const fen = (moves: string): string => {
   const c = new Chess()
@@ -96,5 +96,26 @@ describe('reviewMove', () => {
     )
     expect(mate).toMatchObject({ verdict: 'best', text: 'Checkmate.' })
     expect(accuracyOf([best, mate])).toBeCloseTo(100, 0)
+  })
+})
+
+describe('boardFacts', () => {
+  it('names a piece left undefended and the defence the move cut off', () => {
+    // 1...Nd7 blocks the queen on d8 from the bishop on d6, which the queen on e6 attacks
+    const f = boardFacts('1n1q3k/8/3bQ3/8/8/8/8/6K1 b - - 0 1', 'Nd7', ['Qxd6'], ['Nc6'])
+    expect(f).toContain(
+      'the bishop on d6 (attacked by the queen on e6 and undefended; before 1...Nd7 it was defended by the queen on d8)'
+    )
+    expect(f).toContain('The answer 2.Qxd6 captures the bishop on d6')
+  })
+  it('names a defended piece attacked by a cheaper one, and what the better move does', () => {
+    const f = boardFacts('6k1/1p6/2p5/8/8/8/2Q5/2R3K1 w - - 0 1', 'Qxc6', ['bxc6'], ['Qc4'])
+    expect(f).toContain('the queen on c6 (attacked by the cheaper pawn on b7)')
+    expect(f).toContain('The answer 1...bxc6 captures the queen on c6.')
+  })
+  it('lists the pieces in words', () => {
+    expect(pieceList('6k1/1p6/2p5/8/8/8/2Q5/2R3K1 w - - 0 1')).toBe(
+      'White: Kg1 Qc2 Rc1. Black: Kg8, pawns b7 c6.'
+    )
   })
 })

@@ -1,15 +1,17 @@
-import { Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { cachedGame, explainGame, getKey, setKey, type GameFacts } from '../lib/gemini'
+import { cachedGame, explainGame, getKey, setKey, type GameFacts, type Said } from '../lib/gemini'
 
-/** Gemini's explanations for the whole game: one request once `facts` is ready (the Stockfish
- *  analysis is done). Asks for the user's API key the first time. */
+/** The Cat's explanations for the whole game, written by Gemini: one request once `facts` is ready
+ *  (the Stockfish analysis is done). Asks for the user's API key the first time. */
 export default function GeminiExplain({
   facts,
-  onExplained
+  onExplained,
+  onWriting
 }: {
   facts: GameFacts | null
-  onExplained: (byPly: Record<number, string>) => void
+  onExplained: (byPly: Record<number, Said>) => void
+  /** true while Gemini writes, so the cards show The Cat thinking */
+  onWriting: (writing: boolean) => void
 }): React.JSX.Element | null {
   const [key, setKeyState] = useState(getKey)
   const [draft, setDraft] = useState('')
@@ -21,19 +23,27 @@ export default function GeminiExplain({
   useEffect(() => {
     if (!ready || !key) return
     let stale = false
-    const got = (byPly: Record<number, string>): void => {
+    const got = (byPly: Record<number, Said>): void => {
       if (stale) return
       setDone(true)
+      onWriting(false)
       onExplained(byPly)
     }
     const hit = cachedGame(facts)
     if (hit) got(hit)
-    else
+    else {
+      onWriting(true)
       explainGame(facts, key)
         .then(got)
-        .catch((e) => !stale && setError(e instanceof Error ? e.message : String(e)))
+        .catch((e) => {
+          if (stale) return
+          onWriting(false)
+          setError(e instanceof Error ? e.message : String(e))
+        })
+    }
     return () => {
       stale = true
+      onWriting(false)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- facts is rebuilt each render; ready/key/attempt say when to ask
   }, [ready, key, attempt])
@@ -54,7 +64,7 @@ export default function GeminiExplain({
         }}
       >
         <label htmlFor="gemini-key" className="block text-muted">
-          Explain your moves with Gemini: paste your Gemini API key.{' '}
+          The Cat explains your moves with Google&apos;s Gemini: paste your Gemini API key.{' '}
           <a
             className="text-accent underline"
             href="https://aistudio.google.com/apikey"
@@ -78,7 +88,8 @@ export default function GeminiExplain({
           </button>
         </div>
         <p className="text-xs text-muted">
-          The key stays on this computer. After each game, its moves are sent to Google once.
+          The key stays on this computer. Each game you review, and each position you miss for good
+          in Puzzles or Fix your mistakes, is sent to Google once.
         </p>
       </form>
     )
@@ -86,15 +97,14 @@ export default function GeminiExplain({
   return (
     <div className="space-y-2 text-sm">
       <div className="flex gap-2 items-center flex-wrap">
-        <Sparkles size={16} aria-hidden="true" className="text-muted" />
         <span className="text-muted" role="status">
           {error
-            ? 'Gemini could not explain the game.'
+            ? 'The Cat could not explain the game.'
             : done
-              ? 'Gemini explained your moves: step through the game to read them.'
+              ? 'The Cat explained your moves: step through the game to read them.'
               : ready
-                ? 'Gemini is writing the explanations…'
-                : 'Gemini will explain your moves when the analysis is done.'}
+                ? 'The Cat is reading your game…'
+                : 'The Cat explains your moves when the analysis is done.'}
         </span>
         <button className="btn btn-ghost text-sm" onClick={() => save('')}>
           Remove key
@@ -102,7 +112,7 @@ export default function GeminiExplain({
       </div>
       {error && (
         <div className="feedback-mistake p-3 space-y-2" role="alert">
-          <p>Gemini: {error}</p>
+          <p>{error}</p>
           <button
             className="btn btn-secondary"
             onClick={() => {

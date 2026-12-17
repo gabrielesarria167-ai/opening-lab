@@ -1,7 +1,7 @@
 // Game review: rates a move from two Stockfish analyses (before and after it) and explains it in
 // words from the engine's lines: what the reply wins or threatens, and what the best move did.
 // Pure (no engine calls), so it can be unit tested.
-import { Chess, type Color, type PieceSymbol } from 'chess.js'
+import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js'
 import type { Analysis } from '../engine'
 
 export type Verdict = 'book' | 'best' | 'excellent' | 'good' | 'inaccuracy' | 'mistake' | 'blunder'
@@ -35,6 +35,12 @@ export function pieces(list: PieceSymbol[]): string {
   })
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]
 }
+
+/** White-POV eval as "+0.4" or "M3" / "-M3". */
+export const fmtEval = (cp: number): string =>
+  isMate(cp)
+    ? `${cp < 0 ? '-' : ''}M${mateIn(cp)}`
+    : `${cp >= 0 ? '+' : ''}${(cp / 100).toFixed(1)}`
 
 /** "12...Bxf3 13.gxf3 Qxd4" for `sans` played from `fen`. */
 export function numbered(fen: string, sans: string[]): string {
@@ -90,6 +96,90 @@ function threat(fen: string, san: string): string | null {
     hit.length ? `attacks your ${hit.join(' and your ')}` : ''
   ].filter(Boolean)
   return parts.length ? parts.join(' and ') : null
+}
+
+type Man = { square: Square; type: PieceSymbol; color: Color }
+const other = (c: Color): Color => (c === 'w' ? 'b' : 'w')
+const worth = (p: PieceSymbol): number => (p === 'k' ? 99 : VALUE[p])
+const men = (g: Chess, col: Color): Man[] =>
+  g
+    .board()
+    .flat()
+    .filter((p): p is Man => !!p && p.color === col && p.type !== 'k')
+const at = (g: Chess, sq: Square): string => `${NAME[g.get(sq)!.type]} on ${sq}`
+const list = (g: Chess, sqs: Square[]): string => sqs.map((s) => at(g, s)).join(', ')
+
+/** What `san` does from `fen`: captures, check, and the pieces it then attacks that are undefended
+ *  or worth more than it; '' if nothing. */
+function does(fen: string, san: string): string {
+  const g = new Chess(fen)
+  const m = g.move(san)
+  const hit = men(g, other(m.color))
+    .filter(
+      (p) =>
+        g.attackers(p.square, m.color).includes(m.to) &&
+        (!g.attackers(p.square, p.color).length || worth(p.type) > worth(m.piece))
+    )
+    .map((p) => p.square)
+  const parts = [
+    m.captured && `captures the ${NAME[m.captured]} on ${m.to}`,
+    g.inCheck() && 'gives check',
+    hit.length > 0 && `attacks the ${list(g, hit)}`
+  ].filter(Boolean)
+  return parts.length ? `${numbered(fen, [san])} ${parts.join(', ')}.` : ''
+}
+
+/**
+ * Exact facts for the coach about `san` played from `fen`, so the language model need not work out
+ * what defends what: the pieces it leaves in danger (attacked and undefended, with the defence it
+ * took away, or attacked by a cheaper piece), then what the opponent's answer `reply[0]` and the
+ * better move `best[0]` capture, check or attack.
+ */
+export function boardFacts(fen: string, san: string, reply: string[], best: string[]): string {
+  const before = new Chess(fen)
+  const me = before.turn()
+  const g = new Chess(fen)
+  const mv = g.move(san)
+  const move = numbered(fen, [san])
+  const by = (p: Man): Square[] => g.attackers(p.square, other(me))
+  const cheaper = (p: Man): Square[] => by(p).filter((sq) => worth(g.get(sq)!.type) < worth(p.type))
+  const was = (p: Man): Square[] => (p.square === mv.to ? [] : before.attackers(p.square, me))
+  const why = (p: Man): string =>
+    g.attackers(p.square, me).length
+      ? `attacked by the cheaper ${list(g, cheaper(p))}`
+      : `attacked by the ${list(g, by(p))} and undefended${was(p).length ? `; before ${move} it was defended by the ${list(before, was(p))}` : ''}`
+  const loose = men(g, me).filter(
+    (p) => by(p).length > 0 && (!g.attackers(p.square, me).length || cheaper(p).length > 0)
+  )
+  const out: string[] = []
+  if (loose.length)
+    out.push(
+      `After ${move}, in danger: ${loose.map((p) => `the ${at(g, p.square)} (${why(p)})`).join('; ')}.`
+    )
+  const answer = reply[0] && does(g.fen(), reply[0])
+  if (answer) out.push(`The answer ${answer}`)
+  const better = best[0] && best[0] !== san && does(fen, best[0])
+  if (better) out.push(`The better move ${better}`)
+  return out.join(' ')
+}
+
+/** "White: Kg1 Qd1 Rf1, pawns a2 b2. Black: …": the position in words, for the coach. */
+export function pieceList(fen: string): string {
+  const g = new Chess(fen)
+  const side = (col: Color): string => {
+    const all = g
+      .board()
+      .flat()
+      .filter((p): p is Man => !!p && p.color === col)
+    all.sort(
+      (a, b) =>
+        'kqrbnp'.indexOf(a.type) - 'kqrbnp'.indexOf(b.type) || a.square.localeCompare(b.square)
+    )
+    const big = all.filter((p) => p.type !== 'p').map((p) => p.type.toUpperCase() + p.square)
+    const pawns = all.filter((p) => p.type === 'p').map((p) => p.square)
+    return big.join(' ') + (pawns.length ? `, pawns ${pawns.join(' ')}` : '')
+  }
+  return `White: ${side('w')}. Black: ${side('b')}.`
 }
 
 const winsPhrase = (x: { won: PieceSymbol[]; lost: PieceSymbol[] }): string =>

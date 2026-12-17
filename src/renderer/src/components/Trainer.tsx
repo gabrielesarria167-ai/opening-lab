@@ -3,12 +3,21 @@ import { ArrowLeft, ArrowRight, Target } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { analyse } from '../engine'
 import type { ImportedGame } from '../lib/games'
+import { explainMiss, getKey, type Said } from '../lib/gemini'
 import { found as record, LEARNED, type Mistake } from '../lib/mistakes'
-import { numbered, reviewMove } from '../lib/review'
+import { boardFacts, fmtEval, numbered, reviewMove } from '../lib/review'
 import Board, { type Move } from './Board'
+import Cat, { type Mood } from './Cat'
 import Comment, { type CommentKind } from './Comment'
 
-type Outcome = { kind: CommentKind; title: string; body: string; done: boolean; ok: boolean }
+type Outcome = {
+  kind: CommentKind
+  title: string
+  body: string
+  done: boolean
+  ok: boolean
+  mood?: Mood
+}
 const day = (t: number): string =>
   new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 
@@ -29,6 +38,10 @@ export default function Trainer({
   const [checking, setChecking] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [found, setFound] = useState(0)
+  // The Cat's explanation after the final miss
+  const [said, setSaid] = useState<Said | null>(null)
+  const [writing, setWriting] = useState(false)
+  const [note, setNote] = useState('')
   const tok = useRef(0)
 
   const m = round[i] as Mistake | undefined
@@ -73,7 +86,9 @@ export default function Trainer({
     setChecking(true)
     setOutcome(null)
     try {
-      const r = reviewMove(m.fen, san, await analyse(m.fen), await analyse(c.fen()))
+      const a0 = await analyse(m.fen)
+      const a1 = await analyse(c.fen())
+      const r = reviewMove(m.fen, san, a0, a1)
       if (t !== tok.current) return
       const ok = r.verdict === 'best' || r.verdict === 'excellent' || r.verdict === 'good'
       const move = numbered(m.fen, [san])
@@ -88,7 +103,8 @@ export default function Trainer({
           title: `Found · ${move}`,
           body: `${r.verdict === 'best' ? "The engine's top choice." : `Good too. The engine's choice was ${numbered(m.fen, [r.best!])}.`} ${tries ? 'It counts when found at the first try.' : times >= LEARNED ? `Learned: found ${LEARNED} times.` : `Found ${times} of ${LEARNED} times.`}`,
           done: true,
-          ok: true
+          ok: true,
+          mood: 'approving'
         })
       } else if (tries === 0) {
         // one more try before the answer (decided 2026-12-14)
@@ -98,7 +114,8 @@ export default function Trainer({
           title: `Not ${move}`,
           body: "That doesn't fix it. One more try.",
           done: false,
-          ok: false
+          ok: false,
+          mood: 'skeptical'
         })
         setTimeout(() => t === tok.current && setTried(null), 1200)
       } else {
@@ -107,8 +124,32 @@ export default function Trainer({
           title: `Not this time · ${move}`,
           body: r.text,
           done: true,
-          ok: false
+          ok: false,
+          mood: r.verdict === 'blunder' ? 'stern' : 'unimpressed'
         })
+        // The Cat explains the miss: one Gemini request per position and move, kept
+        const key = getKey()
+        if (key) {
+          setWriting(true)
+          explainMiss(
+            {
+              setting: `Fix your mistakes: a position from the player's own game, where they played ${played}, ${m.verdict === 'blunder' ? 'a blunder' : 'a mistake'}.`,
+              game: numbered(new Chess().fen(), g.moves.slice(0, m.ply)),
+              player: side === 'white' ? 'White' : 'Black',
+              fen: m.fen,
+              tried: move,
+              evalAfter: fmtEval(a1.cp),
+              refutation: numbered(c.fen(), a1.pv.slice(0, 6)),
+              better: numbered(m.fen, a0.pv.slice(0, 6)),
+              evalBetter: fmtEval(a0.cp),
+              board: boardFacts(m.fen, san, a1.pv, a0.pv)
+            },
+            key
+          )
+            .then((x) => t === tok.current && setSaid(x))
+            .catch((e) => t === tok.current && setNote(e instanceof Error ? e.message : String(e)))
+            .finally(() => t === tok.current && setWriting(false))
+        }
       }
     } catch {
       if (t === tok.current)
@@ -130,6 +171,9 @@ export default function Trainer({
     setTries(0)
     setTried(null)
     setOutcome(null)
+    setSaid(null)
+    setWriting(false)
+    setNote('')
   }
   const answer = outcome?.done && !outcome.ok ? new Chess(m.fen).move(m.best) : null
 
@@ -152,7 +196,8 @@ export default function Trainer({
             Position {i + 1} of {round.length} · against {g.opponent}, {day(g.playedAt)}
           </p>
         </div>
-        <div className="card p-4" aria-live="polite">
+        <div className={`card p-4 ${outcome ? '' : 'has-cat'}`} aria-live="polite">
+          {!outcome && <Cat mood={checking ? 'thinking' : 'attentive'} />}
           <p className="font-bold flex items-center gap-2">
             <Target size={18} aria-hidden="true" className="text-accent" />
             <span>
@@ -167,7 +212,15 @@ export default function Trainer({
         </div>
         {checking && <Comment role="status" kind="engine" title="Checking with the engine…" />}
         {outcome && (
-          <Comment role="status" kind={outcome.kind} title={outcome.title} body={outcome.body} />
+          <Comment
+            role="status"
+            kind={outcome.kind}
+            title={outcome.title}
+            body={said?.short ?? outcome.body}
+            more={said?.more}
+            cat={writing ? 'thinking' : outcome.mood}
+            foot={writing ? 'The Cat is thinking…' : note || undefined}
+          />
         )}
         {answer && (
           <p className="text-sm text-muted">

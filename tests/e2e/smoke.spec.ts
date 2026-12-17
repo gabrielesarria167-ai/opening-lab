@@ -184,6 +184,8 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(page.getByText(/^Accuracy \d+%$/)).toBeVisible({ timeout: 20_000 })
     await page.keyboard.press('ArrowRight')
     await expect(page.locator('.comment-title', { hasText: '1.e4 is a book move' })).toBeVisible()
+    // The Cat peeks over the verdict card, with the verdict's face
+    await expect(page.locator('.has-cat > svg.cat[data-mood="approving"]')).toBeVisible()
     // optional Gemini explanations ask for the user's own key first
     await expect(page.getByLabel(/Gemini API key/)).toBeVisible()
     await page.getByRole('button', { name: 'Back to game' }).click()
@@ -307,7 +309,7 @@ test.describe.serial('OpeningLab smoke', () => {
     await row.click()
     await expect(page.getByRole('heading', { level: 1, name: 'Game review' })).toBeVisible()
     await expect(page.getByText(/^OpeningLab accuracy \d+%$/)).toBeVisible({ timeout: 20_000 })
-    await expect(page.getByLabel(/Gemini API key/)).toHaveCount(0) // imported games skip Gemini
+    await expect(page.getByLabel(/Gemini API key/)).toBeVisible() // The Cat explains imported games too
     await page.getByRole('button', { name: 'Back to my games' }).click()
     await expect(row).toBeFocused()
     // kept on this computer: the app loads them again when it opens, and until that answers the
@@ -337,6 +339,7 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(card.getByRole('status')).toHaveText('Band: normal, about 1500 · 0 solved today') // from a 1500 game
     await card.getByRole('button', { name: 'Solve puzzles' }).click()
     await expect(page.getByText('Find the best move for Black.')).toBeVisible()
+    await expect(page.locator('.has-cat > svg.cat[data-mood="attentive"]')).toBeVisible()
     const line =
       'e4 e6 Nc3 d5 f4 Nc6 Nf3 dxe4 Nxe4 Nf6 Nf2 Bc5 g3 O-O Bg2 Bxf2+ Kxf2 Ng4+ Kg1 Nd4 h3 Nxf3+ Bxf3'.split(
         ' '
@@ -346,6 +349,7 @@ test.describe.serial('OpeningLab smoke', () => {
     await expect(sq('d4').getByRole('button')).toBeEnabled({ timeout: 3000 }) // White answered 13.Kf1
     await play(25, 'Qf2#', [...line, 'Qd4+', 'Kf1'])
     await expect(comment('Solved · 13...Qf2#')).toBeVisible()
+    await expect(page.locator('.has-cat > svg.cat[data-mood="impressed"]')).toBeVisible()
     await page.getByRole('button', { name: 'Back to my games' }).click()
     await expect(card.getByRole('status')).toContainText('1 solved today')
   })
