@@ -1,38 +1,67 @@
 import { Chess } from 'chess.js'
-import { ArrowLeft, Sparkles } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { analyse, type Analysis } from '../engine'
 import { isSideMove } from '../drill/drill'
 import { bookNames, positions, rate } from '../lib/analysis'
 import { recognize } from '../lib/book'
-import { accuracyOf, numbered, type Verdict } from '../lib/review'
+import { accuracyOf, boardFacts, fmtEval, numbered, type Verdict } from '../lib/review'
 import type { Side } from '../data/types'
-import type { GameFacts } from '../lib/gemini'
+import type { GameFacts, Said } from '../lib/gemini'
+import type { Mood } from './Cat'
 import Board from './Board'
 import Comment, { type CommentKind } from './Comment'
 import GeminiExplain from './GeminiExplain'
 import MoveList from './MoveList'
 import PlyNav from './PlyNav'
 
-const META: Record<Verdict, { label: string; is: string; kind: CommentKind; color: string }> = {
-  book: { label: 'Book', is: 'a book move', kind: 'book', color: 'text-[color:var(--book)]' },
-  best: { label: 'Best', is: 'the best move', kind: 'good', color: 'text-good' },
-  excellent: { label: 'Excellent', is: 'excellent', kind: 'good', color: 'text-good' },
-  good: { label: 'Good', is: 'good', kind: 'good', color: 'text-good' },
-  inaccuracy: { label: 'Inaccuracy', is: 'an inaccuracy', kind: 'dubious', color: 'text-dubious' },
-  mistake: { label: 'Mistake', is: 'a mistake', kind: 'mistake', color: 'text-mistake' },
-  blunder: { label: 'Blunder', is: 'a blunder', kind: 'mistake', color: 'text-mistake' }
+const META: Record<
+  Verdict,
+  { label: string; is: string; kind: CommentKind; color: string; mood: Mood }
+> = {
+  book: {
+    label: 'Book',
+    is: 'a book move',
+    kind: 'book',
+    color: 'text-[color:var(--book)]',
+    mood: 'approving'
+  },
+  best: { label: 'Best', is: 'the best move', kind: 'good', color: 'text-good', mood: 'impressed' },
+  excellent: {
+    label: 'Excellent',
+    is: 'excellent',
+    kind: 'good',
+    color: 'text-good',
+    mood: 'approving'
+  },
+  good: { label: 'Good', is: 'good', kind: 'good', color: 'text-good', mood: 'approving' },
+  inaccuracy: {
+    label: 'Inaccuracy',
+    is: 'an inaccuracy',
+    kind: 'dubious',
+    color: 'text-dubious',
+    mood: 'skeptical'
+  },
+  mistake: {
+    label: 'Mistake',
+    is: 'a mistake',
+    kind: 'mistake',
+    color: 'text-mistake',
+    mood: 'unimpressed'
+  },
+  blunder: {
+    label: 'Blunder',
+    is: 'a blunder',
+    kind: 'mistake',
+    color: 'text-mistake',
+    mood: 'stern'
+  }
 }
 const GLYPH: Partial<Record<Verdict, string>> = { inaccuracy: '?!', mistake: '?', blunder: '??' }
 
-/** White-POV eval as "+0.4" or "M3" / "-M3". */
-const fmtEval = (cp: number): string =>
-  Math.abs(cp) > 90000
-    ? `${cp < 0 ? '-' : ''}M${Math.ceil((100000 - Math.abs(cp)) / 2)}`
-    : `${cp >= 0 ? '+' : ''}${(cp / 100).toFixed(1)}`
-
-/** Post-game review: Stockfish analyses every position from `from` on and rates `color`'s moves.
- *  `imported` marks a game from chess.com or lichess (My games): no Gemini, the opponent by name. */
+/** Post-game review: Stockfish analyses every position from `from` on and rates `color`'s moves,
+ *  and The Cat explains them with Gemini. `imported` marks a game from chess.com or lichess (My
+ *  games): the opponent by name. */
 export default function Review({
   moves,
   color,
@@ -50,7 +79,8 @@ export default function Review({
   const [analyses, setAnalyses] = useState<Record<number, Analysis>>({})
   const [failed, setFailed] = useState(false)
   const [ply, setPly] = useState(from)
-  const [explanations, setExplanations] = useState<Record<number, string>>({})
+  const [explanations, setExplanations] = useState<Record<number, Said>>({})
+  const [writing, setWriting] = useState(false)
 
   useEffect(() => {
     let stale = false
@@ -81,20 +111,24 @@ export default function Review({
       game: numbered(fens[0], moves),
       opening: recognize(moves).opening?.name,
       player: color === 'white' ? 'White' : 'Black',
-      moves: Object.entries(reviews).map(([k, r]) => {
-        const i = +k
-        return {
-          ply: i,
-          fen: fens[i],
-          move: numbered(fens[i], [moves[i]]),
-          verdict: META[r.verdict].label,
-          evalBefore: fmtEval(analyses[i].cp),
-          evalAfter: fmtEval(analyses[i + 1].cp),
-          bestLine: numbered(fens[i], analyses[i].pv.slice(0, 6)),
-          reply: numbered(fens[i + 1], analyses[i + 1].pv.slice(0, 6)),
-          summary: r.text
-        }
-      })
+      // book moves get no explanation
+      moves: Object.entries(reviews)
+        .filter(([, r]) => r.verdict !== 'book')
+        .map(([k, r]) => {
+          const i = +k
+          return {
+            ply: i,
+            fen: fens[i],
+            move: numbered(fens[i], [moves[i]]),
+            verdict: META[r.verdict].label,
+            evalBefore: fmtEval(analyses[i].cp),
+            evalAfter: fmtEval(analyses[i + 1].cp),
+            bestLine: numbered(fens[i], analyses[i].pv.slice(0, 6)),
+            reply: numbered(fens[i + 1], analyses[i + 1].pv.slice(0, 6)),
+            summary: r.text,
+            board: boardFacts(fens[i], moves[i], analyses[i + 1].pv, analyses[i].pv)
+          }
+        })
     }
   }, [done, fens, moves, color, reviews, analyses])
   const rs = Object.values(reviews)
@@ -163,7 +197,7 @@ export default function Review({
                 </li>
               ))}
           </ul>
-          {!imported && <GeminiExplain facts={facts} onExplained={setExplanations} />}
+          <GeminiExplain facts={facts} onExplained={setExplanations} onWriting={setWriting} />
         </div>
         <div aria-live="polite">
           {i < from ? (
@@ -176,7 +210,10 @@ export default function Review({
             <Comment
               kind={META[r.verdict].kind}
               title={`${numbered(fens[i], [moves[i]])} is ${META[r.verdict].is}`}
-              body={r.text}
+              body={explanations[i]?.short ?? r.text}
+              more={explanations[i]?.more}
+              cat={writing && r.verdict !== 'book' ? 'thinking' : META[r.verdict].mood}
+              foot={writing && r.verdict !== 'book' ? 'The Cat is thinking…' : undefined}
             />
           ) : isSideMove(i, color) ? (
             <p className="text-muted">Analyzing this move…</p>
@@ -184,15 +221,6 @@ export default function Review({
             <Comment
               kind="opponent"
               title={`${numbered(fens[i], [moves[i]])} (${imported?.opponent ?? 'engine'})`}
-            />
-          )}
-          {r && explanations[i] && (
-            <Comment
-              kind="info"
-              icon={Sparkles}
-              title="Gemini's explanation"
-              body={explanations[i]}
-              className="mt-2"
             />
           )}
           {evalNow && <p className="text-sm text-muted mt-2">Evaluation: {fmtEval(evalNow.cp)}</p>}

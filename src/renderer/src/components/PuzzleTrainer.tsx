@@ -1,12 +1,24 @@
 import { Chess, type Move as Played } from 'chess.js'
 import { ArrowLeft, ArrowRight, ExternalLink, Target } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { analyse } from '../engine'
+import { explainMiss, getKey, type Said } from '../lib/gemini'
 import { BANDS, finish, nextPuzzle, usePuzzles, solvedToday, type Puzzle } from '../lib/puzzles'
-import { numbered } from '../lib/review'
+import { boardFacts, fmtEval, numbered } from '../lib/review'
 import Board, { type Move } from './Board'
+import Cat, { type Mood } from './Cat'
 import Comment, { type CommentKind } from './Comment'
 
-type Outcome = { kind: CommentKind; title: string; body: string; done: boolean; ok?: boolean }
+type Outcome = {
+  kind: CommentKind
+  title: string
+  body: string
+  done: boolean
+  ok?: boolean
+  mood: Mood
+  /** the band change, kept when The Cat's text replaces the body */
+  band?: string
+}
 const play = (c: Chess, uci: string): Played =>
   c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
 const turn = (fen: string): 'white' | 'black' => (fen.split(' ')[1] === 'w' ? 'white' : 'black')
@@ -23,6 +35,10 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
   const [tried, setTried] = useState<{ fen: string; from: string; to: string } | null>(null)
   const [replying, setReplying] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
+  // The Cat's explanation after the final miss
+  const [said, setSaid] = useState<Said | null>(null)
+  const [writing, setWriting] = useState(false)
+  const [note, setNote] = useState('')
   const tok = useRef(0)
   useEffect(() => () => void tok.current++, []) // no reply after leaving
 
@@ -36,6 +52,9 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
     setTried(null)
     setReplying(false)
     setOutcome(null)
+    setSaid(null)
+    setWriting(false)
+    setNote('')
   }
   const band = BANDS.find((b) => b.band === s?.band)
   const moved = (m: 'up' | 'down' | null): string => {
@@ -97,7 +116,8 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
         kind: 'dubious',
         title: `Not ${move}`,
         body: "That's not it. One more try.",
-        done: false
+        done: false,
+        mood: 'skeptical'
       })
       setTimeout(() => t === tok.current && setTried(null), 1200)
       return
@@ -110,10 +130,40 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
       setOutcome({
         kind: 'mistake',
         title: 'Not this time',
-        body: `The solution: ${numbered(fen, line)}.${moved(finish(p, false))}`,
+        body: `The solution: ${numbered(fen, line)}.`,
+        band: moved(finish(p, false)),
         done: true,
-        ok: false
+        ok: false,
+        mood: r.isCheckmate() ? 'stern' : 'unimpressed' // a missed mate
       })
+      // The Cat explains the miss: Stockfish's answer to the move, then one Gemini request, kept
+      const key = getKey()
+      if (key) {
+        setWriting(true)
+        const at = fen
+        const after = c.fen()
+        ;(async () => {
+          const a0 = await analyse(at)
+          const a1 = await analyse(after)
+          return explainMiss(
+            {
+              setting: `A lichess puzzle rated ${p.rating}.`,
+              player: side === 'white' ? 'White' : 'Black',
+              fen: at,
+              tried: move,
+              evalAfter: fmtEval(a1.cp),
+              refutation: numbered(after, a1.pv.slice(0, 6)),
+              better: numbered(at, line),
+              evalBetter: fmtEval(a0.cp),
+              board: boardFacts(at, m.san, a1.pv, line)
+            },
+            key
+          )
+        })()
+          .then((x) => t === tok.current && setSaid(x))
+          .catch((e) => t === tok.current && setNote(e instanceof Error ? e.message : String(e)))
+          .finally(() => t === tok.current && setWriting(false))
+      }
       return
     }
     setTried(null)
@@ -126,11 +176,18 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
         title: first ? `Solved · ${move}` : `Solved at the second try · ${move}`,
         body: `${first ? 'Well found.' : 'Only a first-try solve counts toward the band.'}${moved(finish(p, first))}`,
         done: true,
-        ok: true
+        ok: true,
+        mood: first ? 'impressed' : 'approving'
       })
       return
     }
-    setOutcome({ kind: 'good', title: `Best move · ${move}`, body: 'Keep going.', done: false })
+    setOutcome({
+      kind: 'good',
+      title: `Best move · ${move}`,
+      body: 'Keep going.',
+      done: false,
+      mood: 'approving'
+    })
     setReplying(true)
     setTimeout(() => {
       if (t !== tok.current) return
@@ -166,7 +223,8 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
             {s && s.inRow > 1 && `, ${s.inRow} in a row`}
           </p>
         </div>
-        <div className="card p-4" aria-live="polite">
+        <div className={`card p-4 ${outcome ? '' : 'has-cat'}`} aria-live="polite">
+          {!outcome && <Cat mood="attentive" />}
           <p className="font-bold flex items-center gap-2">
             <Target size={18} aria-hidden="true" className="text-accent" />
             <span>Find the best move for {side === 'white' ? 'White' : 'Black'}.</span>
@@ -185,7 +243,15 @@ export default function PuzzleTrainer({ onBack }: { onBack: () => void }): React
           </p>
         </div>
         {outcome && (
-          <Comment role="status" kind={outcome.kind} title={outcome.title} body={outcome.body} />
+          <Comment
+            role="status"
+            kind={outcome.kind}
+            title={outcome.title}
+            body={(said?.short ?? outcome.body) + (outcome.band ?? '')}
+            more={said?.more}
+            cat={writing ? 'thinking' : outcome.mood}
+            foot={writing ? 'The Cat is thinking…' : note || undefined}
+          />
         )}
         <div className="flex gap-2 flex-wrap">
           {outcome?.done && (

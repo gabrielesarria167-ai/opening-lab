@@ -11,6 +11,8 @@ import {
   Target,
   type LucideIcon
 } from 'lucide-react'
+import { useState } from 'react'
+import Cat, { type Mood } from './Cat'
 import RichText from './RichText'
 
 export type CommentKind =
@@ -42,6 +44,12 @@ type Props = {
   icon?: LucideIcon
   role?: 'status'
   className?: string
+  /** The Cat peeks over the card's top edge with this face; its body is one paragraph */
+  cat?: Mood
+  /** The Cat's longer explanation, behind "Tell me more" */
+  more?: string
+  /** a muted line under the body, e.g. "The Cat is thinking…" */
+  foot?: string
 }
 
 export default function Comment({
@@ -51,13 +59,19 @@ export default function Comment({
   bullets = [],
   icon,
   role,
-  className = ''
+  className = '',
+  cat,
+  more,
+  foot
 }: Props): React.JSX.Element {
   const Icon = icon ?? ICONS[kind]
-  const [lead, ...rest] = splitSentences(body)
+  const [lead, ...rest] = cat ? [body.trim()] : splitSentences(body)
   const items = [...rest, ...bullets]
+  const [openFor, setOpenFor] = useState<string | null>(null)
+  const open = !!more && openFor === more // a new explanation starts closed
   return (
-    <div className={`comment comment-${kind} ${className}`} role={role}>
+    <div className={`comment comment-${kind} ${cat ? 'has-cat' : ''} ${className}`} role={role}>
+      {cat && <Cat mood={cat} />}
       <span className="comment-icon" aria-hidden="true">
         <Icon size={16} strokeWidth={2.5} />
       </span>
@@ -82,6 +96,21 @@ export default function Comment({
             ))}
           </ul>
         )}
+        {open && (
+          <p className="comment-lead">
+            <RichText text={more} />{' '}
+          </p>
+        )}
+        {more && (
+          <button
+            className="comment-more"
+            aria-expanded={open}
+            onClick={() => setOpenFor(open ? null : more)}
+          >
+            {open ? 'Show less' : 'Tell me more'}
+          </button>
+        )}
+        {foot && <p className="comment-foot">{foot}</p>}
       </div>
     </div>
   )
